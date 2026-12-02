@@ -1,0 +1,607 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "meta": {
+    "period": "Q3 2026",
+    "p1": "Q4 2025",
+    "p2": "Q1 2026",
+    "p3": "Q2 2026",
+    "p4": "Q3 2026"
+  },
+  "observations": {
+    "nim_0": {
+      "value": ".0312",
+      "unit": "ratio",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "eff_0": {
+      "value": ".575",
+      "unit": "ratio",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "nim_1": {
+      "value": ".0280",
+      "unit": "ratio",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "eff_1": {
+      "value": ".620",
+      "unit": "ratio",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "nim_2": {
+      "value": ".0300",
+      "unit": "ratio",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "eff_2": {
+      "value": ".600",
+      "unit": "ratio",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "nim_3": {
+      "value": ".0330",
+      "unit": "ratio",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "eff_3": {
+      "value": ".570",
+      "unit": "ratio",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "nim_4": {
+      "value": ".0340",
+      "unit": "ratio",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "eff_4": {
+      "value": ".550",
+      "unit": "ratio",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "nim_5": {
+      "value": ".0290",
+      "unit": "ratio",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "eff_5": {
+      "value": ".580",
+      "unit": "ratio",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "nim_6": {
+      "value": ".0300",
+      "unit": "ratio",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "eff_6": {
+      "value": ".560",
+      "unit": "ratio",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "nim_0_numerator": {
+      "value": "3120.0000",
+      "unit": "USD_millions",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Synthetic independent ledger nim_0:numerator"
+    },
+    "nim_0_denominator": {
+      "value": "100000",
+      "unit": "USD_millions",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Synthetic independent ledger nim_0:denominator"
+    },
+    "nim_1_numerator": {
+      "value": "2800.0000",
+      "unit": "USD_millions",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Synthetic independent ledger nim_1:numerator"
+    },
+    "nim_1_denominator": {
+      "value": "100000",
+      "unit": "USD_millions",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Synthetic independent ledger nim_1:denominator"
+    },
+    "nim_2_numerator": {
+      "value": "3000.0000",
+      "unit": "USD_millions",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Synthetic independent ledger nim_2:numerator"
+    },
+    "nim_2_denominator": {
+      "value": "100000",
+      "unit": "USD_millions",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Synthetic independent ledger nim_2:denominator"
+    },
+    "nim_3_numerator": {
+      "value": "3300.0000",
+      "unit": "USD_millions",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Synthetic independent ledger nim_3:numerator"
+    },
+    "nim_3_denominator": {
+      "value": "100000",
+      "unit": "USD_millions",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Synthetic independent ledger nim_3:denominator"
+    },
+    "nim_4_numerator": {
+      "value": "3400.0000",
+      "unit": "USD_millions",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Synthetic independent ledger nim_4:numerator"
+    },
+    "nim_4_denominator": {
+      "value": "100000",
+      "unit": "USD_millions",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Synthetic independent ledger nim_4:denominator"
+    },
+    "nim_5_numerator": {
+      "value": "2900.0000",
+      "unit": "USD_millions",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Synthetic independent ledger nim_5:numerator"
+    },
+    "nim_5_denominator": {
+      "value": "100000",
+      "unit": "USD_millions",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Synthetic independent ledger nim_5:denominator"
+    },
+    "nim_6_numerator": {
+      "value": "3000.0000",
+      "unit": "USD_millions",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Synthetic independent ledger nim_6:numerator"
+    },
+    "nim_6_denominator": {
+      "value": "100000",
+      "unit": "USD_millions",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Synthetic independent ledger nim_6:denominator"
+    },
+    "eff_0_numerator": {
+      "value": "575.000",
+      "unit": "USD_millions",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Synthetic independent ledger eff_0:numerator"
+    },
+    "eff_0_denominator": {
+      "value": "1000",
+      "unit": "USD_millions",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Synthetic independent ledger eff_0:denominator"
+    },
+    "eff_1_numerator": {
+      "value": "620.000",
+      "unit": "USD_millions",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Synthetic independent ledger eff_1:numerator"
+    },
+    "eff_1_denominator": {
+      "value": "1000",
+      "unit": "USD_millions",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Synthetic independent ledger eff_1:denominator"
+    },
+    "eff_2_numerator": {
+      "value": "600.000",
+      "unit": "USD_millions",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Synthetic independent ledger eff_2:numerator"
+    },
+    "eff_2_denominator": {
+      "value": "1000",
+      "unit": "USD_millions",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Synthetic independent ledger eff_2:denominator"
+    },
+    "eff_3_numerator": {
+      "value": "570.000",
+      "unit": "USD_millions",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Synthetic independent ledger eff_3:numerator"
+    },
+    "eff_3_denominator": {
+      "value": "1000",
+      "unit": "USD_millions",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Synthetic independent ledger eff_3:denominator"
+    },
+    "eff_4_numerator": {
+      "value": "550.000",
+      "unit": "USD_millions",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Synthetic independent ledger eff_4:numerator"
+    },
+    "eff_4_denominator": {
+      "value": "1000",
+      "unit": "USD_millions",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Synthetic independent ledger eff_4:denominator"
+    },
+    "eff_5_numerator": {
+      "value": "580.000",
+      "unit": "USD_millions",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Synthetic independent ledger eff_5:numerator"
+    },
+    "eff_5_denominator": {
+      "value": "1000",
+      "unit": "USD_millions",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Synthetic independent ledger eff_5:denominator"
+    },
+    "eff_6_numerator": {
+      "value": "560.000",
+      "unit": "USD_millions",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Synthetic independent ledger eff_6:numerator"
+    },
+    "eff_6_denominator": {
+      "value": "1000",
+      "unit": "USD_millions",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Synthetic independent ledger eff_6:denominator"
+    }
+  },
+  "derived": {
+    "peer_nim": {
+      "op": "median",
+      "args": [
+        "nim_1",
+        "nim_2",
+        "nim_3",
+        "nim_4"
+      ],
+      "unit": "ratio",
+      "basis": "FTE",
+      "period": "Q3 2026"
+    },
+    "peer_eff": {
+      "op": "median",
+      "args": [
+        "eff_1",
+        "eff_2",
+        "eff_3",
+        "eff_4"
+      ],
+      "unit": "ratio",
+      "basis": "FTE",
+      "period": "Q3 2026"
+    },
+    "nim_gap": {
+      "op": "difference",
+      "args": [
+        "nim_0",
+        "peer_nim"
+      ],
+      "unit": "ratio",
+      "basis": "FTE",
+      "period": "Q3 2026"
+    },
+    "eff_gap": {
+      "op": "difference",
+      "args": [
+        "peer_eff",
+        "eff_0"
+      ],
+      "unit": "ratio",
+      "basis": "FTE",
+      "period": "Q3 2026"
+    },
+    "nim_0_calculated": {
+      "op": "ratio",
+      "args": [
+        "nim_0_numerator",
+        "nim_0_denominator"
+      ],
+      "unit": "ratio",
+      "basis": "FTE",
+      "period": "Q3 2026"
+    },
+    "nim_1_calculated": {
+      "op": "ratio",
+      "args": [
+        "nim_1_numerator",
+        "nim_1_denominator"
+      ],
+      "unit": "ratio",
+      "basis": "FTE",
+      "period": "Q3 2026"
+    },
+    "nim_2_calculated": {
+      "op": "ratio",
+      "args": [
+        "nim_2_numerator",
+        "nim_2_denominator"
+      ],
+      "unit": "ratio",
+      "basis": "FTE",
+      "period": "Q3 2026"
+    },
+    "nim_3_calculated": {
+      "op": "ratio",
+      "args": [
+        "nim_3_numerator",
+        "nim_3_denominator"
+      ],
+      "unit": "ratio",
+      "basis": "FTE",
+      "period": "Q3 2026"
+    },
+    "nim_4_calculated": {
+      "op": "ratio",
+      "args": [
+        "nim_4_numerator",
+        "nim_4_denominator"
+      ],
+      "unit": "ratio",
+      "basis": "FTE",
+      "period": "Q3 2026"
+    },
+    "nim_5_calculated": {
+      "op": "ratio",
+      "args": [
+        "nim_5_numerator",
+        "nim_5_denominator"
+      ],
+      "unit": "ratio",
+      "basis": "FTE",
+      "period": "Q3 2026"
+    },
+    "nim_6_calculated": {
+      "op": "ratio",
+      "args": [
+        "nim_6_numerator",
+        "nim_6_denominator"
+      ],
+      "unit": "ratio",
+      "basis": "FTE",
+      "period": "Q3 2026"
+    },
+    "eff_0_calculated": {
+      "op": "ratio",
+      "args": [
+        "eff_0_numerator",
+        "eff_0_denominator"
+      ],
+      "unit": "ratio",
+      "basis": "FTE",
+      "period": "Q3 2026"
+    },
+    "eff_1_calculated": {
+      "op": "ratio",
+      "args": [
+        "eff_1_numerator",
+        "eff_1_denominator"
+      ],
+      "unit": "ratio",
+      "basis": "FTE",
+      "period": "Q3 2026"
+    },
+    "eff_2_calculated": {
+      "op": "ratio",
+      "args": [
+        "eff_2_numerator",
+        "eff_2_denominator"
+      ],
+      "unit": "ratio",
+      "basis": "FTE",
+      "period": "Q3 2026"
+    },
+    "eff_3_calculated": {
+      "op": "ratio",
+      "args": [
+        "eff_3_numerator",
+        "eff_3_denominator"
+      ],
+      "unit": "ratio",
+      "basis": "FTE",
+      "period": "Q3 2026"
+    },
+    "eff_4_calculated": {
+      "op": "ratio",
+      "args": [
+        "eff_4_numerator",
+        "eff_4_denominator"
+      ],
+      "unit": "ratio",
+      "basis": "FTE",
+      "period": "Q3 2026"
+    },
+    "eff_5_calculated": {
+      "op": "ratio",
+      "args": [
+        "eff_5_numerator",
+        "eff_5_denominator"
+      ],
+      "unit": "ratio",
+      "basis": "FTE",
+      "period": "Q3 2026"
+    },
+    "eff_6_calculated": {
+      "op": "ratio",
+      "args": [
+        "eff_6_numerator",
+        "eff_6_denominator"
+      ],
+      "unit": "ratio",
+      "basis": "FTE",
+      "period": "Q3 2026"
+    }
+  },
+  "reconciliations": [
+    {
+      "name": "nim_0 ties to source numerator / denominator",
+      "left": "nim_0",
+      "right": [
+        "nim_0_calculated"
+      ],
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "nim_1 ties to source numerator / denominator",
+      "left": "nim_1",
+      "right": [
+        "nim_1_calculated"
+      ],
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "nim_2 ties to source numerator / denominator",
+      "left": "nim_2",
+      "right": [
+        "nim_2_calculated"
+      ],
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "nim_3 ties to source numerator / denominator",
+      "left": "nim_3",
+      "right": [
+        "nim_3_calculated"
+      ],
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "nim_4 ties to source numerator / denominator",
+      "left": "nim_4",
+      "right": [
+        "nim_4_calculated"
+      ],
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "nim_5 ties to source numerator / denominator",
+      "left": "nim_5",
+      "right": [
+        "nim_5_calculated"
+      ],
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "nim_6 ties to source numerator / denominator",
+      "left": "nim_6",
+      "right": [
+        "nim_6_calculated"
+      ],
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "eff_0 ties to source numerator / denominator",
+      "left": "eff_0",
+      "right": [
+        "eff_0_calculated"
+      ],
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "eff_1 ties to source numerator / denominator",
+      "left": "eff_1",
+      "right": [
+        "eff_1_calculated"
+      ],
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "eff_2 ties to source numerator / denominator",
+      "left": "eff_2",
+      "right": [
+        "eff_2_calculated"
+      ],
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "eff_3 ties to source numerator / denominator",
+      "left": "eff_3",
+      "right": [
+        "eff_3_calculated"
+      ],
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "eff_4 ties to source numerator / denominator",
+      "left": "eff_4",
+      "right": [
+        "eff_4_calculated"
+      ],
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "eff_5 ties to source numerator / denominator",
+      "left": "eff_5",
+      "right": [
+        "eff_5_calculated"
+      ],
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "eff_6 ties to source numerator / denominator",
+      "left": "eff_6",
+      "right": [
+        "eff_6_calculated"
+      ],
+      "tolerance": "0.000001"
+    }
+  ]
+}

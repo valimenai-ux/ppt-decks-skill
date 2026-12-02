@@ -1,0 +1,424 @@
+{
+  "version": 1,
+  "style": {
+    "status": "PENDING CNB STYLE GUIDE",
+    "approved_by": "",
+    "guide_sha256": "",
+    "unresolved": [
+      "fonts",
+      "palette",
+      "master_layouts",
+      "logo_placement",
+      "footer_placement",
+      "classification",
+      "disclaimer",
+      "chart_styling",
+      "table_styling",
+      "explicit_rules"
+    ],
+    "placeholder_notice": "Every design value below is a generic provisional default, not an asserted CNB standard. Ratio dimensions and finance rules are user requirements. Corporate guide overrides generic defaults; document silent-guide decisions.",
+    "template_env": {
+      "4:3": "CNB_TEMPLATE_4_3",
+      "16:9": "CNB_TEMPLATE_16_9"
+    },
+    "layouts": {
+      "default": "Blank"
+    },
+    "classification": "SYNTHETIC EXAMPLE",
+    "disclaimer": "Synthetic data. Not CNB results.",
+    "logo_placement": null,
+    "inherited_footer": false,
+    "approved_template_sha256": {
+      "4:3": null,
+      "16:9": null
+    }
+  },
+  "palette": {
+    "ink": "182C3C",
+    "accent": "146B80",
+    "muted": "526571",
+    "comparison": "8C9FA9",
+    "light": "ECF1F3",
+    "rule": "CBD5DA",
+    "negative": "A65A40",
+    "background": "FFFFFF"
+  },
+  "font": {
+    "family": "Arial",
+    "fallback": "Arial",
+    "min_body": 17,
+    "min_table": 13,
+    "min_chart": 12,
+    "min_note": 10
+  },
+  "spacing": {
+    "grid": 0.05,
+    "text_padding": 0.02,
+    "paragraph_after_pt": 5
+  },
+  "chart": {
+    "line_width_pt": 2.5,
+    "gap_width": 70,
+    "max_categories": 8,
+    "max_series": 3,
+    "legend": "bottom",
+    "zero_baseline_bars": true,
+    "gridlines": false,
+    "labels": true
+  },
+  "table": {
+    "header_fill": "ink",
+    "header_text": "background",
+    "body_fill": "background",
+    "alternate_fill": "light",
+    "row_height": 0.5,
+    "max_rows": 7,
+    "max_columns": 5
+  },
+  "ratios": {
+    "4:3": {
+      "width": 10,
+      "height": 7.5,
+      "type": {
+        "cover": 34,
+        "title": 27,
+        "body": 18,
+        "takeaway": 19,
+        "table": 14,
+        "chart": 13,
+        "note": 10,
+        "section": 32
+      },
+      "slots": {
+        "title": [
+          0.5,
+          0.4,
+          9,
+          0.95
+        ],
+        "subtitle": [
+          0.5,
+          1.45,
+          9,
+          0.4
+        ],
+        "chart": [
+          0.5,
+          2.0,
+          6.05,
+          4.15
+        ],
+        "takeaway": [
+          6.9,
+          2.2,
+          2.6,
+          3.75
+        ],
+        "chart_left": [
+          0.5,
+          2.2,
+          4.3,
+          3.8
+        ],
+        "chart_right": [
+          5.2,
+          2.2,
+          4.3,
+          3.8
+        ],
+        "label_left": [
+          0.5,
+          1.95,
+          4.3,
+          0.3
+        ],
+        "label_right": [
+          5.2,
+          1.95,
+          4.3,
+          0.3
+        ],
+        "table": [
+          0.5,
+          2.0,
+          9,
+          3.5
+        ],
+        "table_note": [
+          0.5,
+          5.75,
+          9,
+          0.65
+        ],
+        "bridge": [
+          0.5,
+          2.0,
+          9,
+          4.1
+        ],
+        "bridge_note": [
+          0.5,
+          6.15,
+          9,
+          0.4
+        ],
+        "peer_chart": [
+          0.5,
+          2.0,
+          5.1,
+          4.2
+        ],
+        "peer_table": [
+          6.05,
+          2.25,
+          3.45,
+          2.75
+        ],
+        "peer_note": [
+          6.05,
+          5.25,
+          3.45,
+          1
+        ],
+        "summary_1": [
+          0.5,
+          2.0,
+          9,
+          1.0
+        ],
+        "summary_2": [
+          0.5,
+          3.4,
+          9,
+          1.0
+        ],
+        "summary_3": [
+          0.5,
+          4.8,
+          9,
+          1.0
+        ],
+        "cover_title": [
+          0.5,
+          2.0,
+          8.4,
+          1.5
+        ],
+        "cover_subtitle": [
+          0.5,
+          4.0,
+          8.4,
+          0.8
+        ],
+        "section_title": [
+          0.5,
+          2.3,
+          8.5,
+          1.3
+        ],
+        "section_subtitle": [
+          0.5,
+          4.0,
+          8.5,
+          0.8
+        ],
+        "source": [
+          0.5,
+          6.65,
+          8.5,
+          0.45
+        ],
+        "footer": [
+          0.5,
+          7.15,
+          8.5,
+          0.2
+        ],
+        "page": [
+          9.1,
+          7.15,
+          0.4,
+          0.2
+        ],
+        "comparison_note": [
+          0.5,
+          6.15,
+          9,
+          0.4
+        ]
+      }
+    },
+    "16:9": {
+      "width": 13.333,
+      "height": 7.5,
+      "type": {
+        "cover": 38,
+        "title": 30,
+        "body": 19,
+        "takeaway": 21,
+        "table": 16,
+        "chart": 14,
+        "note": 10,
+        "section": 36
+      },
+      "slots": {
+        "title": [
+          0.6,
+          0.4,
+          12.1,
+          0.95
+        ],
+        "subtitle": [
+          0.6,
+          1.45,
+          12.1,
+          0.4
+        ],
+        "chart": [
+          0.6,
+          2.0,
+          8.0,
+          4.15
+        ],
+        "takeaway": [
+          9.15,
+          2.2,
+          3.55,
+          3.75
+        ],
+        "chart_left": [
+          0.6,
+          2.2,
+          5.7,
+          3.8
+        ],
+        "chart_right": [
+          7.0,
+          2.2,
+          5.7,
+          3.8
+        ],
+        "label_left": [
+          0.6,
+          1.95,
+          5.7,
+          0.3
+        ],
+        "label_right": [
+          7.0,
+          1.95,
+          5.7,
+          0.3
+        ],
+        "table": [
+          0.6,
+          2.0,
+          12.1,
+          3.5
+        ],
+        "table_note": [
+          0.6,
+          5.75,
+          12.1,
+          0.65
+        ],
+        "bridge": [
+          0.6,
+          2.0,
+          12.1,
+          4.1
+        ],
+        "bridge_note": [
+          0.6,
+          6.15,
+          12.1,
+          0.4
+        ],
+        "peer_chart": [
+          0.6,
+          2.0,
+          7.1,
+          4.2
+        ],
+        "peer_table": [
+          8.35,
+          2.25,
+          4.35,
+          2.75
+        ],
+        "peer_note": [
+          8.35,
+          5.25,
+          4.35,
+          1
+        ],
+        "summary_1": [
+          0.6,
+          2.0,
+          11.4,
+          1.0
+        ],
+        "summary_2": [
+          0.6,
+          3.4,
+          11.4,
+          1.0
+        ],
+        "summary_3": [
+          0.6,
+          4.8,
+          11.4,
+          1.0
+        ],
+        "cover_title": [
+          0.6,
+          2.0,
+          10.7,
+          1.5
+        ],
+        "cover_subtitle": [
+          0.6,
+          4.0,
+          10.7,
+          0.8
+        ],
+        "section_title": [
+          0.6,
+          2.3,
+          10.7,
+          1.3
+        ],
+        "section_subtitle": [
+          0.6,
+          4.0,
+          10.7,
+          0.8
+        ],
+        "source": [
+          0.6,
+          6.65,
+          11.5,
+          0.45
+        ],
+        "footer": [
+          0.6,
+          7.15,
+          11.5,
+          0.2
+        ],
+        "page": [
+          12.3,
+          7.15,
+          0.4,
+          0.2
+        ],
+        "comparison_note": [
+          0.6,
+          6.15,
+          12.1,
+          0.4
+        ]
+      }
+    }
+  }
+}

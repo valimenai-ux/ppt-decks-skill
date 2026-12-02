@@ -1,0 +1,758 @@
+{
+  "schema_version": 1,
+  "ratio": "4:3",
+  "synthetic": true,
+  "spec_sha256": "de347c175365f3e473d5dd6c398027db95c28a18f7e2ab11a87fc54ec7f95c02",
+  "data_sha256": "67529404034ee3722001af089eb5a15214af1b4bdf622b469955c88e5ce650bf",
+  "tokens_sha256": "d477809e4a9c5f66ebabfe0d1f8e6059b563cf9284261b926263555c9f48fb3a",
+  "pptx_sha256": "9a898933d84b5b0dcfe6f86d97c1c242074fcb3924f3271e197d57d20430a2c0",
+  "template_sha256": null,
+  "template_path": null,
+  "spec_path": "spec.json",
+  "data_path": "data.json",
+  "slides": [
+    {
+      "type": "title",
+      "objects": [
+        {
+          "kind": "text",
+          "name": "cover_title",
+          "box": [
+            0.5,
+            2.0,
+            8.4,
+            1.5
+          ],
+          "text": "Margin improves as assets reprice",
+          "role": "cover",
+          "font_size": 34
+        },
+        {
+          "kind": "text",
+          "name": "cover_subtitle",
+          "box": [
+            0.5,
+            4.0,
+            8.4,
+            0.8
+          ],
+          "text": "Synthetic margin review\nQ3 2026",
+          "role": "body",
+          "font_size": 18
+        },
+        {
+          "kind": "text",
+          "name": "source",
+          "box": [
+            0.5,
+            6.65,
+            8.5,
+            0.45
+          ],
+          "text": "Source: synthetic management ledger. Q3 2026. FTE unless stated.",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "text",
+          "name": "footer",
+          "box": [
+            0.5,
+            7.15,
+            8.5,
+            0.2
+          ],
+          "text": "SYNTHETIC EXAMPLE | Not CNB results",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "text",
+          "name": "page",
+          "box": [
+            9.1,
+            7.15,
+            0.4,
+            0.2
+          ],
+          "text": "1",
+          "role": "note",
+          "font_size": 10
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "type": "exec_summary",
+      "objects": [
+        {
+          "kind": "text",
+          "name": "title",
+          "box": [
+            0.5,
+            0.4,
+            9,
+            0.95
+          ],
+          "text": "Asset repricing expands NIM to 3.12%",
+          "role": "title",
+          "font_size": 27
+        },
+        {
+          "kind": "text",
+          "name": "subtitle",
+          "box": [
+            0.5,
+            1.45,
+            9,
+            0.4
+          ],
+          "text": "Margin review | fully taxable equivalent",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "text",
+          "name": "summary_1",
+          "box": [
+            0.5,
+            2.0,
+            9,
+            1.0
+          ],
+          "text": "NIM rises 12 bps from the prior quarter. Asset repricing contributes 18 bps before funding pressure.",
+          "role": "body",
+          "font_size": 18
+        },
+        {
+          "kind": "text",
+          "name": "summary_2",
+          "box": [
+            0.5,
+            3.4,
+            9,
+            1.0
+          ],
+          "text": "Deposit costs offset part of the benefit. The deposit contribution is -9 bps.",
+          "role": "body",
+          "font_size": 18
+        },
+        {
+          "kind": "text",
+          "name": "summary_3",
+          "box": [
+            0.5,
+            4.8,
+            9,
+            1.0
+          ],
+          "text": "Keep pricing discipline while deposit costs offset repricing gains.",
+          "role": "body",
+          "font_size": 18
+        },
+        {
+          "kind": "text",
+          "name": "source",
+          "box": [
+            0.5,
+            6.65,
+            8.5,
+            0.45
+          ],
+          "text": "Source: synthetic management ledger. Q3 2026. FTE unless stated.",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "text",
+          "name": "footer",
+          "box": [
+            0.5,
+            7.15,
+            8.5,
+            0.2
+          ],
+          "text": "SYNTHETIC EXAMPLE | Not CNB results",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "text",
+          "name": "page",
+          "box": [
+            9.1,
+            7.15,
+            0.4,
+            0.2
+          ],
+          "text": "2",
+          "role": "note",
+          "font_size": 10
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "type": "single_chart",
+      "objects": [
+        {
+          "kind": "text",
+          "name": "title",
+          "box": [
+            0.5,
+            0.4,
+            9,
+            0.95
+          ],
+          "text": "NIM extends its recovery to 3.12%",
+          "role": "title",
+          "font_size": 27
+        },
+        {
+          "kind": "text",
+          "name": "subtitle",
+          "box": [
+            0.5,
+            1.45,
+            9,
+            0.4
+          ],
+          "text": "Net interest margin | FTE, annualized",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "chart",
+          "name": "chart",
+          "box": [
+            0.5,
+            2.0,
+            6.05,
+            4.15
+          ],
+          "chart_kind": "line",
+          "categories": [
+            "Q4 2025",
+            "Q1 2026",
+            "Q2 2026",
+            "Q3 2026"
+          ],
+          "series": [
+            {
+              "name": "NIM",
+              "values": [
+                0.0288,
+                0.0294,
+                0.03,
+                0.0312
+              ],
+              "refs": [
+                "nim1",
+                "nim2",
+                "nim3",
+                "nim4"
+              ]
+            }
+          ],
+          "number_format": "0.00%",
+          "font_size": 13,
+          "highlight": null
+        },
+        {
+          "kind": "text",
+          "name": "takeaway",
+          "box": [
+            6.9,
+            2.2,
+            2.6,
+            3.75
+          ],
+          "text": "The quarterly increase is 12 bps.\n\nRepricing remains the main contributor.",
+          "role": "takeaway",
+          "font_size": 19
+        },
+        {
+          "kind": "text",
+          "name": "source",
+          "box": [
+            0.5,
+            6.65,
+            8.5,
+            0.45
+          ],
+          "text": "Source: synthetic management ledger. Q3 2026. FTE unless stated.",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "text",
+          "name": "footer",
+          "box": [
+            0.5,
+            7.15,
+            8.5,
+            0.2
+          ],
+          "text": "SYNTHETIC EXAMPLE | Not CNB results",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "text",
+          "name": "page",
+          "box": [
+            9.1,
+            7.15,
+            0.4,
+            0.2
+          ],
+          "text": "3",
+          "role": "note",
+          "font_size": 10
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "type": "bridge",
+      "objects": [
+        {
+          "kind": "text",
+          "name": "title",
+          "box": [
+            0.5,
+            0.4,
+            9,
+            0.95
+          ],
+          "text": "Repricing more than offsets deposit pressure",
+          "role": "title",
+          "font_size": 27
+        },
+        {
+          "kind": "text",
+          "name": "subtitle",
+          "box": [
+            0.5,
+            1.45,
+            9,
+            0.4
+          ],
+          "text": "NIM bridge | FTE; levels in percent, changes in basis points",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "chart",
+          "name": "bridge",
+          "box": [
+            0.5,
+            2.0,
+            9,
+            4.1
+          ],
+          "chart_kind": "bridge",
+          "categories": [
+            "Prior quarter\n3.00%",
+            "Loan repricing\n+18 bps",
+            "Deposit cost\n-9 bps",
+            "Mix\n+3 bps",
+            "Current quarter\n3.12%"
+          ],
+          "series": [
+            {
+              "name": "Base",
+              "values": [
+                0.0,
+                0.03,
+                0.0309,
+                0.0309,
+                0.0
+              ],
+              "refs": [
+                "nim3",
+                "loan_effect",
+                "deposit_effect",
+                "mix_effect",
+                "nim4"
+              ]
+            },
+            {
+              "name": "Increase",
+              "values": [
+                0.0,
+                0.0018,
+                0.0,
+                0.0003,
+                0.0
+              ],
+              "refs": [
+                "nim3",
+                "loan_effect",
+                "deposit_effect",
+                "mix_effect",
+                "nim4"
+              ]
+            },
+            {
+              "name": "Decrease",
+              "values": [
+                0.0,
+                0.0,
+                0.0009,
+                0.0,
+                0.0
+              ],
+              "refs": [
+                "nim3",
+                "loan_effect",
+                "deposit_effect",
+                "mix_effect",
+                "nim4"
+              ]
+            },
+            {
+              "name": "Level",
+              "values": [
+                0.03,
+                0.0,
+                0.0,
+                0.0,
+                0.0312
+              ],
+              "refs": [
+                "nim3",
+                "loan_effect",
+                "deposit_effect",
+                "mix_effect",
+                "nim4"
+              ]
+            }
+          ],
+          "number_format": "0.00%",
+          "font_size": 13,
+          "bridge_labels": [
+            "3.00%",
+            "+18 bps",
+            "-9 bps",
+            "+3 bps",
+            "3.12%"
+          ],
+          "label_mode": "category"
+        },
+        {
+          "kind": "text",
+          "name": "bridge_note",
+          "box": [
+            0.5,
+            6.15,
+            9,
+            0.4
+          ],
+          "text": "Contribution estimates reconcile to the reported NIM change.",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "text",
+          "name": "source",
+          "box": [
+            0.5,
+            6.65,
+            8.5,
+            0.45
+          ],
+          "text": "Source: synthetic management ledger. Q3 2026. FTE unless stated.",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "text",
+          "name": "footer",
+          "box": [
+            0.5,
+            7.15,
+            8.5,
+            0.2
+          ],
+          "text": "SYNTHETIC EXAMPLE | Not CNB results",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "text",
+          "name": "page",
+          "box": [
+            9.1,
+            7.15,
+            0.4,
+            0.2
+          ],
+          "text": "4",
+          "role": "note",
+          "font_size": 10
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "type": "appendix",
+      "objects": [
+        {
+          "kind": "text",
+          "name": "title",
+          "box": [
+            0.5,
+            0.4,
+            9,
+            0.95
+          ],
+          "text": "NIM reconciles to annualized interest income",
+          "role": "title",
+          "font_size": 27
+        },
+        {
+          "kind": "text",
+          "name": "subtitle",
+          "box": [
+            0.5,
+            1.45,
+            9,
+            0.4
+          ],
+          "text": "Calculation support | USD millions unless stated",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "table",
+          "name": "table",
+          "box": [
+            0.5,
+            2.0,
+            9,
+            3.0
+          ],
+          "rows": [
+            [
+              "Calculation input",
+              "Value"
+            ],
+            [
+              "Quarterly NII, FTE",
+              "702"
+            ],
+            [
+              "Annualization factor",
+              "4"
+            ],
+            [
+              "Annualized NII, FTE",
+              "2,808"
+            ],
+            [
+              "Average earning assets",
+              "90,000"
+            ],
+            [
+              "NIM, FTE",
+              "3.12%"
+            ]
+          ],
+          "widths": [
+            0.7,
+            0.3
+          ],
+          "font_size": 14
+        },
+        {
+          "kind": "text",
+          "name": "table_note",
+          "box": [
+            0.5,
+            5.75,
+            9,
+            0.65
+          ],
+          "text": "Quarterly NII is annualized before dividing by average earning assets.",
+          "role": "body",
+          "font_size": 18
+        },
+        {
+          "kind": "text",
+          "name": "source",
+          "box": [
+            0.5,
+            6.65,
+            8.5,
+            0.45
+          ],
+          "text": "Source: synthetic management ledger. Q3 2026. FTE unless stated.",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "text",
+          "name": "footer",
+          "box": [
+            0.5,
+            7.15,
+            8.5,
+            0.2
+          ],
+          "text": "SYNTHETIC EXAMPLE | Not CNB results",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "text",
+          "name": "page",
+          "box": [
+            9.1,
+            7.15,
+            0.4,
+            0.2
+          ],
+          "text": "5",
+          "role": "note",
+          "font_size": 10
+        }
+      ],
+      "notes": ""
+    }
+  ],
+  "reconciliations": [
+    {
+      "name": "NIM equals annualized NII over earning assets",
+      "left": "nim4",
+      "right": [
+        "calculated_nim"
+      ],
+      "actual": "0.0312",
+      "expected": "0.0312",
+      "delta": "0.0000",
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "Balance sheet control",
+      "left": "assets",
+      "right": [
+        "loans",
+        "securities",
+        "cash"
+      ],
+      "actual": "100000",
+      "expected": "100000",
+      "delta": "0",
+      "tolerance": "0.000001"
+    }
+  ],
+  "lineage": {
+    "nim1": {
+      "value": "0.0288",
+      "source_observations": [
+        "nim1"
+      ]
+    },
+    "nim2": {
+      "value": "0.0294",
+      "source_observations": [
+        "nim2"
+      ]
+    },
+    "nim3": {
+      "value": "0.0300",
+      "source_observations": [
+        "nim3"
+      ]
+    },
+    "nim4": {
+      "value": "0.0312",
+      "source_observations": [
+        "nim4"
+      ]
+    },
+    "loan_effect": {
+      "value": "0.0018",
+      "source_observations": [
+        "loan_effect"
+      ]
+    },
+    "deposit_effect": {
+      "value": "-0.0009",
+      "source_observations": [
+        "deposit_effect"
+      ]
+    },
+    "mix_effect": {
+      "value": "0.0003",
+      "source_observations": [
+        "mix_effect"
+      ]
+    },
+    "quarter_nii": {
+      "value": "702",
+      "source_observations": [
+        "quarter_nii"
+      ]
+    },
+    "annualizer": {
+      "value": "4",
+      "source_observations": [
+        "annualizer"
+      ]
+    },
+    "avg_earning_assets": {
+      "value": "90000",
+      "source_observations": [
+        "avg_earning_assets"
+      ]
+    },
+    "assets": {
+      "value": "100000",
+      "source_observations": [
+        "assets"
+      ]
+    },
+    "loans": {
+      "value": "66000",
+      "source_observations": [
+        "loans"
+      ]
+    },
+    "securities": {
+      "value": "23000",
+      "source_observations": [
+        "securities"
+      ]
+    },
+    "cash": {
+      "value": "11000",
+      "source_observations": [
+        "cash"
+      ]
+    },
+    "annualized_nii": {
+      "value": "2808",
+      "source_observations": [
+        "annualizer",
+        "quarter_nii"
+      ]
+    },
+    "calculated_nim": {
+      "value": "0.0312",
+      "source_observations": [
+        "annualizer",
+        "avg_earning_assets",
+        "quarter_nii"
+      ]
+    },
+    "nim_change": {
+      "value": "0.0012",
+      "source_observations": [
+        "nim3",
+        "nim4"
+      ]
+    }
+  }
+}

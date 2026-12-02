@@ -1,0 +1,1203 @@
+{
+  "schema_version": 1,
+  "ratio": "16:9",
+  "synthetic": true,
+  "spec_sha256": "424854f7d15bdc44848a6d5128ade0a0f27aa54c35a231520e20b01a48ee94b9",
+  "data_sha256": "afc056c5ab3ed143b4e662bb47adb85621a462506f42c96749591391e9678ec0",
+  "tokens_sha256": "d477809e4a9c5f66ebabfe0d1f8e6059b563cf9284261b926263555c9f48fb3a",
+  "pptx_sha256": "ee4816730649813f8600410d0f7cf616d4143579bf29627a9a44cec7e0f040be",
+  "template_sha256": null,
+  "template_path": null,
+  "spec_path": "spec.json",
+  "data_path": "data.json",
+  "slides": [
+    {
+      "type": "title",
+      "objects": [
+        {
+          "kind": "text",
+          "name": "cover_title",
+          "box": [
+            0.6,
+            2.0,
+            10.7,
+            1.5
+          ],
+          "text": "Efficiency outperforms the peer median",
+          "role": "cover",
+          "font_size": 38
+        },
+        {
+          "kind": "text",
+          "name": "cover_subtitle",
+          "box": [
+            0.6,
+            4.0,
+            10.7,
+            0.8
+          ],
+          "text": "Synthetic peer analysis\nQ3 2026",
+          "role": "body",
+          "font_size": 19
+        },
+        {
+          "kind": "text",
+          "name": "source",
+          "box": [
+            0.6,
+            6.65,
+            11.5,
+            0.45
+          ],
+          "text": "Source: synthetic management ledger. Q3 2026. FTE unless stated.",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "text",
+          "name": "footer",
+          "box": [
+            0.6,
+            7.15,
+            11.5,
+            0.2
+          ],
+          "text": "SYNTHETIC EXAMPLE | Not CNB results",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "text",
+          "name": "page",
+          "box": [
+            12.3,
+            7.15,
+            0.4,
+            0.2
+          ],
+          "text": "1",
+          "role": "note",
+          "font_size": 10
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "type": "exec_summary",
+      "objects": [
+        {
+          "kind": "text",
+          "name": "title",
+          "box": [
+            0.6,
+            0.4,
+            12.1,
+            0.95
+          ],
+          "text": "CNB pairs better efficiency with a small NIM gap",
+          "role": "title",
+          "font_size": 30
+        },
+        {
+          "kind": "text",
+          "name": "subtitle",
+          "box": [
+            0.6,
+            1.45,
+            12.1,
+            0.4
+          ],
+          "text": "Comparable ratios | all institutions are synthetic",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "text",
+          "name": "summary_1",
+          "box": [
+            0.6,
+            2.0,
+            11.4,
+            1.0
+          ],
+          "text": "CNB efficiency is 100 bps better than the peer median on an FTE basis.",
+          "role": "body",
+          "font_size": 19
+        },
+        {
+          "kind": "text",
+          "name": "summary_2",
+          "box": [
+            0.6,
+            3.4,
+            11.4,
+            1.0
+          ],
+          "text": "CNB NIM of 3.12% trails the 3.15% peer median.",
+          "role": "body",
+          "font_size": 19
+        },
+        {
+          "kind": "text",
+          "name": "summary_3",
+          "box": [
+            0.6,
+            4.8,
+            11.4,
+            1.0
+          ],
+          "text": "Preserve expense discipline while targeting pricing opportunities. Peer medians exclude CNB.",
+          "role": "body",
+          "font_size": 19
+        },
+        {
+          "kind": "text",
+          "name": "source",
+          "box": [
+            0.6,
+            6.65,
+            11.5,
+            0.45
+          ],
+          "text": "Source: synthetic management ledger. Q3 2026. FTE unless stated.",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "text",
+          "name": "footer",
+          "box": [
+            0.6,
+            7.15,
+            11.5,
+            0.2
+          ],
+          "text": "SYNTHETIC EXAMPLE | Not CNB results",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "text",
+          "name": "page",
+          "box": [
+            12.3,
+            7.15,
+            0.4,
+            0.2
+          ],
+          "text": "2",
+          "role": "note",
+          "font_size": 10
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "type": "peer_comparison",
+      "objects": [
+        {
+          "kind": "text",
+          "name": "title",
+          "box": [
+            0.6,
+            0.4,
+            12.1,
+            0.95
+          ],
+          "text": "CNB NIM sits just below the peer median",
+          "role": "title",
+          "font_size": 30
+        },
+        {
+          "kind": "text",
+          "name": "subtitle",
+          "box": [
+            0.6,
+            1.45,
+            12.1,
+            0.4
+          ],
+          "text": "NIM | Q3 2026, FTE; higher is better",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "chart",
+          "name": "peer_chart",
+          "box": [
+            0.6,
+            2.0,
+            7.1,
+            4.2
+          ],
+          "chart_kind": "bar",
+          "categories": [
+            "Peer D",
+            "Peer C",
+            "CNB",
+            "Peer B",
+            "Peer A"
+          ],
+          "series": [
+            {
+              "name": "NIM",
+              "values": [
+                0.034,
+                0.033,
+                0.0312,
+                0.03,
+                0.028
+              ],
+              "refs": [
+                "nim_4",
+                "nim_3",
+                "nim_0",
+                "nim_2",
+                "nim_1"
+              ]
+            }
+          ],
+          "number_format": "0.00%",
+          "font_size": 14,
+          "highlight": "CNB"
+        },
+        {
+          "kind": "table",
+          "name": "peer_table",
+          "box": [
+            8.35,
+            2.25,
+            4.35,
+            2.5
+          ],
+          "rows": [
+            [
+              "Measure",
+              "FTE"
+            ],
+            [
+              "CNB",
+              "3.12%"
+            ],
+            [
+              "Peer median",
+              "3.15%"
+            ],
+            [
+              "CNB rank",
+              "3 of 5"
+            ],
+            [
+              "GSIB median",
+              "2.95%"
+            ]
+          ],
+          "widths": [
+            0.6,
+            0.4
+          ],
+          "font_size": 16,
+          "peer_summary": {
+            "cnb": "0.0312",
+            "median": "0.0315",
+            "rank": "3",
+            "n": "5",
+            "peer_n": "4",
+            "gsib": "0.0295",
+            "basis": "FTE",
+            "direction": "higher",
+            "gsib_n": "2"
+          }
+        },
+        {
+          "kind": "text",
+          "name": "peer_note",
+          "box": [
+            8.35,
+            5.25,
+            4.35,
+            1
+          ],
+          "text": "Median excludes CNB. Rank includes CNB; higher is better. Ties share rank.",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "text",
+          "name": "source",
+          "box": [
+            0.6,
+            6.65,
+            11.5,
+            0.45
+          ],
+          "text": "Source: synthetic management ledger. Q3 2026. FTE unless stated.",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "text",
+          "name": "footer",
+          "box": [
+            0.6,
+            7.15,
+            11.5,
+            0.2
+          ],
+          "text": "SYNTHETIC EXAMPLE | Not CNB results",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "text",
+          "name": "page",
+          "box": [
+            12.3,
+            7.15,
+            0.4,
+            0.2
+          ],
+          "text": "3",
+          "role": "note",
+          "font_size": 10
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "type": "peer_comparison",
+      "objects": [
+        {
+          "kind": "text",
+          "name": "title",
+          "box": [
+            0.6,
+            0.4,
+            12.1,
+            0.95
+          ],
+          "text": "CNB efficiency beats the peer median",
+          "role": "title",
+          "font_size": 30
+        },
+        {
+          "kind": "text",
+          "name": "subtitle",
+          "box": [
+            0.6,
+            1.45,
+            12.1,
+            0.4
+          ],
+          "text": "Efficiency ratio | Q3 2026, FTE; lower is better",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "chart",
+          "name": "peer_chart",
+          "box": [
+            0.6,
+            2.0,
+            7.1,
+            4.2
+          ],
+          "chart_kind": "bar",
+          "categories": [
+            "Peer D",
+            "Peer C",
+            "CNB",
+            "Peer B",
+            "Peer A"
+          ],
+          "series": [
+            {
+              "name": "Efficiency",
+              "values": [
+                0.55,
+                0.57,
+                0.575,
+                0.6,
+                0.62
+              ],
+              "refs": [
+                "eff_4",
+                "eff_3",
+                "eff_0",
+                "eff_2",
+                "eff_1"
+              ]
+            }
+          ],
+          "number_format": "0.00%",
+          "font_size": 14,
+          "highlight": "CNB"
+        },
+        {
+          "kind": "table",
+          "name": "peer_table",
+          "box": [
+            8.35,
+            2.25,
+            4.35,
+            2.5
+          ],
+          "rows": [
+            [
+              "Measure",
+              "FTE"
+            ],
+            [
+              "CNB",
+              "57.50%"
+            ],
+            [
+              "Peer median",
+              "58.50%"
+            ],
+            [
+              "CNB rank",
+              "3 of 5"
+            ],
+            [
+              "GSIB median",
+              "57.00%"
+            ]
+          ],
+          "widths": [
+            0.6,
+            0.4
+          ],
+          "font_size": 16,
+          "peer_summary": {
+            "cnb": "0.575",
+            "median": "0.585",
+            "rank": "3",
+            "n": "5",
+            "peer_n": "4",
+            "gsib": "0.570",
+            "basis": "FTE",
+            "direction": "lower",
+            "gsib_n": "2"
+          }
+        },
+        {
+          "kind": "text",
+          "name": "peer_note",
+          "box": [
+            8.35,
+            5.25,
+            4.35,
+            1
+          ],
+          "text": "Median excludes CNB. Rank includes CNB; lower is better. Ties share rank.",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "text",
+          "name": "source",
+          "box": [
+            0.6,
+            6.65,
+            11.5,
+            0.45
+          ],
+          "text": "Source: synthetic management ledger. Q3 2026. FTE unless stated.",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "text",
+          "name": "footer",
+          "box": [
+            0.6,
+            7.15,
+            11.5,
+            0.2
+          ],
+          "text": "SYNTHETIC EXAMPLE | Not CNB results",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "text",
+          "name": "page",
+          "box": [
+            12.3,
+            7.15,
+            0.4,
+            0.2
+          ],
+          "text": "4",
+          "role": "note",
+          "font_size": 10
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "type": "table",
+      "objects": [
+        {
+          "kind": "text",
+          "name": "title",
+          "box": [
+            0.6,
+            0.4,
+            12.1,
+            0.95
+          ],
+          "text": "Comparable definitions keep rankings meaningful",
+          "role": "title",
+          "font_size": 30
+        },
+        {
+          "kind": "text",
+          "name": "subtitle",
+          "box": [
+            0.6,
+            1.45,
+            12.1,
+            0.4
+          ],
+          "text": "Peer methodology | FTE is fully taxable equivalent",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "table",
+          "name": "table",
+          "box": [
+            0.6,
+            2.0,
+            12.1,
+            1.5
+          ],
+          "rows": [
+            [
+              "Metric",
+              "CNB",
+              "Peer median"
+            ],
+            [
+              "NIM, FTE",
+              "3.12%",
+              "3.15%"
+            ],
+            [
+              "Efficiency, FTE",
+              "57.50%",
+              "58.50%"
+            ]
+          ],
+          "widths": [
+            0.5,
+            0.25,
+            0.25
+          ],
+          "font_size": 16
+        },
+        {
+          "kind": "text",
+          "name": "table_note",
+          "box": [
+            0.6,
+            5.75,
+            12.1,
+            0.65
+          ],
+          "text": "Peer and GSIB groups are separate. Ranks include CNB and the peer group; equal values share rank.",
+          "role": "body",
+          "font_size": 19
+        },
+        {
+          "kind": "text",
+          "name": "source",
+          "box": [
+            0.6,
+            6.65,
+            11.5,
+            0.45
+          ],
+          "text": "Source: synthetic management ledger. Q3 2026. FTE unless stated.",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "text",
+          "name": "footer",
+          "box": [
+            0.6,
+            7.15,
+            11.5,
+            0.2
+          ],
+          "text": "SYNTHETIC EXAMPLE | Not CNB results",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "text",
+          "name": "page",
+          "box": [
+            12.3,
+            7.15,
+            0.4,
+            0.2
+          ],
+          "text": "5",
+          "role": "note",
+          "font_size": 10
+        }
+      ],
+      "notes": ""
+    }
+  ],
+  "reconciliations": [
+    {
+      "name": "nim_0 ties to source numerator / denominator",
+      "left": "nim_0",
+      "right": [
+        "nim_0_calculated"
+      ],
+      "actual": "0.0312",
+      "expected": "0.0312",
+      "delta": "0.0000",
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "nim_1 ties to source numerator / denominator",
+      "left": "nim_1",
+      "right": [
+        "nim_1_calculated"
+      ],
+      "actual": "0.0280",
+      "expected": "0.0280",
+      "delta": "0.0000",
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "nim_2 ties to source numerator / denominator",
+      "left": "nim_2",
+      "right": [
+        "nim_2_calculated"
+      ],
+      "actual": "0.0300",
+      "expected": "0.0300",
+      "delta": "0.0000",
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "nim_3 ties to source numerator / denominator",
+      "left": "nim_3",
+      "right": [
+        "nim_3_calculated"
+      ],
+      "actual": "0.0330",
+      "expected": "0.0330",
+      "delta": "0.0000",
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "nim_4 ties to source numerator / denominator",
+      "left": "nim_4",
+      "right": [
+        "nim_4_calculated"
+      ],
+      "actual": "0.0340",
+      "expected": "0.0340",
+      "delta": "0.0000",
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "nim_5 ties to source numerator / denominator",
+      "left": "nim_5",
+      "right": [
+        "nim_5_calculated"
+      ],
+      "actual": "0.0290",
+      "expected": "0.0290",
+      "delta": "0.0000",
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "nim_6 ties to source numerator / denominator",
+      "left": "nim_6",
+      "right": [
+        "nim_6_calculated"
+      ],
+      "actual": "0.0300",
+      "expected": "0.0300",
+      "delta": "0.0000",
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "eff_0 ties to source numerator / denominator",
+      "left": "eff_0",
+      "right": [
+        "eff_0_calculated"
+      ],
+      "actual": "0.575",
+      "expected": "0.575",
+      "delta": "0.000",
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "eff_1 ties to source numerator / denominator",
+      "left": "eff_1",
+      "right": [
+        "eff_1_calculated"
+      ],
+      "actual": "0.620",
+      "expected": "0.620",
+      "delta": "0.000",
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "eff_2 ties to source numerator / denominator",
+      "left": "eff_2",
+      "right": [
+        "eff_2_calculated"
+      ],
+      "actual": "0.600",
+      "expected": "0.600",
+      "delta": "0.000",
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "eff_3 ties to source numerator / denominator",
+      "left": "eff_3",
+      "right": [
+        "eff_3_calculated"
+      ],
+      "actual": "0.570",
+      "expected": "0.570",
+      "delta": "0.000",
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "eff_4 ties to source numerator / denominator",
+      "left": "eff_4",
+      "right": [
+        "eff_4_calculated"
+      ],
+      "actual": "0.550",
+      "expected": "0.550",
+      "delta": "0.000",
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "eff_5 ties to source numerator / denominator",
+      "left": "eff_5",
+      "right": [
+        "eff_5_calculated"
+      ],
+      "actual": "0.580",
+      "expected": "0.580",
+      "delta": "0.000",
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "eff_6 ties to source numerator / denominator",
+      "left": "eff_6",
+      "right": [
+        "eff_6_calculated"
+      ],
+      "actual": "0.560",
+      "expected": "0.560",
+      "delta": "0.000",
+      "tolerance": "0.000001"
+    }
+  ],
+  "lineage": {
+    "nim_0": {
+      "value": "0.0312",
+      "source_observations": [
+        "nim_0"
+      ]
+    },
+    "eff_0": {
+      "value": "0.575",
+      "source_observations": [
+        "eff_0"
+      ]
+    },
+    "nim_1": {
+      "value": "0.0280",
+      "source_observations": [
+        "nim_1"
+      ]
+    },
+    "eff_1": {
+      "value": "0.620",
+      "source_observations": [
+        "eff_1"
+      ]
+    },
+    "nim_2": {
+      "value": "0.0300",
+      "source_observations": [
+        "nim_2"
+      ]
+    },
+    "eff_2": {
+      "value": "0.600",
+      "source_observations": [
+        "eff_2"
+      ]
+    },
+    "nim_3": {
+      "value": "0.0330",
+      "source_observations": [
+        "nim_3"
+      ]
+    },
+    "eff_3": {
+      "value": "0.570",
+      "source_observations": [
+        "eff_3"
+      ]
+    },
+    "nim_4": {
+      "value": "0.0340",
+      "source_observations": [
+        "nim_4"
+      ]
+    },
+    "eff_4": {
+      "value": "0.550",
+      "source_observations": [
+        "eff_4"
+      ]
+    },
+    "nim_5": {
+      "value": "0.0290",
+      "source_observations": [
+        "nim_5"
+      ]
+    },
+    "eff_5": {
+      "value": "0.580",
+      "source_observations": [
+        "eff_5"
+      ]
+    },
+    "nim_6": {
+      "value": "0.0300",
+      "source_observations": [
+        "nim_6"
+      ]
+    },
+    "eff_6": {
+      "value": "0.560",
+      "source_observations": [
+        "eff_6"
+      ]
+    },
+    "nim_0_numerator": {
+      "value": "3120.0000",
+      "source_observations": [
+        "nim_0_numerator"
+      ]
+    },
+    "nim_0_denominator": {
+      "value": "100000",
+      "source_observations": [
+        "nim_0_denominator"
+      ]
+    },
+    "nim_1_numerator": {
+      "value": "2800.0000",
+      "source_observations": [
+        "nim_1_numerator"
+      ]
+    },
+    "nim_1_denominator": {
+      "value": "100000",
+      "source_observations": [
+        "nim_1_denominator"
+      ]
+    },
+    "nim_2_numerator": {
+      "value": "3000.0000",
+      "source_observations": [
+        "nim_2_numerator"
+      ]
+    },
+    "nim_2_denominator": {
+      "value": "100000",
+      "source_observations": [
+        "nim_2_denominator"
+      ]
+    },
+    "nim_3_numerator": {
+      "value": "3300.0000",
+      "source_observations": [
+        "nim_3_numerator"
+      ]
+    },
+    "nim_3_denominator": {
+      "value": "100000",
+      "source_observations": [
+        "nim_3_denominator"
+      ]
+    },
+    "nim_4_numerator": {
+      "value": "3400.0000",
+      "source_observations": [
+        "nim_4_numerator"
+      ]
+    },
+    "nim_4_denominator": {
+      "value": "100000",
+      "source_observations": [
+        "nim_4_denominator"
+      ]
+    },
+    "nim_5_numerator": {
+      "value": "2900.0000",
+      "source_observations": [
+        "nim_5_numerator"
+      ]
+    },
+    "nim_5_denominator": {
+      "value": "100000",
+      "source_observations": [
+        "nim_5_denominator"
+      ]
+    },
+    "nim_6_numerator": {
+      "value": "3000.0000",
+      "source_observations": [
+        "nim_6_numerator"
+      ]
+    },
+    "nim_6_denominator": {
+      "value": "100000",
+      "source_observations": [
+        "nim_6_denominator"
+      ]
+    },
+    "eff_0_numerator": {
+      "value": "575.000",
+      "source_observations": [
+        "eff_0_numerator"
+      ]
+    },
+    "eff_0_denominator": {
+      "value": "1000",
+      "source_observations": [
+        "eff_0_denominator"
+      ]
+    },
+    "eff_1_numerator": {
+      "value": "620.000",
+      "source_observations": [
+        "eff_1_numerator"
+      ]
+    },
+    "eff_1_denominator": {
+      "value": "1000",
+      "source_observations": [
+        "eff_1_denominator"
+      ]
+    },
+    "eff_2_numerator": {
+      "value": "600.000",
+      "source_observations": [
+        "eff_2_numerator"
+      ]
+    },
+    "eff_2_denominator": {
+      "value": "1000",
+      "source_observations": [
+        "eff_2_denominator"
+      ]
+    },
+    "eff_3_numerator": {
+      "value": "570.000",
+      "source_observations": [
+        "eff_3_numerator"
+      ]
+    },
+    "eff_3_denominator": {
+      "value": "1000",
+      "source_observations": [
+        "eff_3_denominator"
+      ]
+    },
+    "eff_4_numerator": {
+      "value": "550.000",
+      "source_observations": [
+        "eff_4_numerator"
+      ]
+    },
+    "eff_4_denominator": {
+      "value": "1000",
+      "source_observations": [
+        "eff_4_denominator"
+      ]
+    },
+    "eff_5_numerator": {
+      "value": "580.000",
+      "source_observations": [
+        "eff_5_numerator"
+      ]
+    },
+    "eff_5_denominator": {
+      "value": "1000",
+      "source_observations": [
+        "eff_5_denominator"
+      ]
+    },
+    "eff_6_numerator": {
+      "value": "560.000",
+      "source_observations": [
+        "eff_6_numerator"
+      ]
+    },
+    "eff_6_denominator": {
+      "value": "1000",
+      "source_observations": [
+        "eff_6_denominator"
+      ]
+    },
+    "peer_nim": {
+      "value": "0.0315",
+      "source_observations": [
+        "nim_1",
+        "nim_2",
+        "nim_3",
+        "nim_4"
+      ]
+    },
+    "peer_eff": {
+      "value": "0.585",
+      "source_observations": [
+        "eff_1",
+        "eff_2",
+        "eff_3",
+        "eff_4"
+      ]
+    },
+    "nim_gap": {
+      "value": "-0.0003",
+      "source_observations": [
+        "nim_0",
+        "nim_1",
+        "nim_2",
+        "nim_3",
+        "nim_4"
+      ]
+    },
+    "eff_gap": {
+      "value": "0.010",
+      "source_observations": [
+        "eff_0",
+        "eff_1",
+        "eff_2",
+        "eff_3",
+        "eff_4"
+      ]
+    },
+    "nim_0_calculated": {
+      "value": "0.0312",
+      "source_observations": [
+        "nim_0_denominator",
+        "nim_0_numerator"
+      ]
+    },
+    "nim_1_calculated": {
+      "value": "0.0280",
+      "source_observations": [
+        "nim_1_denominator",
+        "nim_1_numerator"
+      ]
+    },
+    "nim_2_calculated": {
+      "value": "0.0300",
+      "source_observations": [
+        "nim_2_denominator",
+        "nim_2_numerator"
+      ]
+    },
+    "nim_3_calculated": {
+      "value": "0.0330",
+      "source_observations": [
+        "nim_3_denominator",
+        "nim_3_numerator"
+      ]
+    },
+    "nim_4_calculated": {
+      "value": "0.0340",
+      "source_observations": [
+        "nim_4_denominator",
+        "nim_4_numerator"
+      ]
+    },
+    "nim_5_calculated": {
+      "value": "0.0290",
+      "source_observations": [
+        "nim_5_denominator",
+        "nim_5_numerator"
+      ]
+    },
+    "nim_6_calculated": {
+      "value": "0.0300",
+      "source_observations": [
+        "nim_6_denominator",
+        "nim_6_numerator"
+      ]
+    },
+    "eff_0_calculated": {
+      "value": "0.575",
+      "source_observations": [
+        "eff_0_denominator",
+        "eff_0_numerator"
+      ]
+    },
+    "eff_1_calculated": {
+      "value": "0.620",
+      "source_observations": [
+        "eff_1_denominator",
+        "eff_1_numerator"
+      ]
+    },
+    "eff_2_calculated": {
+      "value": "0.600",
+      "source_observations": [
+        "eff_2_denominator",
+        "eff_2_numerator"
+      ]
+    },
+    "eff_3_calculated": {
+      "value": "0.570",
+      "source_observations": [
+        "eff_3_denominator",
+        "eff_3_numerator"
+      ]
+    },
+    "eff_4_calculated": {
+      "value": "0.550",
+      "source_observations": [
+        "eff_4_denominator",
+        "eff_4_numerator"
+      ]
+    },
+    "eff_5_calculated": {
+      "value": "0.580",
+      "source_observations": [
+        "eff_5_denominator",
+        "eff_5_numerator"
+      ]
+    },
+    "eff_6_calculated": {
+      "value": "0.560",
+      "source_observations": [
+        "eff_6_denominator",
+        "eff_6_numerator"
+      ]
+    }
+  }
+}

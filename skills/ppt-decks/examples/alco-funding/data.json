@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "meta": {
+    "period": "Q3 2026",
+    "p1": "Q4 2025",
+    "p2": "Q1 2026",
+    "p3": "Q2 2026",
+    "p4": "Q3 2026"
+  },
+  "observations": {
+    "core1": {
+      "value": ".70",
+      "unit": "ratio",
+      "basis": "non-FTE",
+      "period": "Q4 2025",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "core2": {
+      "value": ".71",
+      "unit": "ratio",
+      "basis": "non-FTE",
+      "period": "Q1 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "core3": {
+      "value": ".73",
+      "unit": "ratio",
+      "basis": "non-FTE",
+      "period": "Q2 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "core4": {
+      "value": ".75",
+      "unit": "ratio",
+      "basis": "non-FTE",
+      "period": "Q3 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "wholesale1": {
+      "value": ".20",
+      "unit": "ratio",
+      "basis": "non-FTE",
+      "period": "Q4 2025",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "wholesale2": {
+      "value": ".19",
+      "unit": "ratio",
+      "basis": "non-FTE",
+      "period": "Q1 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "wholesale3": {
+      "value": ".17",
+      "unit": "ratio",
+      "basis": "non-FTE",
+      "period": "Q2 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "wholesale4": {
+      "value": ".15",
+      "unit": "ratio",
+      "basis": "non-FTE",
+      "period": "Q3 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "liquid1": {
+      "value": ".24",
+      "unit": "ratio",
+      "basis": "non-FTE",
+      "period": "Q4 2025",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "liquid2": {
+      "value": ".25",
+      "unit": "ratio",
+      "basis": "non-FTE",
+      "period": "Q1 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "liquid3": {
+      "value": ".26",
+      "unit": "ratio",
+      "basis": "non-FTE",
+      "period": "Q2 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "liquid4": {
+      "value": ".28",
+      "unit": "ratio",
+      "basis": "non-FTE",
+      "period": "Q3 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "deposit_cost1": {
+      "value": ".0230",
+      "unit": "ratio",
+      "basis": "non-FTE",
+      "period": "Q4 2025",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "deposit_cost2": {
+      "value": ".0225",
+      "unit": "ratio",
+      "basis": "non-FTE",
+      "period": "Q1 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "deposit_cost3": {
+      "value": ".0215",
+      "unit": "ratio",
+      "basis": "non-FTE",
+      "period": "Q2 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "deposit_cost4": {
+      "value": ".0200",
+      "unit": "ratio",
+      "basis": "non-FTE",
+      "period": "Q3 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "core_funding": {
+      "value": "75000",
+      "unit": "USD_millions",
+      "basis": "non-FTE",
+      "period": "Q3 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "wholesale_funding": {
+      "value": "15000",
+      "unit": "USD_millions",
+      "basis": "non-FTE",
+      "period": "Q3 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "other_funding": {
+      "value": "10000",
+      "unit": "USD_millions",
+      "basis": "non-FTE",
+      "period": "Q3 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "total_funding": {
+      "value": "100000",
+      "unit": "USD_millions",
+      "basis": "non-FTE",
+      "period": "Q3 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    }
+  },
+  "derived": {
+    "core_pct": {
+      "op": "ratio",
+      "args": [
+        "core_funding",
+        "total_funding"
+      ],
+      "unit": "ratio",
+      "basis": "non-FTE",
+      "period": "Q3 2026"
+    },
+    "wholesale_pct": {
+      "op": "ratio",
+      "args": [
+        "wholesale_funding",
+        "total_funding"
+      ],
+      "unit": "ratio",
+      "basis": "non-FTE",
+      "period": "Q3 2026"
+    },
+    "other_pct": {
+      "op": "ratio",
+      "args": [
+        "other_funding",
+        "total_funding"
+      ],
+      "unit": "ratio",
+      "basis": "non-FTE",
+      "period": "Q3 2026"
+    },
+    "wholesale_change": {
+      "op": "difference",
+      "args": [
+        "wholesale1",
+        "wholesale4"
+      ],
+      "unit": "ratio",
+      "basis": "non-FTE",
+      "period": "Q3 2026"
+    },
+    "total_share": {
+      "op": "sum",
+      "args": [
+        "core_pct",
+        "wholesale_pct",
+        "other_pct"
+      ],
+      "unit": "ratio",
+      "basis": "non-FTE",
+      "period": "Q3 2026"
+    }
+  },
+  "reconciliations": [
+    {
+      "name": "Funding total",
+      "left": "total_funding",
+      "right": [
+        "core_funding",
+        "wholesale_funding",
+        "other_funding"
+      ],
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "Core funding mix",
+      "left": "core4",
+      "right": [
+        "core_pct"
+      ],
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "Wholesale funding mix",
+      "left": "wholesale4",
+      "right": [
+        "wholesale_pct"
+      ],
+      "tolerance": "0.000001"
+    }
+  ]
+}

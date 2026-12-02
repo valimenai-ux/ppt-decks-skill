@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "meta": {
+    "period": "Q3 2026",
+    "p1": "Q4 2025",
+    "p2": "Q1 2026",
+    "p3": "Q2 2026",
+    "p4": "Q3 2026"
+  },
+  "observations": {
+    "nim1": {
+      "value": ".0288",
+      "unit": "ratio",
+      "basis": "FTE",
+      "period": "Q4 2025",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "nim2": {
+      "value": ".0294",
+      "unit": "ratio",
+      "basis": "FTE",
+      "period": "Q1 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "nim3": {
+      "value": ".0300",
+      "unit": "ratio",
+      "basis": "FTE",
+      "period": "Q2 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "nim4": {
+      "value": ".0312",
+      "unit": "ratio",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "loan_effect": {
+      "value": ".0018",
+      "unit": "ratio",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "deposit_effect": {
+      "value": "-.0009",
+      "unit": "ratio",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "mix_effect": {
+      "value": ".0003",
+      "unit": "ratio",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "quarter_nii": {
+      "value": "702",
+      "unit": "USD_millions",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "annualizer": {
+      "value": "4",
+      "unit": "multiple",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "avg_earning_assets": {
+      "value": "90000",
+      "unit": "USD_millions",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "assets": {
+      "value": "100000",
+      "unit": "USD_millions",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "loans": {
+      "value": "66000",
+      "unit": "USD_millions",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "securities": {
+      "value": "23000",
+      "unit": "USD_millions",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "cash": {
+      "value": "11000",
+      "unit": "USD_millions",
+      "basis": "FTE",
+      "period": "Q3 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    }
+  },
+  "derived": {
+    "annualized_nii": {
+      "op": "multiply",
+      "args": [
+        "quarter_nii",
+        "annualizer"
+      ],
+      "unit": "USD_millions",
+      "basis": "FTE",
+      "period": "Q3 2026"
+    },
+    "calculated_nim": {
+      "op": "ratio",
+      "args": [
+        "annualized_nii",
+        "avg_earning_assets"
+      ],
+      "unit": "ratio",
+      "basis": "FTE",
+      "period": "Q3 2026"
+    },
+    "nim_change": {
+      "op": "difference",
+      "args": [
+        "nim4",
+        "nim3"
+      ],
+      "unit": "ratio",
+      "basis": "FTE",
+      "period": "Q3 2026"
+    }
+  },
+  "reconciliations": [
+    {
+      "name": "NIM equals annualized NII over earning assets",
+      "left": "nim4",
+      "right": [
+        "calculated_nim"
+      ],
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "Balance sheet control",
+      "left": "assets",
+      "right": [
+        "loans",
+        "securities",
+        "cash"
+      ],
+      "tolerance": "0.000001"
+    }
+  ]
+}

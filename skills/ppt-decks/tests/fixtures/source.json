@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "meta": {"period": "Q3 2026", "prior": "Q2 2026", "source": "Synthetic test ledger"},
+  "observations": {
+    "deposits_total": {"value": "100000", "unit": "usd_m", "period": "2026Q3", "basis": "non-FTE", "source": "Synthetic ledger control"},
+    "core_deposits": {"value": "70000", "unit": "usd_m", "period": "2026Q3", "basis": "non-FTE", "source": "Synthetic ledger core"},
+    "wholesale_deposits": {"value": "30000", "unit": "usd_m", "period": "2026Q3", "basis": "non-FTE", "source": "Synthetic ledger wholesale"},
+    "nim_prior": {"value": "0.030", "unit": "ratio", "period": "2026Q2", "basis": "FTE", "source": "Synthetic prior NIM"},
+    "nim_current": {"value": "0.032", "unit": "ratio", "period": "2026Q3", "basis": "FTE", "source": "Synthetic current NIM"},
+    "asset_repricing": {"value": "0.003", "unit": "ratio", "period": "2026Q3", "basis": "FTE", "source": "Synthetic margin attribution"},
+    "funding_drag": {"value": "-0.001", "unit": "ratio", "period": "2026Q3", "basis": "FTE", "source": "Synthetic margin attribution"},
+    "peer_a": {"value": "0.040", "unit": "ratio", "period": "2026Q3", "basis": "FTE", "source": "Synthetic peer A"},
+    "peer_b": {"value": "0.030", "unit": "ratio", "period": "2026Q3", "basis": "FTE", "source": "Synthetic peer B"},
+    "peer_c": {"value": "0.030", "unit": "ratio", "period": "2026Q3", "basis": "FTE", "source": "Synthetic peer C"},
+    "gsib_a": {"value": "0.035", "unit": "ratio", "period": "2026Q3", "basis": "FTE", "source": "Synthetic GSIB A"},
+    "gsib_b": {"value": "0.037", "unit": "ratio", "period": "2026Q3", "basis": "FTE", "source": "Synthetic GSIB B"},
+    "zero": {"value": "0", "unit": "usd_m", "period": "2026Q3", "basis": "non-FTE", "source": "Synthetic zero"}
+  },
+  "derived": {
+    "nim_change": {"op": "difference", "args": ["nim_current", "nim_prior"], "unit": "ratio", "period": "2026Q3", "basis": "FTE"},
+    "core_share": {"op": "ratio", "args": ["core_deposits", "deposits_total"], "unit": "ratio", "period": "2026Q3", "basis": "non-FTE"},
+    "peer_nim_median": {"op": "median", "args": ["peer_a", "peer_b", "peer_c"], "unit": "ratio", "period": "2026Q3", "basis": "FTE"}
+  },
+  "reconciliations": [{"name": "Deposit control", "left": "deposits_total", "right": ["core_deposits", "wholesale_deposits"], "tolerance": "0"}]
+}

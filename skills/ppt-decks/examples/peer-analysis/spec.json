@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "name": "peer-analysis",
+  "source_data": "data.json",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Efficiency outperforms the peer median",
+      "subtitle": "Synthetic peer analysis\n{{meta.period:text}}",
+      "source_note": "Source: synthetic management ledger. {{meta.period:text}}. FTE unless stated."
+    },
+    {
+      "type": "exec_summary",
+      "title": "CNB pairs better efficiency with a small NIM gap",
+      "subtitle": "Comparable ratios | all institutions are synthetic",
+      "source_note": "Source: synthetic management ledger. {{meta.period:text}}. FTE unless stated.",
+      "points": [
+        "CNB efficiency is {{eff_gap:bps0}} better than the peer median on an FTE basis.",
+        "CNB NIM of {{nim_0:pct2}} trails the {{peer_nim:pct2}} peer median.",
+        "Preserve expense discipline while targeting pricing opportunities. Peer medians exclude CNB."
+      ]
+    },
+    {
+      "type": "peer_comparison",
+      "title": "CNB NIM sits just below the peer median",
+      "subtitle": "NIM | {{meta.period:text}}, FTE; higher is better",
+      "source_note": "Source: synthetic management ledger. {{meta.period:text}}. FTE unless stated.",
+      "peer": {
+        "label": "NIM",
+        "basis": "FTE",
+        "direction": "higher",
+        "records": [
+          {
+            "bank": "CNB",
+            "ref": "nim_0",
+            "role": "cnb"
+          },
+          {
+            "bank": "Peer A",
+            "ref": "nim_1",
+            "role": "peer"
+          },
+          {
+            "bank": "Peer B",
+            "ref": "nim_2",
+            "role": "peer"
+          },
+          {
+            "bank": "Peer C",
+            "ref": "nim_3",
+            "role": "peer"
+          },
+          {
+            "bank": "Peer D",
+            "ref": "nim_4",
+            "role": "peer"
+          },
+          {
+            "bank": "GSIB A",
+            "ref": "nim_5",
+            "role": "gsib"
+          },
+          {
+            "bank": "GSIB B",
+            "ref": "nim_6",
+            "role": "gsib"
+          }
+        ],
+        "median_ref": "peer_nim"
+      }
+    },
+    {
+      "type": "peer_comparison",
+      "title": "CNB efficiency beats the peer median",
+      "subtitle": "Efficiency ratio | {{meta.period:text}}, FTE; lower is better",
+      "source_note": "Source: synthetic management ledger. {{meta.period:text}}. FTE unless stated.",
+      "peer": {
+        "label": "Efficiency",
+        "basis": "FTE",
+        "direction": "lower",
+        "records": [
+          {
+            "bank": "CNB",
+            "ref": "eff_0",
+            "role": "cnb"
+          },
+          {
+            "bank": "Peer A",
+            "ref": "eff_1",
+            "role": "peer"
+          },
+          {
+            "bank": "Peer B",
+            "ref": "eff_2",
+            "role": "peer"
+          },
+          {
+            "bank": "Peer C",
+            "ref": "eff_3",
+            "role": "peer"
+          },
+          {
+            "bank": "Peer D",
+            "ref": "eff_4",
+            "role": "peer"
+          },
+          {
+            "bank": "GSIB A",
+            "ref": "eff_5",
+            "role": "gsib"
+          },
+          {
+            "bank": "GSIB B",
+            "ref": "eff_6",
+            "role": "gsib"
+          }
+        ],
+        "median_ref": "peer_eff"
+      }
+    },
+    {
+      "type": "table",
+      "title": "Comparable definitions keep rankings meaningful",
+      "subtitle": "Peer methodology | FTE is fully taxable equivalent",
+      "source_note": "Source: synthetic management ledger. {{meta.period:text}}. FTE unless stated.",
+      "table": {
+        "headers": [
+          "Metric",
+          "CNB",
+          "Peer median"
+        ],
+        "rows": [
+          [
+            "NIM, FTE",
+            "{{nim_0:pct2}}",
+            "{{peer_nim:pct2}}"
+          ],
+          [
+            "Efficiency, FTE",
+            "{{eff_0:pct2}}",
+            "{{peer_eff:pct2}}"
+          ]
+        ],
+        "widths": [
+          0.5,
+          0.25,
+          0.25
+        ]
+      },
+      "takeaway": "Peer and GSIB groups are separate. Ranks include CNB and the peer group; equal values share rank."
+    }
+  ]
+}

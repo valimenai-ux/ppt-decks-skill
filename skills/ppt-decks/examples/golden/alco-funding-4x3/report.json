@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "pptx": "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/golden/alco-funding-4x3.pptx",
+  "spec": "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/alco-funding/spec.json",
+  "tokens": "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/tokens/design_tokens.json",
+  "passed": true,
+  "structural_passed": true,
+  "status": "PASSED",
+  "errors": [],
+  "warnings": [
+    {
+      "code": "VISUAL_REVIEW_REQUIRED",
+      "slide": null,
+      "message": "Inspect every rendered PNG for title/evidence agreement, legibility, crowding, alignment, and corporate template fidelity. Static lint cannot certify these."
+    }
+  ],
+  "render": {
+    "status": "rendered",
+    "renderer": "libreoffice",
+    "slides": [
+      "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/golden/alco-funding-4x3/slides/slide-001.png",
+      "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/golden/alco-funding-4x3/slides/slide-002.png",
+      "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/golden/alco-funding-4x3/slides/slide-003.png",
+      "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/golden/alco-funding-4x3/slides/slide-004.png",
+      "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/golden/alco-funding-4x3/slides/slide-005.png",
+      "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/golden/alco-funding-4x3/slides/slide-006.png"
+    ],
+    "dimensions": [
+      [
+        1440,
+        1080
+      ],
+      [
+        1440,
+        1080
+      ],
+      [
+        1440,
+        1080
+      ],
+      [
+        1440,
+        1080
+      ],
+      [
+        1440,
+        1080
+      ],
+      [
+        1440,
+        1080
+      ]
+    ],
+    "dpi": 144,
+    "metrics": {},
+    "visual_review_required": true
+  },
+  "visual_review_required": true,
+  "reconciliations": [
+    {
+      "name": "Funding total",
+      "left": "total_funding",
+      "right": [
+        "core_funding",
+        "wholesale_funding",
+        "other_funding"
+      ],
+      "actual": "100000",
+      "expected": "100000",
+      "delta": "0",
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "Core funding mix",
+      "left": "core4",
+      "right": [
+        "core_pct"
+      ],
+      "actual": "0.75",
+      "expected": "0.75",
+      "delta": "0.00",
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "Wholesale funding mix",
+      "left": "wholesale4",
+      "right": [
+        "wholesale_pct"
+      ],
+      "actual": "0.15",
+      "expected": "0.15",
+      "delta": "0.00",
+      "tolerance": "0.000001"
+    }
+  ],
+  "synthetic": true,
+  "slide_count": 6,
+  "ratio": "4:3",
+  "report_path": "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/golden/alco-funding-4x3/report.json"
+}

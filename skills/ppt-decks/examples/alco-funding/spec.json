@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "name": "alco-funding",
+  "source_data": "data.json",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Core funding reduces wholesale reliance",
+      "subtitle": "Synthetic ALCO funding update\n{{meta.period:text}}",
+      "source_note": "Source: synthetic ALCO ledger. {{meta.period:text}}. Ratios on a non-FTE basis."
+    },
+    {
+      "type": "exec_summary",
+      "title": "Core funding reaches {{core4:pct0}} of the mix",
+      "subtitle": "Funding review | ratios before balances",
+      "source_note": "Source: synthetic ALCO ledger. {{meta.period:text}}. Ratios on a non-FTE basis.",
+      "points": [
+        "Wholesale reliance falls {{wholesale_change:bps0}} across the reporting window.",
+        "Liquid assets rise to {{liquid4:pct0}} of total assets while deposit cost declines to {{deposit_cost4:pct2}}.",
+        "Maintain contingent borrowing capacity while protecting core deposit relationships."
+      ]
+    },
+    {
+      "type": "single_chart",
+      "title": "Core funding expands to {{core4:pct0}}",
+      "subtitle": "Core funding / total funding | non-FTE",
+      "source_note": "Source: synthetic ALCO ledger. {{meta.period:text}}. Ratios on a non-FTE basis.",
+      "chart": {
+        "kind": "line",
+        "categories": [
+          "{{meta.p1:text}}",
+          "{{meta.p2:text}}",
+          "{{meta.p3:text}}",
+          "{{meta.p4:text}}"
+        ],
+        "series": [
+          {
+            "name": "Core funding",
+            "refs": [
+              "core1",
+              "core2",
+              "core3",
+              "core4"
+            ]
+          }
+        ],
+        "number_format": "0%"
+      },
+      "takeaway": "Core deposits replace wholesale funding.\n\nWholesale funding falls to {{wholesale4:pct0}} of the mix."
+    },
+    {
+      "type": "two_chart",
+      "title": "Liquidity rises as deposit costs decline",
+      "subtitle": "Quarterly funding indicators | non-FTE",
+      "source_note": "Source: synthetic ALCO ledger. {{meta.period:text}}. Ratios on a non-FTE basis.",
+      "charts": [
+        {
+          "kind": "line",
+          "categories": [
+            "{{meta.p1:text}}",
+            "{{meta.p2:text}}",
+            "{{meta.p3:text}}",
+            "{{meta.p4:text}}"
+          ],
+          "series": [
+            {
+              "name": "Liquid assets",
+              "refs": [
+                "liquid1",
+                "liquid2",
+                "liquid3",
+                "liquid4"
+              ]
+            }
+          ],
+          "number_format": "0%",
+          "label": "Liquid assets / total assets"
+        },
+        {
+          "kind": "line",
+          "categories": [
+            "{{meta.p1:text}}",
+            "{{meta.p2:text}}",
+            "{{meta.p3:text}}",
+            "{{meta.p4:text}}"
+          ],
+          "series": [
+            {
+              "name": "Deposit cost",
+              "refs": [
+                "deposit_cost1",
+                "deposit_cost2",
+                "deposit_cost3",
+                "deposit_cost4"
+              ]
+            }
+          ],
+          "number_format": "0.00%",
+          "label": "Annualized deposit cost"
+        }
+      ],
+      "takeaway": "Keep liquidity capacity available as pricing conditions change."
+    },
+    {
+      "type": "section_divider",
+      "title": "Funding composition and definitions",
+      "subtitle": "Appendix | source controls and calculation support",
+      "source_note": "Source: synthetic ALCO ledger. {{meta.period:text}}. Ratios on a non-FTE basis."
+    },
+    {
+      "type": "appendix",
+      "title": "Funding components reconcile to the total",
+      "subtitle": "Funding composition | USD millions; non-FTE",
+      "source_note": "Source: synthetic ALCO ledger. {{meta.period:text}}. Ratios on a non-FTE basis.",
+      "table": {
+        "headers": [
+          "Funding source",
+          "Balance",
+          "Share"
+        ],
+        "rows": [
+          [
+            "Core deposits",
+            "{{core_funding:num0}}",
+            "{{core_pct:pct0}}"
+          ],
+          [
+            "Wholesale",
+            "{{wholesale_funding:num0}}",
+            "{{wholesale_pct:pct0}}"
+          ],
+          [
+            "Other funding",
+            "{{other_funding:num0}}",
+            "{{other_pct:pct0}}"
+          ],
+          [
+            "Total",
+            "{{total_funding:num0}}",
+            "{{total_share:pct0}}"
+          ]
+        ],
+        "widths": [
+          0.5,
+          0.25,
+          0.25
+        ]
+      },
+      "takeaway": "Other funding includes synthetic equity and other liabilities."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "observations": {
+    "total": {"value": "100", "unit": "usd_m", "period": "2026Q3", "basis": "non-FTE", "source": "Synthetic control"},
+    "a": {"value": "40", "unit": "usd_m", "period": "2026Q3", "basis": "non-FTE", "source": "Synthetic component"},
+    "b": {"value": "50", "unit": "usd_m", "period": "2026Q3", "basis": "non-FTE", "source": "Synthetic component"}
+  },
+  "derived": {},
+  "reconciliations": [{"name": "Intentionally broken control", "left": "total", "right": ["a", "b"], "tolerance": "0"}]
+}

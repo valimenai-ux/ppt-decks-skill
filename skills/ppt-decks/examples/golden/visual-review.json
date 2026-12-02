@@ -1,0 +1,143 @@
+{
+  "reviewed_on": "2026-12-01",
+  "reviewer": "Codex",
+  "renderer": "LibreOffice 26.8.2.2",
+  "status": "accepted for synthetic examples; CNB style pending",
+  "checks": [
+    "title/evidence agreement",
+    "legibility",
+    "no crowding or overlaps",
+    "native evidence and source notes",
+    "independent aspect layouts"
+  ],
+  "images": [
+    {
+      "path": "alco-funding-16x9/slides/slide-001.png",
+      "sha256": "984cc3a53276df5cb68236614c38f73089c84d8033ee50ea179bcccdfef464a9"
+    },
+    {
+      "path": "alco-funding-16x9/slides/slide-002.png",
+      "sha256": "72d3aa922cf593c2fc9f568f2c7cf7e66cfe5981636f134645656e43509c673f"
+    },
+    {
+      "path": "alco-funding-16x9/slides/slide-003.png",
+      "sha256": "bc06f460f36db823e7fdedffe9dd628324ecd60aadc44b8de4ef54d24251afe4"
+    },
+    {
+      "path": "alco-funding-16x9/slides/slide-004.png",
+      "sha256": "9bc84b00e234a81af2f7b186b498cb03cec7b763bd03e4d748b5c7bdfe459430"
+    },
+    {
+      "path": "alco-funding-16x9/slides/slide-005.png",
+      "sha256": "71b803bd195597bec83eac888c1249b23af475d15a73a052fd777411e0c44fde"
+    },
+    {
+      "path": "alco-funding-16x9/slides/slide-006.png",
+      "sha256": "78966f6d144421e7ba267b613a15ffd97a96c44a773309fdcbcad686d8b17da3"
+    },
+    {
+      "path": "alco-funding-4x3/slides/slide-001.png",
+      "sha256": "a09d75a059cf18905db7ab4f687a253717da675b287beac2b07fdf47393d5ba4"
+    },
+    {
+      "path": "alco-funding-4x3/slides/slide-002.png",
+      "sha256": "943afcaf52a1c3a2cbb0ab4231d9aac0b8b7707e39992871d8b8bc00044554e9"
+    },
+    {
+      "path": "alco-funding-4x3/slides/slide-003.png",
+      "sha256": "894d499ab19e3e7206b2da84d01ae12baad71f7a572100cb6c47e0b73f78f811"
+    },
+    {
+      "path": "alco-funding-4x3/slides/slide-004.png",
+      "sha256": "111d7cda56ff036c08ff3892cb9c025a8cf10be078545c74d1095f1a1d23db13"
+    },
+    {
+      "path": "alco-funding-4x3/slides/slide-005.png",
+      "sha256": "e3dca4b580e03bb3ad8a8b5b1c6ad2be94a4bc5c7e2b0e74f19dd0d912ccbb2f"
+    },
+    {
+      "path": "alco-funding-4x3/slides/slide-006.png",
+      "sha256": "f411f7f55625980ced80d1121728521df1e96512bad3430d9a7ad87b1a75a856"
+    },
+    {
+      "path": "margin-nim-16x9/slides/slide-001.png",
+      "sha256": "d7037a539afa83d2ce1dc9287d8d6c24da14f55287dc1850a289fdeef10efc31"
+    },
+    {
+      "path": "margin-nim-16x9/slides/slide-002.png",
+      "sha256": "2714e2e2a216b020c73b4c31c31cb61a5169d7565c86c81ff97ec2bee8cc82d9"
+    },
+    {
+      "path": "margin-nim-16x9/slides/slide-003.png",
+      "sha256": "ce2b95af26a05100dc7e37567593386ea7de6647ff4a86d479b1bd24c5c892c2"
+    },
+    {
+      "path": "margin-nim-16x9/slides/slide-004.png",
+      "sha256": "eed41c5a5a11b6cf77c4daa7b5c963dc0d83ffcdb0d84fb4ef7340aa7f2f8864"
+    },
+    {
+      "path": "margin-nim-16x9/slides/slide-005.png",
+      "sha256": "81cfa44aa62854189657ff6639f5d6494942e75811a145b2489c5a8f36bb6c46"
+    },
+    {
+      "path": "margin-nim-4x3/slides/slide-001.png",
+      "sha256": "3b8ce898012e74be86411dfb738536be8a2287f4b913be486e90a3d0f5e18d79"
+    },
+    {
+      "path": "margin-nim-4x3/slides/slide-002.png",
+      "sha256": "fcf36489e2f078ef8689d7cd231d6d28aafd16cd62a3a89e54e469c4ee2d1388"
+    },
+    {
+      "path": "margin-nim-4x3/slides/slide-003.png",
+      "sha256": "972c625757d9ab48e6151087c9608077c0c9de83ace0a78b163303344859ca94"
+    },
+    {
+      "path": "margin-nim-4x3/slides/slide-004.png",
+      "sha256": "b7ff94dd5f9b88845a8ef56135866c4f0717ae958045734df0578de73e0e2faf"
+    },
+    {
+      "path": "margin-nim-4x3/slides/slide-005.png",
+      "sha256": "a25985ce8590feebf6307ed31aa4a99d76a276976d6183ac357e6a8c2ff4acdd"
+    },
+    {
+      "path": "peer-analysis-16x9/slides/slide-001.png",
+      "sha256": "01dfec579ca71cdfaa6ae1b4d9349060923d6c7792831b3794ff9f39aa99c6f3"
+    },
+    {
+      "path": "peer-analysis-16x9/slides/slide-002.png",
+      "sha256": "d19d9a94bc1ddd4aed5be74257fb2734a640e94c6ff0253b5090f42f13cab5c5"
+    },
+    {
+      "path": "peer-analysis-16x9/slides/slide-003.png",
+      "sha256": "a72dbf0099e8b3e66e6c2512c0fe1e99be06bf2a0721ea9b65f363d4c8884409"
+    },
+    {
+      "path": "peer-analysis-16x9/slides/slide-004.png",
+      "sha256": "6f6b9250d26f37c26faa087fe4d10cd2f1d63444b0c5a8c0bd5e42fe7176d9c0"
+    },
+    {
+      "path": "peer-analysis-16x9/slides/slide-005.png",
+      "sha256": "f1bcf725b6adc32591e04bc2352492da103ecbb4b7272e8aa2db099dd7836746"
+    },
+    {
+      "path": "peer-analysis-4x3/slides/slide-001.png",
+      "sha256": "4c8c38a950484d5cd11c1641f0383faa9e16aae6e910a5c0d272d43f32103254"
+    },
+    {
+      "path": "peer-analysis-4x3/slides/slide-002.png",
+      "sha256": "c8651ae3661bad58888ce77e80cb8e4e52388c306ac252b9e5608bf9dd17e854"
+    },
+    {
+      "path": "peer-analysis-4x3/slides/slide-003.png",
+      "sha256": "baa75a3cfcc2346ac2726c8b37b2f8589895920ae9fba8490adb5ae56e276dbb"
+    },
+    {
+      "path": "peer-analysis-4x3/slides/slide-004.png",
+      "sha256": "9bb0e34b4ef150f6df92c454d6d506be0b61cafaa1c16846259ccfb420c3b6a2"
+    },
+    {
+      "path": "peer-analysis-4x3/slides/slide-005.png",
+      "sha256": "d48527e1dce85265e7c3999e5d9fc7c8a186f2d9245f49bccebfd1c1ade32f00"
+    }
+  ]
+}

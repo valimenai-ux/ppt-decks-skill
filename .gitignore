@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.DS_Store
+.claude/skills/ppt-decks/
+.github/skills/ppt-decks/
+.ppt-decks-stage-*/
+.ppt-decks-backup-*/
+corporate-local/
+*.local.json
+*.local.pptx
+*.potx
+.env
+.env.*

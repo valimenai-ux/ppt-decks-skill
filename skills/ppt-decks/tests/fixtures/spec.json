@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "name": "Synthetic builder verification",
+  "source_data": "source.json",
+  "slides": [
+    {
+      "type": "single_chart",
+      "title": "Margin rises to {{nim_current:pct2}}",
+      "subtitle": "NIM on a fully taxable equivalent basis",
+      "source_note": "Source: {{meta.source:text}}. {{meta.period:text}}.",
+      "chart": {"kind": "line", "categories": ["{{meta.prior:text}}", "{{meta.period:text}}"], "series": [{"name": "NIM", "refs": ["nim_prior", "nim_current"]}], "number_format": "0.00%"},
+      "takeaway": "Asset repricing offsets funding costs",
+      "notes": "The margin change is {{nim_change:bps0}}."
+    },
+    {
+      "type": "table",
+      "title": "Core deposits provide most funding",
+      "subtitle": "Deposit balances, USD millions",
+      "source_note": "Source: {{meta.source:text}}. {{meta.period:text}}.",
+      "table": {"headers": ["Funding source", "Balance"], "rows": [["Core deposits", "{{core_deposits:num0}}"], ["Wholesale deposits", "{{wholesale_deposits:num0}}"], ["Total deposits", "{{deposits_total:num0}}"]], "widths": [0.7, 0.3]},
+      "takeaway": "Core deposits represent {{core_share:pct0}} of funding"
+    },
+    {
+      "type": "peer_comparison",
+      "title": "CNB margin exceeds the peer median",
+      "subtitle": "NIM on a fully taxable equivalent basis",
+      "source_note": "Source: {{meta.source:text}}. {{meta.period:text}}.",
+      "peer": {"label": "NIM", "direction": "higher", "median_ref": "peer_nim_median", "records": [{"bank": "CNB", "role": "cnb", "ref": "nim_current"}, {"bank": "Peer A", "role": "peer", "ref": "peer_a"}, {"bank": "Peer B", "role": "peer", "ref": "peer_b"}, {"bank": "Peer C", "role": "peer", "ref": "peer_c"}, {"bank": "GSIB A", "role": "gsib", "ref": "gsib_a"}, {"bank": "GSIB B", "role": "gsib", "ref": "gsib_b"}]}
+    }
+  ]
+}

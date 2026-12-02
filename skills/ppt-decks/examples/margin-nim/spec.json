@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "name": "margin-nim",
+  "source_data": "data.json",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Margin improves as assets reprice",
+      "subtitle": "Synthetic margin review\n{{meta.period:text}}",
+      "source_note": "Source: synthetic management ledger. {{meta.period:text}}. FTE unless stated."
+    },
+    {
+      "type": "exec_summary",
+      "title": "Asset repricing expands NIM to {{nim4:pct2}}",
+      "subtitle": "Margin review | fully taxable equivalent",
+      "source_note": "Source: synthetic management ledger. {{meta.period:text}}. FTE unless stated.",
+      "points": [
+        "NIM rises {{nim_change:bps0}} from the prior quarter. Asset repricing contributes {{loan_effect:bps0}} before funding pressure.",
+        "Deposit costs offset part of the benefit. The deposit contribution is {{deposit_effect:bps0}}.",
+        "Keep pricing discipline while deposit costs offset repricing gains."
+      ]
+    },
+    {
+      "type": "single_chart",
+      "title": "NIM extends its recovery to {{nim4:pct2}}",
+      "subtitle": "Net interest margin | FTE, annualized",
+      "source_note": "Source: synthetic management ledger. {{meta.period:text}}. FTE unless stated.",
+      "chart": {
+        "kind": "line",
+        "categories": [
+          "{{meta.p1:text}}",
+          "{{meta.p2:text}}",
+          "{{meta.p3:text}}",
+          "{{meta.p4:text}}"
+        ],
+        "series": [
+          {
+            "name": "NIM",
+            "refs": [
+              "nim1",
+              "nim2",
+              "nim3",
+              "nim4"
+            ]
+          }
+        ],
+        "number_format": "0.00%"
+      },
+      "takeaway": "The quarterly increase is {{nim_change:bps0}}.\n\nRepricing remains the main contributor."
+    },
+    {
+      "type": "bridge",
+      "title": "Repricing more than offsets deposit pressure",
+      "subtitle": "NIM bridge | FTE; levels in percent, changes in basis points",
+      "source_note": "Source: synthetic management ledger. {{meta.period:text}}. FTE unless stated.",
+      "bridge": {
+        "start": "nim3",
+        "end": "nim4",
+        "changes": [
+          "loan_effect",
+          "deposit_effect",
+          "mix_effect"
+        ],
+        "categories": [
+          "Prior quarter",
+          "Loan repricing",
+          "Deposit cost",
+          "Mix",
+          "Current quarter"
+        ]
+      },
+      "takeaway": "Contribution estimates reconcile to the reported NIM change."
+    },
+    {
+      "type": "appendix",
+      "title": "NIM reconciles to annualized interest income",
+      "subtitle": "Calculation support | USD millions unless stated",
+      "source_note": "Source: synthetic management ledger. {{meta.period:text}}. FTE unless stated.",
+      "table": {
+        "headers": [
+          "Calculation input",
+          "Value"
+        ],
+        "rows": [
+          [
+            "Quarterly NII, FTE",
+            "{{quarter_nii:num0}}"
+          ],
+          [
+            "Annualization factor",
+            "{{annualizer:int}}"
+          ],
+          [
+            "Annualized NII, FTE",
+            "{{annualized_nii:num0}}"
+          ],
+          [
+            "Average earning assets",
+            "{{avg_earning_assets:num0}}"
+          ],
+          [
+            "NIM, FTE",
+            "{{calculated_nim:pct2}}"
+          ]
+        ],
+        "widths": [
+          0.7,
+          0.3
+        ]
+      },
+      "takeaway": "Quarterly NII is annualized before dividing by average earning assets."
+    }
+  ]
+}

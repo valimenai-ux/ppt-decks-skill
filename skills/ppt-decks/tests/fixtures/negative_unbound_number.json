@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "name": "Invalid literal metric fixture",
+  "source_data": "source.json",
+  "slides": [{"type": "title", "title": "Margin rises to 3.20%", "subtitle": "Synthetic verification", "source_note": "Source: synthetic test ledger"}]
+}

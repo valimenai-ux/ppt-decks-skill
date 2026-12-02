@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "pptx": "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/golden/peer-analysis-4x3.pptx",
+  "spec": "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/peer-analysis/spec.json",
+  "tokens": "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/tokens/design_tokens.json",
+  "passed": true,
+  "structural_passed": true,
+  "status": "PASSED",
+  "errors": [],
+  "warnings": [
+    {
+      "code": "VISUAL_REVIEW_REQUIRED",
+      "slide": null,
+      "message": "Inspect every rendered PNG for title/evidence agreement, legibility, crowding, alignment, and corporate template fidelity. Static lint cannot certify these."
+    }
+  ],
+  "render": {
+    "status": "rendered",
+    "renderer": "libreoffice",
+    "slides": [
+      "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/golden/peer-analysis-4x3/slides/slide-001.png",
+      "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/golden/peer-analysis-4x3/slides/slide-002.png",
+      "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/golden/peer-analysis-4x3/slides/slide-003.png",
+      "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/golden/peer-analysis-4x3/slides/slide-004.png",
+      "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/golden/peer-analysis-4x3/slides/slide-005.png"
+    ],
+    "dimensions": [
+      [
+        1440,
+        1080
+      ],
+      [
+        1440,
+        1080
+      ],
+      [
+        1440,
+        1080
+      ],
+      [
+        1440,
+        1080
+      ],
+      [
+        1440,
+        1080
+      ]
+    ],
+    "dpi": 144,
+    "metrics": {},
+    "visual_review_required": true
+  },
+  "visual_review_required": true,
+  "reconciliations": [
+    {
+      "name": "nim_0 ties to source numerator / denominator",
+      "left": "nim_0",
+      "right": [
+        "nim_0_calculated"
+      ],
+      "actual": "0.0312",
+      "expected": "0.0312",
+      "delta": "0.0000",
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "nim_1 ties to source numerator / denominator",
+      "left": "nim_1",
+      "right": [
+        "nim_1_calculated"
+      ],
+      "actual": "0.0280",
+      "expected": "0.0280",
+      "delta": "0.0000",
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "nim_2 ties to source numerator / denominator",
+      "left": "nim_2",
+      "right": [
+        "nim_2_calculated"
+      ],
+      "actual": "0.0300",
+      "expected": "0.0300",
+      "delta": "0.0000",
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "nim_3 ties to source numerator / denominator",
+      "left": "nim_3",
+      "right": [
+        "nim_3_calculated"
+      ],
+      "actual": "0.0330",
+      "expected": "0.0330",
+      "delta": "0.0000",
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "nim_4 ties to source numerator / denominator",
+      "left": "nim_4",
+      "right": [
+        "nim_4_calculated"
+      ],
+      "actual": "0.0340",
+      "expected": "0.0340",
+      "delta": "0.0000",
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "nim_5 ties to source numerator / denominator",
+      "left": "nim_5",
+      "right": [
+        "nim_5_calculated"
+      ],
+      "actual": "0.0290",
+      "expected": "0.0290",
+      "delta": "0.0000",
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "nim_6 ties to source numerator / denominator",
+      "left": "nim_6",
+      "right": [
+        "nim_6_calculated"
+      ],
+      "actual": "0.0300",
+      "expected": "0.0300",
+      "delta": "0.0000",
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "eff_0 ties to source numerator / denominator",
+      "left": "eff_0",
+      "right": [
+        "eff_0_calculated"
+      ],
+      "actual": "0.575",
+      "expected": "0.575",
+      "delta": "0.000",
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "eff_1 ties to source numerator / denominator",
+      "left": "eff_1",
+      "right": [
+        "eff_1_calculated"
+      ],
+      "actual": "0.620",
+      "expected": "0.620",
+      "delta": "0.000",
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "eff_2 ties to source numerator / denominator",
+      "left": "eff_2",
+      "right": [
+        "eff_2_calculated"
+      ],
+      "actual": "0.600",
+      "expected": "0.600",
+      "delta": "0.000",
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "eff_3 ties to source numerator / denominator",
+      "left": "eff_3",
+      "right": [
+        "eff_3_calculated"
+      ],
+      "actual": "0.570",
+      "expected": "0.570",
+      "delta": "0.000",
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "eff_4 ties to source numerator / denominator",
+      "left": "eff_4",
+      "right": [
+        "eff_4_calculated"
+      ],
+      "actual": "0.550",
+      "expected": "0.550",
+      "delta": "0.000",
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "eff_5 ties to source numerator / denominator",
+      "left": "eff_5",
+      "right": [
+        "eff_5_calculated"
+      ],
+      "actual": "0.580",
+      "expected": "0.580",
+      "delta": "0.000",
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "eff_6 ties to source numerator / denominator",
+      "left": "eff_6",
+      "right": [
+        "eff_6_calculated"
+      ],
+      "actual": "0.560",
+      "expected": "0.560",
+      "delta": "0.000",
+      "tolerance": "0.000001"
+    }
+  ],
+  "synthetic": true,
+  "slide_count": 5,
+  "ratio": "4:3",
+  "report_path": "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/golden/peer-analysis-4x3/report.json"
+}

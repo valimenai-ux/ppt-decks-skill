@@ -1,0 +1,895 @@
+{
+  "schema_version": 1,
+  "ratio": "4:3",
+  "synthetic": true,
+  "spec_sha256": "98760b5bab99ed9a12f4e402a6cd88d78bc94a9acf2701663b7c9c3c0fc3e294",
+  "data_sha256": "59ec48322481e5eed651055bb1839d155b13ebd9c085bb49939ab9a4dd2c5715",
+  "tokens_sha256": "d477809e4a9c5f66ebabfe0d1f8e6059b563cf9284261b926263555c9f48fb3a",
+  "pptx_sha256": "7bac973e21b4e9ab40a6fea281f5dcc71f2a10e585ba978d58877f9f75929104",
+  "template_sha256": null,
+  "template_path": null,
+  "spec_path": "spec.json",
+  "data_path": "data.json",
+  "slides": [
+    {
+      "type": "title",
+      "objects": [
+        {
+          "kind": "text",
+          "name": "cover_title",
+          "box": [
+            0.5,
+            2.0,
+            8.4,
+            1.5
+          ],
+          "text": "Core funding reduces wholesale reliance",
+          "role": "cover",
+          "font_size": 34
+        },
+        {
+          "kind": "text",
+          "name": "cover_subtitle",
+          "box": [
+            0.5,
+            4.0,
+            8.4,
+            0.8
+          ],
+          "text": "Synthetic ALCO funding update\nQ3 2026",
+          "role": "body",
+          "font_size": 18
+        },
+        {
+          "kind": "text",
+          "name": "source",
+          "box": [
+            0.5,
+            6.65,
+            8.5,
+            0.45
+          ],
+          "text": "Source: synthetic ALCO ledger. Q3 2026. Ratios on a non-FTE basis.",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "text",
+          "name": "footer",
+          "box": [
+            0.5,
+            7.15,
+            8.5,
+            0.2
+          ],
+          "text": "SYNTHETIC EXAMPLE | Not CNB results",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "text",
+          "name": "page",
+          "box": [
+            9.1,
+            7.15,
+            0.4,
+            0.2
+          ],
+          "text": "1",
+          "role": "note",
+          "font_size": 10
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "type": "exec_summary",
+      "objects": [
+        {
+          "kind": "text",
+          "name": "title",
+          "box": [
+            0.5,
+            0.4,
+            9,
+            0.95
+          ],
+          "text": "Core funding reaches 75% of the mix",
+          "role": "title",
+          "font_size": 27
+        },
+        {
+          "kind": "text",
+          "name": "subtitle",
+          "box": [
+            0.5,
+            1.45,
+            9,
+            0.4
+          ],
+          "text": "Funding review | ratios before balances",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "text",
+          "name": "summary_1",
+          "box": [
+            0.5,
+            2.0,
+            9,
+            1.0
+          ],
+          "text": "Wholesale reliance falls 500 bps across the reporting window.",
+          "role": "body",
+          "font_size": 18
+        },
+        {
+          "kind": "text",
+          "name": "summary_2",
+          "box": [
+            0.5,
+            3.4,
+            9,
+            1.0
+          ],
+          "text": "Liquid assets rise to 28% of total assets while deposit cost declines to 2.00%.",
+          "role": "body",
+          "font_size": 18
+        },
+        {
+          "kind": "text",
+          "name": "summary_3",
+          "box": [
+            0.5,
+            4.8,
+            9,
+            1.0
+          ],
+          "text": "Maintain contingent borrowing capacity while protecting core deposit relationships.",
+          "role": "body",
+          "font_size": 18
+        },
+        {
+          "kind": "text",
+          "name": "source",
+          "box": [
+            0.5,
+            6.65,
+            8.5,
+            0.45
+          ],
+          "text": "Source: synthetic ALCO ledger. Q3 2026. Ratios on a non-FTE basis.",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "text",
+          "name": "footer",
+          "box": [
+            0.5,
+            7.15,
+            8.5,
+            0.2
+          ],
+          "text": "SYNTHETIC EXAMPLE | Not CNB results",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "text",
+          "name": "page",
+          "box": [
+            9.1,
+            7.15,
+            0.4,
+            0.2
+          ],
+          "text": "2",
+          "role": "note",
+          "font_size": 10
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "type": "single_chart",
+      "objects": [
+        {
+          "kind": "text",
+          "name": "title",
+          "box": [
+            0.5,
+            0.4,
+            9,
+            0.95
+          ],
+          "text": "Core funding expands to 75%",
+          "role": "title",
+          "font_size": 27
+        },
+        {
+          "kind": "text",
+          "name": "subtitle",
+          "box": [
+            0.5,
+            1.45,
+            9,
+            0.4
+          ],
+          "text": "Core funding / total funding | non-FTE",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "chart",
+          "name": "chart",
+          "box": [
+            0.5,
+            2.0,
+            6.05,
+            4.15
+          ],
+          "chart_kind": "line",
+          "categories": [
+            "Q4 2025",
+            "Q1 2026",
+            "Q2 2026",
+            "Q3 2026"
+          ],
+          "series": [
+            {
+              "name": "Core funding",
+              "values": [
+                0.7,
+                0.71,
+                0.73,
+                0.75
+              ],
+              "refs": [
+                "core1",
+                "core2",
+                "core3",
+                "core4"
+              ]
+            }
+          ],
+          "number_format": "0%",
+          "font_size": 13,
+          "highlight": null
+        },
+        {
+          "kind": "text",
+          "name": "takeaway",
+          "box": [
+            6.9,
+            2.2,
+            2.6,
+            3.75
+          ],
+          "text": "Core deposits replace wholesale funding.\n\nWholesale funding falls to 15% of the mix.",
+          "role": "takeaway",
+          "font_size": 19
+        },
+        {
+          "kind": "text",
+          "name": "source",
+          "box": [
+            0.5,
+            6.65,
+            8.5,
+            0.45
+          ],
+          "text": "Source: synthetic ALCO ledger. Q3 2026. Ratios on a non-FTE basis.",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "text",
+          "name": "footer",
+          "box": [
+            0.5,
+            7.15,
+            8.5,
+            0.2
+          ],
+          "text": "SYNTHETIC EXAMPLE | Not CNB results",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "text",
+          "name": "page",
+          "box": [
+            9.1,
+            7.15,
+            0.4,
+            0.2
+          ],
+          "text": "3",
+          "role": "note",
+          "font_size": 10
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "type": "two_chart",
+      "objects": [
+        {
+          "kind": "text",
+          "name": "title",
+          "box": [
+            0.5,
+            0.4,
+            9,
+            0.95
+          ],
+          "text": "Liquidity rises as deposit costs decline",
+          "role": "title",
+          "font_size": 27
+        },
+        {
+          "kind": "text",
+          "name": "subtitle",
+          "box": [
+            0.5,
+            1.45,
+            9,
+            0.4
+          ],
+          "text": "Quarterly funding indicators | non-FTE",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "text",
+          "name": "label_left",
+          "box": [
+            0.5,
+            1.95,
+            4.3,
+            0.3
+          ],
+          "text": "Liquid assets / total assets",
+          "role": "chart",
+          "font_size": 13
+        },
+        {
+          "kind": "chart",
+          "name": "chart_left",
+          "box": [
+            0.5,
+            2.2,
+            4.3,
+            3.8
+          ],
+          "chart_kind": "line",
+          "categories": [
+            "Q4 2025",
+            "Q1 2026",
+            "Q2 2026",
+            "Q3 2026"
+          ],
+          "series": [
+            {
+              "name": "Liquid assets",
+              "values": [
+                0.24,
+                0.25,
+                0.26,
+                0.28
+              ],
+              "refs": [
+                "liquid1",
+                "liquid2",
+                "liquid3",
+                "liquid4"
+              ]
+            }
+          ],
+          "number_format": "0%",
+          "font_size": 13,
+          "highlight": null
+        },
+        {
+          "kind": "text",
+          "name": "label_right",
+          "box": [
+            5.2,
+            1.95,
+            4.3,
+            0.3
+          ],
+          "text": "Annualized deposit cost",
+          "role": "chart",
+          "font_size": 13
+        },
+        {
+          "kind": "chart",
+          "name": "chart_right",
+          "box": [
+            5.2,
+            2.2,
+            4.3,
+            3.8
+          ],
+          "chart_kind": "line",
+          "categories": [
+            "Q4 2025",
+            "Q1 2026",
+            "Q2 2026",
+            "Q3 2026"
+          ],
+          "series": [
+            {
+              "name": "Deposit cost",
+              "values": [
+                0.023,
+                0.0225,
+                0.0215,
+                0.02
+              ],
+              "refs": [
+                "deposit_cost1",
+                "deposit_cost2",
+                "deposit_cost3",
+                "deposit_cost4"
+              ]
+            }
+          ],
+          "number_format": "0.00%",
+          "font_size": 13,
+          "highlight": null
+        },
+        {
+          "kind": "text",
+          "name": "comparison_note",
+          "box": [
+            0.5,
+            6.15,
+            9,
+            0.4
+          ],
+          "text": "Keep liquidity capacity available as pricing conditions change.",
+          "role": "body",
+          "font_size": 18
+        },
+        {
+          "kind": "text",
+          "name": "source",
+          "box": [
+            0.5,
+            6.65,
+            8.5,
+            0.45
+          ],
+          "text": "Source: synthetic ALCO ledger. Q3 2026. Ratios on a non-FTE basis.",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "text",
+          "name": "footer",
+          "box": [
+            0.5,
+            7.15,
+            8.5,
+            0.2
+          ],
+          "text": "SYNTHETIC EXAMPLE | Not CNB results",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "text",
+          "name": "page",
+          "box": [
+            9.1,
+            7.15,
+            0.4,
+            0.2
+          ],
+          "text": "4",
+          "role": "note",
+          "font_size": 10
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "type": "section_divider",
+      "objects": [
+        {
+          "kind": "text",
+          "name": "section_title",
+          "box": [
+            0.5,
+            2.3,
+            8.5,
+            1.3
+          ],
+          "text": "Funding composition and definitions",
+          "role": "section",
+          "font_size": 32
+        },
+        {
+          "kind": "text",
+          "name": "section_subtitle",
+          "box": [
+            0.5,
+            4.0,
+            8.5,
+            0.8
+          ],
+          "text": "Appendix | source controls and calculation support",
+          "role": "body",
+          "font_size": 18
+        },
+        {
+          "kind": "text",
+          "name": "source",
+          "box": [
+            0.5,
+            6.65,
+            8.5,
+            0.45
+          ],
+          "text": "Source: synthetic ALCO ledger. Q3 2026. Ratios on a non-FTE basis.",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "text",
+          "name": "footer",
+          "box": [
+            0.5,
+            7.15,
+            8.5,
+            0.2
+          ],
+          "text": "SYNTHETIC EXAMPLE | Not CNB results",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "text",
+          "name": "page",
+          "box": [
+            9.1,
+            7.15,
+            0.4,
+            0.2
+          ],
+          "text": "5",
+          "role": "note",
+          "font_size": 10
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "type": "appendix",
+      "objects": [
+        {
+          "kind": "text",
+          "name": "title",
+          "box": [
+            0.5,
+            0.4,
+            9,
+            0.95
+          ],
+          "text": "Funding components reconcile to the total",
+          "role": "title",
+          "font_size": 27
+        },
+        {
+          "kind": "text",
+          "name": "subtitle",
+          "box": [
+            0.5,
+            1.45,
+            9,
+            0.4
+          ],
+          "text": "Funding composition | USD millions; non-FTE",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "table",
+          "name": "table",
+          "box": [
+            0.5,
+            2.0,
+            9,
+            2.5
+          ],
+          "rows": [
+            [
+              "Funding source",
+              "Balance",
+              "Share"
+            ],
+            [
+              "Core deposits",
+              "75,000",
+              "75%"
+            ],
+            [
+              "Wholesale",
+              "15,000",
+              "15%"
+            ],
+            [
+              "Other funding",
+              "10,000",
+              "10%"
+            ],
+            [
+              "Total",
+              "100,000",
+              "100%"
+            ]
+          ],
+          "widths": [
+            0.5,
+            0.25,
+            0.25
+          ],
+          "font_size": 14
+        },
+        {
+          "kind": "text",
+          "name": "table_note",
+          "box": [
+            0.5,
+            5.75,
+            9,
+            0.65
+          ],
+          "text": "Other funding includes synthetic equity and other liabilities.",
+          "role": "body",
+          "font_size": 18
+        },
+        {
+          "kind": "text",
+          "name": "source",
+          "box": [
+            0.5,
+            6.65,
+            8.5,
+            0.45
+          ],
+          "text": "Source: synthetic ALCO ledger. Q3 2026. Ratios on a non-FTE basis.",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "text",
+          "name": "footer",
+          "box": [
+            0.5,
+            7.15,
+            8.5,
+            0.2
+          ],
+          "text": "SYNTHETIC EXAMPLE | Not CNB results",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "text",
+          "name": "page",
+          "box": [
+            9.1,
+            7.15,
+            0.4,
+            0.2
+          ],
+          "text": "6",
+          "role": "note",
+          "font_size": 10
+        }
+      ],
+      "notes": ""
+    }
+  ],
+  "reconciliations": [
+    {
+      "name": "Funding total",
+      "left": "total_funding",
+      "right": [
+        "core_funding",
+        "wholesale_funding",
+        "other_funding"
+      ],
+      "actual": "100000",
+      "expected": "100000",
+      "delta": "0",
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "Core funding mix",
+      "left": "core4",
+      "right": [
+        "core_pct"
+      ],
+      "actual": "0.75",
+      "expected": "0.75",
+      "delta": "0.00",
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "Wholesale funding mix",
+      "left": "wholesale4",
+      "right": [
+        "wholesale_pct"
+      ],
+      "actual": "0.15",
+      "expected": "0.15",
+      "delta": "0.00",
+      "tolerance": "0.000001"
+    }
+  ],
+  "lineage": {
+    "core1": {
+      "value": "0.70",
+      "source_observations": [
+        "core1"
+      ]
+    },
+    "core2": {
+      "value": "0.71",
+      "source_observations": [
+        "core2"
+      ]
+    },
+    "core3": {
+      "value": "0.73",
+      "source_observations": [
+        "core3"
+      ]
+    },
+    "core4": {
+      "value": "0.75",
+      "source_observations": [
+        "core4"
+      ]
+    },
+    "wholesale1": {
+      "value": "0.20",
+      "source_observations": [
+        "wholesale1"
+      ]
+    },
+    "wholesale2": {
+      "value": "0.19",
+      "source_observations": [
+        "wholesale2"
+      ]
+    },
+    "wholesale3": {
+      "value": "0.17",
+      "source_observations": [
+        "wholesale3"
+      ]
+    },
+    "wholesale4": {
+      "value": "0.15",
+      "source_observations": [
+        "wholesale4"
+      ]
+    },
+    "liquid1": {
+      "value": "0.24",
+      "source_observations": [
+        "liquid1"
+      ]
+    },
+    "liquid2": {
+      "value": "0.25",
+      "source_observations": [
+        "liquid2"
+      ]
+    },
+    "liquid3": {
+      "value": "0.26",
+      "source_observations": [
+        "liquid3"
+      ]
+    },
+    "liquid4": {
+      "value": "0.28",
+      "source_observations": [
+        "liquid4"
+      ]
+    },
+    "deposit_cost1": {
+      "value": "0.0230",
+      "source_observations": [
+        "deposit_cost1"
+      ]
+    },
+    "deposit_cost2": {
+      "value": "0.0225",
+      "source_observations": [
+        "deposit_cost2"
+      ]
+    },
+    "deposit_cost3": {
+      "value": "0.0215",
+      "source_observations": [
+        "deposit_cost3"
+      ]
+    },
+    "deposit_cost4": {
+      "value": "0.0200",
+      "source_observations": [
+        "deposit_cost4"
+      ]
+    },
+    "core_funding": {
+      "value": "75000",
+      "source_observations": [
+        "core_funding"
+      ]
+    },
+    "wholesale_funding": {
+      "value": "15000",
+      "source_observations": [
+        "wholesale_funding"
+      ]
+    },
+    "other_funding": {
+      "value": "10000",
+      "source_observations": [
+        "other_funding"
+      ]
+    },
+    "total_funding": {
+      "value": "100000",
+      "source_observations": [
+        "total_funding"
+      ]
+    },
+    "core_pct": {
+      "value": "0.75",
+      "source_observations": [
+        "core_funding",
+        "total_funding"
+      ]
+    },
+    "wholesale_pct": {
+      "value": "0.15",
+      "source_observations": [
+        "total_funding",
+        "wholesale_funding"
+      ]
+    },
+    "other_pct": {
+      "value": "0.1",
+      "source_observations": [
+        "other_funding",
+        "total_funding"
+      ]
+    },
+    "wholesale_change": {
+      "value": "0.05",
+      "source_observations": [
+        "wholesale1",
+        "wholesale4"
+      ]
+    },
+    "total_share": {
+      "value": "1.00",
+      "source_observations": [
+        "core_funding",
+        "other_funding",
+        "total_funding",
+        "wholesale_funding"
+      ]
+    }
+  }
+}

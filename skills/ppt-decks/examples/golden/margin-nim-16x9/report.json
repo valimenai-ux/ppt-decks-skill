@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "pptx": "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/golden/margin-nim-16x9.pptx",
+  "spec": "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/margin-nim/spec.json",
+  "tokens": "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/tokens/design_tokens.json",
+  "passed": true,
+  "structural_passed": true,
+  "status": "PASSED",
+  "errors": [],
+  "warnings": [
+    {
+      "code": "VISUAL_REVIEW_REQUIRED",
+      "slide": null,
+      "message": "Inspect every rendered PNG for title/evidence agreement, legibility, crowding, alignment, and corporate template fidelity. Static lint cannot certify these."
+    }
+  ],
+  "render": {
+    "status": "rendered",
+    "renderer": "libreoffice",
+    "slides": [
+      "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/golden/margin-nim-16x9/slides/slide-001.png",
+      "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/golden/margin-nim-16x9/slides/slide-002.png",
+      "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/golden/margin-nim-16x9/slides/slide-003.png",
+      "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/golden/margin-nim-16x9/slides/slide-004.png",
+      "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/golden/margin-nim-16x9/slides/slide-005.png"
+    ],
+    "dimensions": [
+      [
+        1920,
+        1080
+      ],
+      [
+        1920,
+        1080
+      ],
+      [
+        1920,
+        1080
+      ],
+      [
+        1920,
+        1080
+      ],
+      [
+        1920,
+        1080
+      ]
+    ],
+    "dpi": 144,
+    "metrics": {},
+    "visual_review_required": true
+  },
+  "visual_review_required": true,
+  "reconciliations": [
+    {
+      "name": "NIM equals annualized NII over earning assets",
+      "left": "nim4",
+      "right": [
+        "calculated_nim"
+      ],
+      "actual": "0.0312",
+      "expected": "0.0312",
+      "delta": "0.0000",
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "Balance sheet control",
+      "left": "assets",
+      "right": [
+        "loans",
+        "securities",
+        "cash"
+      ],
+      "actual": "100000",
+      "expected": "100000",
+      "delta": "0",
+      "tolerance": "0.000001"
+    }
+  ],
+  "synthetic": true,
+  "slide_count": 5,
+  "ratio": "16:9",
+  "report_path": "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/golden/margin-nim-16x9/report.json"
+}
