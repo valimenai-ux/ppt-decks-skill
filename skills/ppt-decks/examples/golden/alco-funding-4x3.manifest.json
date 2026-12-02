@@ -2,10 +2,10 @@
   "schema_version": 1,
   "ratio": "4:3",
   "synthetic": true,
-  "spec_sha256": "98760b5bab99ed9a12f4e402a6cd88d78bc94a9acf2701663b7c9c3c0fc3e294",
-  "data_sha256": "59ec48322481e5eed651055bb1839d155b13ebd9c085bb49939ab9a4dd2c5715",
-  "tokens_sha256": "d477809e4a9c5f66ebabfe0d1f8e6059b563cf9284261b926263555c9f48fb3a",
-  "pptx_sha256": "7bac973e21b4e9ab40a6fea281f5dcc71f2a10e585ba978d58877f9f75929104",
+  "spec_sha256": "36ed1ad935d95e898a79d14cbb10513e99b38f31a3d330b71889a1dbad71c8e2",
+  "data_sha256": "aa961aeff5d46e89eff0846803981f6ada826ac10a0bc151cedf49c972d500bb",
+  "tokens_sha256": "a81ed0bac592d7756a1c3db593867d269fbd16967fcf685053f32276c2000c4d",
+  "pptx_sha256": "98b1bcd55d914ca2c6fde9f3d8be56192562add427532f2e68fc706011a4be39",
   "template_sha256": null,
   "template_path": null,
   "spec_path": "spec.json",
@@ -23,7 +23,7 @@
             8.4,
             1.5
           ],
-          "text": "Core funding reduces wholesale reliance",
+          "text": "Core funding replaces wholesale",
           "role": "cover",
           "font_size": 34
         },
@@ -42,25 +42,12 @@
         },
         {
           "kind": "text",
-          "name": "source",
-          "box": [
-            0.5,
-            6.65,
-            8.5,
-            0.45
-          ],
-          "text": "Source: synthetic ALCO ledger. Q3 2026. Ratios on a non-FTE basis.",
-          "role": "note",
-          "font_size": 10
-        },
-        {
-          "kind": "text",
           "name": "footer",
           "box": [
             0.5,
             7.15,
             8.5,
-            0.2
+            0.25
           ],
           "text": "SYNTHETIC EXAMPLE | Not CNB results",
           "role": "note",
@@ -73,7 +60,7 @@
             9.1,
             7.15,
             0.4,
-            0.2
+            0.25
           ],
           "text": "1",
           "role": "note",
@@ -92,7 +79,7 @@
             0.5,
             0.4,
             9,
-            0.95
+            1.0
           ],
           "text": "Core funding reaches 75% of the mix",
           "role": "title",
@@ -113,42 +100,260 @@
         },
         {
           "kind": "text",
+          "name": "summary_lead_1",
+          "box": [
+            0.5,
+            3.6,
+            9,
+            0.4
+          ],
+          "text": "Core deposits are replacing wholesale funding.",
+          "role": "body",
+          "font_size": 18,
+          "bold": true
+        },
+        {
+          "kind": "text",
           "name": "summary_1",
           "box": [
             0.5,
-            2.0,
+            4.0,
             9,
-            1.0
+            0.4
           ],
-          "text": "Wholesale reliance falls 500 bps across the reporting window.",
+          "text": "Wholesale reliance is down to 15% of the mix.",
           "role": "body",
           "font_size": 18
+        },
+        {
+          "kind": "rule",
+          "name": "rule_summary_2",
+          "box": [
+            0.5,
+            4.5,
+            9.0,
+            0
+          ]
+        },
+        {
+          "kind": "text",
+          "name": "summary_lead_2",
+          "box": [
+            0.5,
+            4.6,
+            9,
+            0.4
+          ],
+          "text": "Liquidity and cost both improve.",
+          "role": "body",
+          "font_size": 18,
+          "bold": true
         },
         {
           "kind": "text",
           "name": "summary_2",
           "box": [
             0.5,
-            3.4,
+            5.0,
             9,
-            1.0
+            0.4
           ],
-          "text": "Liquid assets rise to 28% of total assets while deposit cost declines to 2.00%.",
+          "text": "Liquid assets reach 28% of total assets.",
           "role": "body",
           "font_size": 18
+        },
+        {
+          "kind": "rule",
+          "name": "rule_summary_3",
+          "box": [
+            0.5,
+            5.5,
+            9.0,
+            0
+          ]
+        },
+        {
+          "kind": "text",
+          "name": "summary_lead_3",
+          "box": [
+            0.5,
+            5.6,
+            9,
+            0.4
+          ],
+          "text": "Keep contingent borrowing capacity.",
+          "role": "body",
+          "font_size": 18,
+          "bold": true
         },
         {
           "kind": "text",
           "name": "summary_3",
           "box": [
             0.5,
-            4.8,
+            6.0,
             9,
-            1.0
+            0.4
           ],
-          "text": "Maintain contingent borrowing capacity while protecting core deposit relationships.",
+          "text": "Protect core deposit relationships as pricing changes.",
           "role": "body",
           "font_size": 18
+        },
+        {
+          "kind": "rule",
+          "name": "rule_kpi_1",
+          "box": [
+            0.5,
+            2.0,
+            2.8,
+            0
+          ]
+        },
+        {
+          "kind": "text",
+          "name": "kpi_1_value",
+          "box": [
+            0.5,
+            2.1,
+            2.8,
+            0.6
+          ],
+          "text": "75%",
+          "role": "kpi",
+          "font_size": 30,
+          "bold": true,
+          "ink": "accent"
+        },
+        {
+          "kind": "text",
+          "name": "kpi_1_label",
+          "box": [
+            0.5,
+            2.7,
+            2.8,
+            0.3
+          ],
+          "text": "Core funding share",
+          "role": "chart",
+          "font_size": 13,
+          "ink": "ink"
+        },
+        {
+          "kind": "text",
+          "name": "kpi_1_caption",
+          "box": [
+            0.5,
+            3.0,
+            2.8,
+            0.3
+          ],
+          "text": "Of total funding",
+          "role": "chart",
+          "font_size": 13
+        },
+        {
+          "kind": "rule",
+          "name": "rule_kpi_2",
+          "box": [
+            3.6,
+            2.0,
+            2.8,
+            0
+          ]
+        },
+        {
+          "kind": "text",
+          "name": "kpi_2_value",
+          "box": [
+            3.6,
+            2.1,
+            2.8,
+            0.6
+          ],
+          "text": "500 bps",
+          "role": "kpi",
+          "font_size": 30,
+          "bold": true,
+          "ink": "accent"
+        },
+        {
+          "kind": "text",
+          "name": "kpi_2_label",
+          "box": [
+            3.6,
+            2.7,
+            2.8,
+            0.3
+          ],
+          "text": "Lower wholesale reliance",
+          "role": "chart",
+          "font_size": 13,
+          "ink": "ink"
+        },
+        {
+          "kind": "text",
+          "name": "kpi_2_caption",
+          "box": [
+            3.6,
+            3.0,
+            2.8,
+            0.3
+          ],
+          "text": "Since Q4 2025",
+          "role": "chart",
+          "font_size": 13
+        },
+        {
+          "kind": "rule",
+          "name": "rule_kpi_3",
+          "box": [
+            6.7,
+            2.0,
+            2.8,
+            0
+          ]
+        },
+        {
+          "kind": "text",
+          "name": "kpi_3_value",
+          "box": [
+            6.7,
+            2.1,
+            2.8,
+            0.6
+          ],
+          "text": "2.00%",
+          "role": "kpi",
+          "font_size": 30,
+          "bold": true,
+          "ink": "accent"
+        },
+        {
+          "kind": "text",
+          "name": "kpi_3_label",
+          "box": [
+            6.7,
+            2.7,
+            2.8,
+            0.3
+          ],
+          "text": "Deposit cost",
+          "role": "chart",
+          "font_size": 13,
+          "ink": "ink"
+        },
+        {
+          "kind": "text",
+          "name": "kpi_3_caption",
+          "box": [
+            6.7,
+            3.0,
+            2.8,
+            0.3
+          ],
+          "text": "Annualized",
+          "role": "chart",
+          "font_size": 13
         },
         {
           "kind": "text",
@@ -170,7 +375,7 @@
             0.5,
             7.15,
             8.5,
-            0.2
+            0.25
           ],
           "text": "SYNTHETIC EXAMPLE | Not CNB results",
           "role": "note",
@@ -183,7 +388,7 @@
             9.1,
             7.15,
             0.4,
-            0.2
+            0.25
           ],
           "text": "2",
           "role": "note",
@@ -202,9 +407,9 @@
             0.5,
             0.4,
             9,
-            0.95
+            1.0
           ],
-          "text": "Core funding expands to 75%",
+          "text": "Core funding expands to 75% of the mix",
           "role": "title",
           "font_size": 27
         },
@@ -217,7 +422,7 @@
             9,
             0.4
           ],
-          "text": "Core funding / total funding | non-FTE",
+          "text": "Share of total funding | non-FTE",
           "role": "note",
           "font_size": 10
         },
@@ -230,7 +435,7 @@
             6.05,
             4.15
           ],
-          "chart_kind": "line",
+          "chart_kind": "stacked_column",
           "categories": [
             "Q4 2025",
             "Q1 2026",
@@ -239,7 +444,7 @@
           ],
           "series": [
             {
-              "name": "Core funding",
+              "name": "Core deposits",
               "values": [
                 0.7,
                 0.71,
@@ -252,11 +457,47 @@
                 "core3",
                 "core4"
               ]
+            },
+            {
+              "name": "Wholesale",
+              "values": [
+                0.2,
+                0.19,
+                0.17,
+                0.15
+              ],
+              "refs": [
+                "wholesale1",
+                "wholesale2",
+                "wholesale3",
+                "wholesale4"
+              ]
+            },
+            {
+              "name": "Other",
+              "values": [
+                0.1,
+                0.1,
+                0.1,
+                0.1
+              ],
+              "refs": [
+                "other1",
+                "other2",
+                "other3",
+                "other4"
+              ]
             }
           ],
           "number_format": "0%",
           "font_size": 13,
-          "highlight": null
+          "labels": "direct",
+          "legend": true,
+          "axis": {
+            "min": 0.0,
+            "max": null
+          },
+          "signed": false
         },
         {
           "kind": "text",
@@ -267,7 +508,7 @@
             2.6,
             3.75
           ],
-          "text": "Core deposits replace wholesale funding.\n\nWholesale funding falls to 15% of the mix.",
+          "text": "Core deposits replace wholesale funding.\n\nWholesale falls to 15% of the mix.",
           "role": "takeaway",
           "font_size": 19
         },
@@ -291,7 +532,7 @@
             0.5,
             7.15,
             8.5,
-            0.2
+            0.25
           ],
           "text": "SYNTHETIC EXAMPLE | Not CNB results",
           "role": "note",
@@ -304,7 +545,7 @@
             9.1,
             7.15,
             0.4,
-            0.2
+            0.25
           ],
           "text": "3",
           "role": "note",
@@ -323,7 +564,7 @@
             0.5,
             0.4,
             9,
-            0.95
+            1.0
           ],
           "text": "Liquidity rises as deposit costs decline",
           "role": "title",
@@ -360,9 +601,9 @@
           "name": "chart_left",
           "box": [
             0.5,
-            2.2,
+            2.3,
             4.3,
-            3.8
+            3.7
           ],
           "chart_kind": "line",
           "categories": [
@@ -390,7 +631,13 @@
           ],
           "number_format": "0%",
           "font_size": 13,
-          "highlight": null
+          "labels": "direct",
+          "legend": false,
+          "axis": {
+            "min": null,
+            "max": null
+          },
+          "signed": false
         },
         {
           "kind": "text",
@@ -410,9 +657,9 @@
           "name": "chart_right",
           "box": [
             5.2,
-            2.2,
+            2.3,
             4.3,
-            3.8
+            3.7
           ],
           "chart_kind": "line",
           "categories": [
@@ -440,7 +687,13 @@
           ],
           "number_format": "0.00%",
           "font_size": 13,
-          "highlight": null
+          "labels": "direct",
+          "legend": false,
+          "axis": {
+            "min": null,
+            "max": null
+          },
+          "signed": false
         },
         {
           "kind": "text",
@@ -475,7 +728,7 @@
             0.5,
             7.15,
             8.5,
-            0.2
+            0.25
           ],
           "text": "SYNTHETIC EXAMPLE | Not CNB results",
           "role": "note",
@@ -488,9 +741,136 @@
             9.1,
             7.15,
             0.4,
-            0.2
+            0.25
           ],
           "text": "4",
+          "role": "note",
+          "font_size": 10
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "type": "single_chart",
+      "objects": [
+        {
+          "kind": "text",
+          "name": "title",
+          "box": [
+            0.5,
+            0.4,
+            9,
+            1.0
+          ],
+          "text": "Deposit mix shifts toward time deposits",
+          "role": "title",
+          "font_size": 27
+        },
+        {
+          "kind": "text",
+          "name": "subtitle",
+          "box": [
+            0.5,
+            1.45,
+            9,
+            0.4
+          ],
+          "text": "Deposit balance growth by product | quarter over quarter, non-FTE",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "chart",
+          "name": "chart",
+          "box": [
+            0.5,
+            2.0,
+            6.05,
+            4.15
+          ],
+          "chart_kind": "column",
+          "categories": [
+            "Demand",
+            "Interest checking",
+            "Money market",
+            "Time"
+          ],
+          "series": [
+            {
+              "name": "Growth",
+              "values": [
+                -0.021,
+                0.008,
+                0.015,
+                0.032
+              ],
+              "refs": [
+                "growth_nib",
+                "growth_checking",
+                "growth_mm",
+                "growth_time"
+              ]
+            }
+          ],
+          "number_format": "0.0%",
+          "font_size": 13,
+          "labels": "direct",
+          "legend": false,
+          "axis": {
+            "min": -0.02736,
+            "max": null
+          },
+          "signed": true
+        },
+        {
+          "kind": "text",
+          "name": "takeaway",
+          "box": [
+            6.9,
+            2.2,
+            2.6,
+            3.75
+          ],
+          "text": "Demand balances change -2.1% in the quarter.\n\nMix shift is the main risk to deposit cost.",
+          "role": "takeaway",
+          "font_size": 19
+        },
+        {
+          "kind": "text",
+          "name": "source",
+          "box": [
+            0.5,
+            6.65,
+            8.5,
+            0.45
+          ],
+          "text": "Source: synthetic ALCO ledger. Q3 2026. Ratios on a non-FTE basis.",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "text",
+          "name": "footer",
+          "box": [
+            0.5,
+            7.15,
+            8.5,
+            0.25
+          ],
+          "text": "SYNTHETIC EXAMPLE | Not CNB results",
+          "role": "note",
+          "font_size": 10
+        },
+        {
+          "kind": "text",
+          "name": "page",
+          "box": [
+            9.1,
+            7.15,
+            0.4,
+            0.25
+          ],
+          "text": "5",
           "role": "note",
           "font_size": 10
         }
@@ -528,25 +908,12 @@
         },
         {
           "kind": "text",
-          "name": "source",
-          "box": [
-            0.5,
-            6.65,
-            8.5,
-            0.45
-          ],
-          "text": "Source: synthetic ALCO ledger. Q3 2026. Ratios on a non-FTE basis.",
-          "role": "note",
-          "font_size": 10
-        },
-        {
-          "kind": "text",
           "name": "footer",
           "box": [
             0.5,
             7.15,
             8.5,
-            0.2
+            0.25
           ],
           "text": "SYNTHETIC EXAMPLE | Not CNB results",
           "role": "note",
@@ -559,9 +926,9 @@
             9.1,
             7.15,
             0.4,
-            0.2
+            0.25
           ],
-          "text": "5",
+          "text": "6",
           "role": "note",
           "font_size": 10
         }
@@ -578,7 +945,7 @@
             0.5,
             0.4,
             9,
-            0.95
+            1.0
           ],
           "text": "Funding components reconcile to the total",
           "role": "title",
@@ -638,14 +1005,20 @@
             0.25,
             0.25
           ],
-          "font_size": 14
+          "font_size": 14,
+          "align": [
+            "l",
+            "r",
+            "r"
+          ],
+          "total_row": true
         },
         {
           "kind": "text",
           "name": "table_note",
           "box": [
             0.5,
-            5.75,
+            4.8,
             9,
             0.65
           ],
@@ -673,7 +1046,7 @@
             0.5,
             7.15,
             8.5,
-            0.2
+            0.25
           ],
           "text": "SYNTHETIC EXAMPLE | Not CNB results",
           "role": "note",
@@ -686,9 +1059,9 @@
             9.1,
             7.15,
             0.4,
-            0.2
+            0.25
           ],
-          "text": "6",
+          "text": "7",
           "role": "note",
           "font_size": 10
         }
@@ -729,6 +1102,17 @@
       ],
       "actual": "0.15",
       "expected": "0.15",
+      "delta": "0.00",
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "Other funding mix",
+      "left": "other4",
+      "right": [
+        "other_pct"
+      ],
+      "actual": "0.10",
+      "expected": "0.1",
       "delta": "0.00",
       "tolerance": "0.000001"
     }
@@ -852,6 +1236,54 @@
       "value": "100000",
       "source_observations": [
         "total_funding"
+      ]
+    },
+    "other1": {
+      "value": "0.10",
+      "source_observations": [
+        "other1"
+      ]
+    },
+    "other2": {
+      "value": "0.10",
+      "source_observations": [
+        "other2"
+      ]
+    },
+    "other3": {
+      "value": "0.10",
+      "source_observations": [
+        "other3"
+      ]
+    },
+    "other4": {
+      "value": "0.10",
+      "source_observations": [
+        "other4"
+      ]
+    },
+    "growth_nib": {
+      "value": "-0.021",
+      "source_observations": [
+        "growth_nib"
+      ]
+    },
+    "growth_checking": {
+      "value": "0.008",
+      "source_observations": [
+        "growth_checking"
+      ]
+    },
+    "growth_mm": {
+      "value": "0.015",
+      "source_observations": [
+        "growth_mm"
+      ]
+    },
+    "growth_time": {
+      "value": "0.032",
+      "source_observations": [
+        "growth_time"
       ]
     },
     "core_pct": {

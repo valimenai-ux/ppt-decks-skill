@@ -27,6 +27,7 @@ from render_slides import RenderError, render_slides
 EMU = 914400
 NS = {"a": "http://schemas.openxmlformats.org/drawingml/2006/main",
       "c": "http://schemas.openxmlformats.org/drawingml/2006/chart",
+      "p": "http://schemas.openxmlformats.org/presentationml/2006/main",
       "s": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
 DEFAULT_TOKENS = Path(__file__).resolve().parents[1] / "tokens/design_tokens.json"
 FILLER = ("unlocking potential", "strategic overview", "seamless integration",
@@ -34,6 +35,22 @@ FILLER = ("unlocking potential", "strategic overview", "seamless integration",
 TOPIC_TITLES = {"overview", "financial overview", "key metrics", "executive summary",
                 "margin review", "peer analysis", "funding update", "net interest margin",
                 "performance highlights", "key takeaways", "business update"}
+# A title that ends on one of these nouns, or opens "<noun> of/for ...", names a
+# subject instead of stating a result. Heuristic only; semantic review still applies.
+TOPIC_NOUNS = ("overview", "update", "review", "summary", "highlights", "analysis", "agenda",
+               "discussion", "snapshot", "dashboard", "trends", "drivers", "comparison", "metrics")
+TOPIC_PATTERN = re.compile(r"(?:^|\s)(?:%s)(?:\s+(?:of|for|by|on)\s|\s*:)" % "|".join(TOPIC_NOUNS))
+DECORATION = (("gradFill", "GRADIENT"), ("outerShdw", "SHADOW"), ("innerShdw", "SHADOW"),
+              ("scene3d", "THREE_DIMENSIONAL"), ("sp3d", "THREE_DIMENSIONAL"),
+              ("pattFill", "PATTERN_FILL"), ("blipFill", "PICTURE_FILL"))
+# ECMA-376 child order. PowerPoint repairs or rejects a part that breaks it;
+# LibreOffice does not, so a LibreOffice render cannot reveal the problem.
+SEQUENCES = {
+    "pPr": ("lnSpc", "spcBef", "spcAft", "buClrTx", "buClr", "buSzTx", "buSzPct", "buSzPts", "buFontTx", "buFont",
+            "buNone", "buAutoNum", "buChar", "buBlip", "tabLst", "defRPr", "extLst"),
+    "tcPr": ("lnL", "lnR", "lnT", "lnB", "lnTlToBr", "lnBlToTr", "cell3D", "noFill", "solidFill", "gradFill",
+             "blipFill", "pattFill", "grpFill", "headers", "extLst"),
+}
 
 
 def _issue(code, slide, message):
@@ -119,6 +136,10 @@ def _text_frame_checks(frame, width, height, minimum, family, slide_number,
     bullet_count = 0
     for paragraph in frame.paragraphs:
         if not paragraph.text:
+            # A blank spacer line still occupies a line at its own size.
+            end = paragraph._p.find("a:endParaRPr", NS)
+            spacer = float(end.get("sz")) / 100 if end is not None and end.get("sz") else minimum
+            total_height += spacer * 1.08 * 1.12 + (paragraph.space_after.pt if paragraph.space_after else 0)
             continue
         if paragraph.alignment == PP_ALIGN.CENTER and narrative:
             errors.append(_issue("CENTERED_NARRATIVE", slide_number, f"{name}: left-align narrative text"))
@@ -237,6 +258,8 @@ def _shape_kind(shape):
         return "table"
     if shape.shape_type == MSO_SHAPE_TYPE.PICTURE:
         return "image"
+    if shape.shape_type == MSO_SHAPE_TYPE.LINE:
+        return "rule"
     if shape.has_text_frame:
         return "text"
     return str(shape.shape_type)
@@ -278,55 +301,91 @@ def _expected_workbook(obj):
     return [{"xl/worksheets/sheet1.xml": cells}]
 
 
-def _chart_presentation_checks(chart, wanted, number, name, errors):
-    """Check visible labels as well as numeric caches and editable workbooks."""
+def _same_scale(node, expected):
+    if expected is None:
+        return node is None
+    return node is not None and abs(float(node.get("val")) - expected) <= 1e-9 * max(1.0, abs(expected))
+
+
+def _chart_presentation_checks(chart, wanted, number, name, errors, palette):
+    """Check what a reader sees: formats, labels, axes, scale and styling, not only cached values."""
     root = chart._chartSpace
-    expected_format = wanted["number_format"]
-    category_labels = wanted["chart_kind"] == "bridge" and wanted.get("label_mode") == "category"
-    format_nodes = root.findall(".//c:numFmt", NS)
-    # The builder sets an explicit, unlinked format on both the value axis and
-    # plot-level labels. Implicit formats can change meaning when Office updates.
+    kind, mode = wanted["chart_kind"], wanted["labels"]
+    combo = kind == "combo"
+    plots = [plot._element for plot in chart.plots]
     value_axes = root.findall(".//c:valAx", NS)
-    plot = chart.plots[0]._element
-    global_labels = plot.find("c:dLbls", NS)
-    required_formats = [axis.find("c:numFmt", NS) for axis in value_axes]
-    if not category_labels:
-        required_formats.append(global_labels.find("c:numFmt", NS) if global_labels is not None else None)
-    if (not value_axes or any(node is None for node in required_formats) or
-            root.findall(".//c:dispUnits", NS) or
-            any(node.get("formatCode") != expected_format or node.get("sourceLinked") != "0"
-                for node in format_nodes) or
-            any(node.text != expected_format for node in root.findall(".//c:numCache/c:formatCode", NS))):
+    wanted_axes = 2 if combo else 1
+    if (len(plots) != wanted_axes or len(value_axes) != wanted_axes or len(root.findall(".//c:catAx", NS)) != wanted_axes
+            or root.findall(".//c:dateAx", NS) or root.findall(".//c:serAx", NS)):
+        errors.append(_issue("CHART_AXIS_MISMATCH", number,
+                             f"{name}: unexpected plot or axis; a secondary axis is only allowed in the supported combo chart"))
+        return
+    formats = [wanted["number_format"]] + ([wanted["line_number_format"]] if combo else [])
+    consistent = not root.findall(".//c:dispUnits", NS)
+    for axis, plot, expected in zip(value_axes, plots, formats):
+        node = axis.find("c:numFmt", NS)
+        consistent &= node is not None and node.get("formatCode") == expected and node.get("sourceLinked") == "0"
+        consistent &= all(item.get("formatCode") == expected and item.get("sourceLinked") == "0" for item in plot.findall(".//c:numFmt", NS))
+        consistent &= all(item.text == expected for item in plot.findall(".//c:numCache/c:formatCode", NS))
+    if not consistent:
         errors.append(_issue("CHART_FORMAT_MISMATCH", number,
-                             f"{name}: native axis/label formats must explicitly match {expected_format!r}"))
+                             f"{name}: native axis/label formats must explicitly match {' and '.join(repr(x) for x in formats)}"))
+    # The scale is part of the claim: bars start at zero unless the scene discloses otherwise.
+    scales = [wanted["axis"]] + ([wanted["secondary_axis"]] if combo else [])
+    for axis, expected in zip(value_axes, scales):
+        scaling = axis.find("c:scaling", NS)
+        orientation = scaling.find("c:orientation", NS) if scaling is not None else None
+        if (scaling is None or scaling.find("c:logBase", NS) is not None
+                or (orientation is not None and orientation.get("val") != "minMax")
+                or not _same_scale(scaling.find("c:min", NS), expected["min"])
+                or not _same_scale(scaling.find("c:max", NS), expected["max"])):
+            errors.append(_issue("AXIS_SCALE_MISMATCH", number,
+                                 f"{name}: value-axis scale differs from the source-bound layout (truncated, reversed or logarithmic axis)"))
     if root.findall(".//c:title", NS):
         errors.append(_issue("CHART_LABEL_MISMATCH", number, f"{name}: unexpected chart or axis title"))
-    if category_labels:
-        # The bridge labels live in native category strings, already checked
-        # against source-bound categories and embedded workbook cells. This
-        # avoids renderer-dependent placement of labels on thin floating bars.
-        if (global_labels is not None or root.findall(".//c:dLbl", NS) or
-                root.findall(".//a:t", NS) or any(node.get("val") not in ("0", "false")
-                for node in root.findall(".//c:showVal", NS))):
-            errors.append(_issue("CHART_LABEL_MISMATCH", number,
-                                 f"{name}: bridge uses source-bound category labels; value-label overrides are prohibited"))
-        return
-    if global_labels is None or global_labels.find("c:showVal", NS) is None or global_labels.find("c:showVal", NS).get("val") != "1":
-        errors.append(_issue("CHART_LABEL_MISMATCH", number, f"{name}: expected native data labels are missing or hidden"))
-    if global_labels is not None and global_labels.findall("c:dLbl", NS):
-        errors.append(_issue("CHART_LABEL_MISMATCH", number, f"{name}: unexpected plot-level point-label overrides"))
-    # No percentage-of-total calculations or extra label text are requested by
-    # this spec. Percentage units are controlled by number_format instead.
+    # Styling the tokens decide: legend, gridlines, smoothing, sign handling, focal colours.
+    if (root.find(".//c:legend", NS) is not None) != bool(wanted["legend"]):
+        errors.append(_issue("CHART_STYLE", number, f"{name}: legend presence differs from the layout"))
+    grids = [bool(axis.findall("c:majorGridlines", NS)) for axis in value_axes]
+    if (grids[0] != (mode == "axis") or any(grids[1:]) or root.findall(".//c:minorGridlines", NS)
+            or root.findall(".//c:catAx/c:majorGridlines", NS)):
+        errors.append(_issue("CHART_STYLE", number, f"{name}: gridlines differ from the layout (light value gridlines only on axis-labelled charts)"))
+    if any(node.get("val") not in ("0", "false") for node in root.findall(".//c:ser/c:smooth", NS)):
+        errors.append(_issue("CHART_STYLE", number, f"{name}: smoothed lines draw values that were never observed"))
+    for series in root.findall(".//c:barChart/c:ser", NS):
+        flag = series.find("c:invertIfNegative", NS)
+        if flag is None or flag.get("val") not in ("0", "false"):
+            errors.append(_issue("CHART_STYLE", number, f"{name}: bar series need an explicit invertIfNegative=0 so negative values keep their sign in every renderer"))
+            break
+    colors = wanted.get("point_colors")
+    if colors:
+        points = {point.find("c:idx", NS).get("val"): point.find("c:spPr/a:solidFill/a:srgbClr", NS)
+                  for point in root.findall(".//c:ser/c:dPt", NS)}
+        for index, category in enumerate(wanted["categories"]):
+            node = points.get(str(index))
+            if node is None or node.get("val", "").upper() != palette[colors.get(category, "comparison")].upper():
+                errors.append(_issue("CHART_STYLE", number, f"{name}: focal bar colours differ from the layout"))
+                break
+    # Labels. No chart in this contract carries custom label text.
+    shown = [node for node in root.findall(".//c:showVal", NS) if node.get("val") not in ("0", "false")]
+    if root.findall(".//c:dLbl", NS) or root.findall(".//a:t", NS):
+        errors.append(_issue("CHART_LABEL_MISMATCH", number,
+                             f"{name}: custom or per-point data-label text is not source-bound"))
     for flag in ("showPercent", "showBubbleSize", "showCatName", "showSerName"):
         if any(node.get("val") not in ("0", "false") for node in root.findall(f".//c:{flag}", NS)):
             errors.append(_issue("CHART_LABEL_MISMATCH", number, f"{name}: unrequested {flag} label is enabled"))
-    if wanted["chart_kind"] != "bridge":
-        if root.findall(".//c:dLbl", NS) or root.findall(".//a:t", NS):
+    if mode in ("category", "axis"):
+        # Bridge values live in source-bound category strings; dense charts are
+        # read from the axis. Neither carries value labels.
+        if shown or any(plot.find("c:dLbls", NS) is not None for plot in plots):
             errors.append(_issue("CHART_LABEL_MISMATCH", number,
-                                 f"{name}: custom data-label text is not source-bound for this chart"))
+                                 f"{name}: this chart must not carry value labels; value-label overrides are prohibited"))
         return
-    errors.append(_issue("CHART_LABEL_MISMATCH", number,
-                         f"{name}: bridge must use the supported source-bound category-label mode"))
+    for plot in plots:
+        labels = plot.find("c:dLbls", NS)
+        if labels is None or labels.find("c:showVal", NS) is None or labels.find("c:showVal", NS).get("val") != "1":
+            errors.append(_issue("CHART_LABEL_MISMATCH", number, f"{name}: expected native data labels are missing or hidden"))
+            break
 
 
 def _xml_semantics(blob, *, relationships=False):
@@ -381,10 +440,10 @@ def _template_preservation_checks(source_path, output_path, errors):
             errors.append(_issue("TEMPLATE_PART_CHANGED", None, f"Original template master/layout/theme or artwork changed: {name}"))
 
 
-def _compare_scene(actual, expected, errors):
+def _compare_scene(actual, expected, errors, palette):
     from pptx.enum.chart import XL_CHART_TYPE
-    chart_types = {"line": XL_CHART_TYPE.LINE, "bar": XL_CHART_TYPE.BAR_CLUSTERED,
-                   "column": XL_CHART_TYPE.COLUMN_CLUSTERED,
+    chart_types = {"line": XL_CHART_TYPE.LINE_MARKERS, "bar": XL_CHART_TYPE.BAR_CLUSTERED,
+                   "column": XL_CHART_TYPE.COLUMN_CLUSTERED, "combo": XL_CHART_TYPE.COLUMN_CLUSTERED,
                    "stacked_column": XL_CHART_TYPE.COLUMN_STACKED,
                    "bridge": XL_CHART_TYPE.COLUMN_STACKED}
     if len(actual.slides) != len(expected):
@@ -413,14 +472,42 @@ def _compare_scene(actual, expected, errors):
                 errors.append(_issue("CONTENT_MISMATCH", number, f"{name}: text differs from the source-bound spec"))
             if shape.has_table and _table_cells(shape) != wanted["rows"]:
                 errors.append(_issue("TABLE_DATA_MISMATCH", number, f"{name}: table cells differ from source data"))
+            if shape.has_table:
+                # Whitespace separates rows. The only rule is above a declared total row.
+                last = len(shape.table.rows) - 1
+                for row_index, row in enumerate(shape.table.rows):
+                    for cell in row.cells:
+                        properties = cell._tc.find("a:tcPr", NS)
+                        for edge in ("lnL", "lnR", "lnT", "lnB", "lnTlToBr", "lnBlToTr"):
+                            line = properties.find(f"a:{edge}", NS) if properties is not None else None
+                            ruled = edge == "lnT" and wanted.get("total_row") and row_index == last
+                            if edge.startswith("lnTl") or edge.startswith("lnBl"):
+                                bad = line is not None and line.find("a:noFill", NS) is None
+                            elif ruled:
+                                bad = line is None or line.find("a:solidFill", NS) is None
+                            else:
+                                bad = line is None or line.find("a:noFill", NS) is None
+                            if bad:
+                                errors.append(_issue("TABLE_BORDER", number, f"{name}: cell borders differ from the layout (no grid; one rule above a total row)"))
+                                break
+                        else:
+                            continue
+                        break
+                    else:
+                        continue
+                    break
             if shape.has_chart:
                 try:
-                    _chart_presentation_checks(shape.chart, wanted, number, name, errors)
-                    if shape.chart.chart_type != chart_types[wanted["chart_kind"]]:
+                    _chart_presentation_checks(shape.chart, wanted, number, name, errors, palette)
+                    plot_kinds = [type(plot).__name__ for plot in shape.chart.plots]
+                    if shape.chart.chart_type != chart_types[wanted["chart_kind"]] or (
+                            wanted["chart_kind"] == "combo" and plot_kinds != ["BarPlot", "LinePlot"]):
                         errors.append(_issue("CHART_TYPE_MISMATCH", number, f"{name}: chart type differs from spec"))
+                    groups = [[s for s in wanted["series"] if s.get("plot") != "line"],
+                              [s for s in wanted["series"] if s.get("plot") == "line"]]
                     expected_values = [(wanted["categories"], [
                         (series["name"], [Decimal(str(value)) for value in series["values"]])
-                        for series in wanted["series"]])]
+                        for series in group]) for group in groups if group]
                     if not _close_numbers(_chart_values(shape.chart), expected_values):
                         errors.append(_issue("CHART_DATA_MISMATCH", number, f"{name}: cached chart data differs from source data"))
                     workbooks = _chart_workbooks(shape.chart)
@@ -444,13 +531,87 @@ def _compare_scene(actual, expected, errors):
                     errors.append(_issue("CHART_DATA_INVALID", number, f"{name}: invalid native chart data ({exc})"))
 
 
+def _local(node):
+    return node.tag.rsplit("}", 1)[-1] if isinstance(node.tag, str) else ""
+
+
+def _token_style_checks(root, number, name, palette, families, errors):
+    """Every colour and typeface on a generated object comes from the tokens."""
+    for node in root.iter():
+        tag = _local(node)
+        if tag == "srgbClr" and node.get("val", "").upper() not in palette:
+            errors.append(_issue("OFF_PALETTE_COLOR", number, f"{name}: colour {node.get('val')} is not a design token"))
+        elif tag in ("schemeClr", "prstClr", "sysClr", "hslClr", "scrgbClr"):
+            errors.append(_issue("OFF_PALETTE_COLOR", number, f"{name}: theme or preset colour used instead of a design token"))
+        elif tag == "latin" and node.get("typeface") not in families:
+            errors.append(_issue("OFF_TOKEN_FONT", number, f"{name}: typeface {node.get('typeface')!r} is not the token font"))
+
+
+def _order_checks(root, number, errors):
+    for node in root.iter():
+        sequence = SEQUENCES.get(_local(node))
+        if not sequence or not node.tag.startswith("{" + NS["a"] + "}"):
+            continue
+        positions = [sequence.index(_local(child)) for child in node if _local(child) in sequence]
+        if positions != sorted(positions):
+            errors.append(_issue("OOXML_ORDER", number,
+                                 f"a:{_local(node)} children are out of schema order; PowerPoint may repair or reject the file"))
+            return
+
+
+def _manual_render(directory, source, count, ratio):
+    """Validate a hand-made PowerPoint PNG export. This proves the slides were
+    exported and are current, not that anyone has looked at them."""
+    from PIL import Image
+    directory = Path(directory).resolve()
+    if not directory.is_dir():
+        raise RenderError(f"Rendered directory not found: {directory}")
+    numbered = {}
+    for path in directory.iterdir():
+        match = re.search(r"(\d+)$", path.stem)
+        if path.suffix.lower() == ".png" and match:
+            numbered.setdefault(int(match.group(1)), []).append(path)
+    if sorted(numbered) != list(range(1, count + 1)) or any(len(paths) != 1 for paths in numbered.values()):
+        raise RenderError(f"Expected exactly {count} PNG files numbered 1 to {count} (for example Slide1.PNG) in {directory}")
+    paths, dimensions = [], []
+    for index in range(1, count + 1):
+        path = numbered[index][0]
+        if path.stat().st_mtime + 1 < source.stat().st_mtime:
+            raise RenderError(f"{path.name} is older than the deck; export the current file again")
+        try:
+            with Image.open(path) as image:
+                image.verify()
+            with Image.open(path) as image:
+                width, height = image.size
+        except (OSError, SyntaxError) as exc:
+            raise RenderError(f"{path.name} is not a readable PNG: {exc}") from exc
+        if width < 960 or abs(width / height - ratio) > 0.01 * ratio:
+            raise RenderError(f"{path.name} is {width}x{height}; export full slides at this deck's aspect ratio, at least 960 px wide")
+        paths.append(str(path))
+        dimensions.append([width, height])
+    return {"status": "manual_export", "renderer": "manual-powerpoint-export", "slides": paths,
+            "dimensions": dimensions, "metrics": {}, "visual_review_required": True}
+
+
 def _structural_checks(prs, spec, tokens, ratio, errors, warnings):
     config = tokens["ratios"][ratio]
     width, height = config["width"], config["height"]
     grid = float(tokens.get("spacing", {}).get("grid", 0.05))
     family = tokens.get("font", {}).get("family", "Arial")
     types = [item.get("type", "") for item in spec.get("slides", [])]
+    palette = {value.upper() for value in tokens["palette"].values()}
+    families = {tokens["font"]["family"], tokens["font"].get("fallback", tokens["font"]["family"])}
+    rule_width = float(tokens.get("spacing", {}).get("rule_pt", 0.75)) * 12700
     for number, slide in enumerate(prs.slides, 1):
+        if slide._element.get("show") in ("0", "false"):
+            errors.append(_issue("HIDDEN_SLIDE", number, "Hidden slides are not rendered or reviewed; remove the slide or show it"))
+        background = slide._element.find("p:cSld/p:bg", NS)
+        if background is not None:
+            for node in background.iter():
+                if _local(node) in ("gradFill", "blipFill", "pattFill"):
+                    errors.append(_issue("BACKGROUND_FILL", number, "Slide background uses a gradient, picture or pattern fill"))
+            _token_style_checks(background, number, "slide background", palette, families, errors)
+        _order_checks(slide._element, number, errors)
         if tokens["style"].get("inherited_footer"):
             inherited_text = "\n".join(shape.text
                                        for surface in (slide.slide_layout, slide.slide_layout.slide_master)
@@ -479,13 +640,29 @@ def _structural_checks(prs, spec, tokens, ratio, errors, warnings):
             if abs(shape.rotation) > 0.01:
                 errors.append(_issue("ROTATED_ELEMENT", number, f"{name}: rotated elements are not supported"))
             xml = shape._element.xml
-            for tag, code in (("gradFill", "GRADIENT"), ("outerShdw", "SHADOW"), ("innerShdw", "SHADOW"),
-                              ("scene3d", "THREE_DIMENSIONAL"), ("sp3d", "THREE_DIMENSIONAL")):
+            for tag, code in DECORATION:
                 if f":{tag}" in xml:
                     errors.append(_issue(code, number, f"{name}: decorative {tag} is prohibited"))
+            _token_style_checks(shape._element, number, name, palette, families, errors)
+            for run in shape._element.iter("{%s}r" % NS["a"]):
+                if run.find("a:rPr/a:latin", NS) is None:
+                    errors.append(_issue("OFF_TOKEN_FONT", number, f"{name}: a text run inherits the theme font instead of the token font"))
+                    break
+            if shape.shape_type == MSO_SHAPE_TYPE.LINE:
+                line = shape._element.find("p:spPr/a:ln", NS)
+                if line is None or abs(float(line.get("w", 0)) - rule_width) > 200 or line.find("a:prstDash", NS) is not None:
+                    errors.append(_issue("RULE_STYLE", number, f"{name}: rules are thin solid separators at the token weight"))
             if shape.shape_type == MSO_SHAPE_TYPE.PICTURE:
                 errors.append(_issue("UNAPPROVED_IMAGE", number, f"{name}: slide-level images need a verified corporate-template exception"))
             if shape.has_text_frame:
+                properties = shape._element.find("p:spPr", NS)
+                outline = properties.find("a:ln", NS) if properties is not None else None
+                if properties is not None and (properties.find("a:solidFill", NS) is not None or
+                                               (outline is not None and outline.find("a:noFill", NS) is None)):
+                    errors.append(_issue("TEXT_BOX_STYLE", number, f"{name}: filled or outlined text boxes read as cards and banners"))
+                body = shape._element.find("p:txBody/a:bodyPr", NS)
+                if body is not None and body.get("anchor", "t") != "t":
+                    errors.append(_issue("TEXT_ANCHOR", number, f"{name}: text is anchored away from the top of its slot"))
                 role = _role(shape)
                 is_note = any(word in role for word in ("source", "footer", "page", "note"))
                 _text_frame_checks(shape.text_frame, w, h, _minimum_font(shape, tokens), family,
@@ -497,8 +674,10 @@ def _structural_checks(prs, spec, tokens, ratio, errors, warnings):
                     if phrase in lower:
                         errors.append(_issue("CORPORATE_FILLER", number, f"{name}: filler phrase '{phrase}'"))
                 if role == "title" and number <= len(types) and types[number - 1] not in {"title", "section_divider", "appendix"}:
-                    if lower.strip().rstrip(".") in TOPIC_TITLES or len(shape.text.split()) < 4 or shape.text.strip().endswith("?"):
-                        errors.append(_issue("NON_ACTION_TITLE", number, f"{name}: title does not state a clear takeaway"))
+                    plain = lower.strip().rstrip(".")
+                    if (plain in TOPIC_TITLES or len(plain.split()) < 4 or plain.endswith("?")
+                            or plain.split()[-1].strip(",;:") in TOPIC_NOUNS or TOPIC_PATTERN.search(plain)):
+                        errors.append(_issue("NON_ACTION_TITLE", number, f"{name}: title names a topic instead of stating a clear takeaway"))
             if shape.has_table:
                 if len(shape.table.rows) > tokens.get("table", {}).get("max_rows", 7):
                     errors.append(_issue("TABLE_DENSITY", number, f"{name}: too many rows for the table layout"))
@@ -513,26 +692,61 @@ def _structural_checks(prs, spec, tokens, ratio, errors, warnings):
                 cxml = chart._chartSpace.xml
                 if any(tag in cxml for tag in ("pieChart", "doughnutChart", "3DChart", "view3D", "surfaceChart")):
                     errors.append(_issue("CHART_ANTI_PATTERN", number, f"{name}: pie, donut, 3D, or surface chart"))
+                # Chart styling lives in its own part, not in the slide's shape XML.
+                for tag, code in DECORATION:
+                    if f":{tag}" in cxml:
+                        errors.append(_issue(code, number, f"{name}: decorative {tag} inside the chart is prohibited"))
+                _token_style_checks(chart._chartSpace, number, name, palette, families, errors)
                 for node in chart._chartSpace.iter():
                     if node.tag.endswith("}rPr") or node.tag.endswith("}defRPr"):
                         size = node.get("sz")
                         if size is not None and float(size) / 100 < tokens.get("font", {}).get("min_chart", 12):
                             errors.append(_issue("FONT_TOO_SMALL", number, f"{name}: chart label is below minimum font size"))
+                limits = tokens.get("chart", {})
                 for plot in chart.plots:
-                    if len(plot.categories) > tokens.get("chart", {}).get("max_categories", 8):
+                    horizontal = type(plot).__name__ == "BarPlot" and plot._element.find("c:barDir", NS).get("val") == "bar"
+                    limit = limits.get("max_bar_categories", limits.get("max_categories", 8)) if horizontal else limits.get("max_categories", 8)
+                    if len(plot.categories) > limit:
                         errors.append(_issue("CHART_DENSITY", number, f"{name}: too many categories"))
         if text_words > 145:
             errors.append(_issue("TEXT_DENSITY", number, f"{text_words} narrative words exceed the supported slide capacity"))
+    # Whole-deck composition: prose must not dominate, and evidence should vary.
+    body = [kind for kind in types if kind not in ("title", "section_divider")]
+    prose = [kind == "exec_summary" for kind in body]
+    if (len(body) >= 3 and sum(prose) * 3 > len(body)) or any(a and b for a, b in zip(prose, prose[1:])):
+        errors.append(_issue("REPEATED_TEXT_LAYOUT", None,
+                             "Prose slides dominate or run back to back; prove each claim with a chart, bridge, peer or table slide"))
+    run = longest = 1
+    for previous, current in zip(body, body[1:]):
+        run = run + 1 if current == previous else 1
+        longest = max(longest, run)
+    if longest > 3:
+        warnings.append(_issue("REPEATED_LAYOUT", None,
+                               f"{longest} consecutive slides share one layout; check that the sequence does not read as a template"))
     warnings.append(_issue("VISUAL_REVIEW_REQUIRED", None,
                            "Inspect every rendered PNG for title/evidence agreement, legibility, crowding, alignment, and corporate template fidelity. Static lint cannot certify these."))
+
+
+def _portable(path, base):
+    """Paths in a saved report are relative to it, so reports carry no machine or user names."""
+    try:
+        return os.path.relpath(path, base).replace(os.sep, "/")
+    except ValueError:  # different Windows drive
+        return Path(path).name
 
 
 def _write_report(report, directory):
     directory.mkdir(parents=True, exist_ok=True)
     report_path = directory / "report.json"
+    saved = dict(report)
+    for key in ("pptx", "spec", "tokens"):
+        saved[key] = _portable(report[key], directory)
+    saved["render"] = dict(report["render"])
+    if "slides" in saved["render"]:
+        saved["render"]["slides"] = [_portable(path, directory) for path in saved["render"]["slides"]]
+    report_path.write_text(json.dumps(saved, indent=2, ensure_ascii=False), encoding="utf-8")
     report["report_path"] = str(report_path)
-    report_path.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
-    lines = [f"# Deck check: {report['status']}", "", f"Deck: {report['pptx']}",
+    lines = [f"# Deck check: {report['status']}", "", f"Deck: {saved['pptx']}",
              f"Slides: {report.get('slide_count', 0)}", f"Ratio: {report.get('ratio', 'unknown')}",
              f"Render: {report['render']['status']}", ""]
     for label, key in (("Failures", "errors"), ("Review notes", "warnings")):
@@ -546,8 +760,12 @@ def _write_report(report, directory):
     (directory / "report.md").write_text("\n".join(lines), encoding="utf-8")
 
 
-def check_deck(pptx_path, spec_path, tokens_path=None, render=True, renderer="auto", output_dir=None):
-    """Return/write a report. render=False is a structural test, never release QA."""
+def check_deck(pptx_path, spec_path, tokens_path=None, render=True, renderer="auto", output_dir=None, rendered_dir=None):
+    """Return/write a report. render=False is a structural test, never release QA.
+
+    rendered_dir accepts PNGs exported by hand from desktop PowerPoint when no
+    automated renderer is permitted. The result is labelled as a manual render.
+    """
     source = Path(pptx_path).resolve()
     spec_file = Path(spec_path).resolve()
     token_file = Path(tokens_path or DEFAULT_TOKENS).resolve()
@@ -555,7 +773,7 @@ def check_deck(pptx_path, spec_path, tokens_path=None, render=True, renderer="au
     report = {"schema_version": 1, "pptx": str(source), "spec": str(spec_file),
               "tokens": str(token_file), "passed": False, "structural_passed": False,
               "status": "FAILED", "errors": [], "warnings": [],
-              "render": {"status": "not_requested" if not render else "not_run"},
+              "render": {"status": "not_requested" if not render and rendered_dir is None else "not_run"},
               "visual_review_required": True}
     errors, warnings = report["errors"], report["warnings"]
     prs = None
@@ -608,14 +826,22 @@ def check_deck(pptx_path, spec_path, tokens_path=None, render=True, renderer="au
                                            "Inherited corporate master artwork and explicit guide exceptions require template visual review."))
             elif not data.document["synthetic"]:
                 errors.append(_issue("TEMPLATE_REQUIRED", None, "Real-data decks must build on a corporate template"))
-        _compare_scene(prs, expected, errors)
+        _compare_scene(prs, expected, errors, tokens["palette"])
         _structural_checks(prs, spec, tokens, ratio, errors, warnings)
         report["structural_passed"] = not errors
     except (DeckError, KeyError, TypeError, ValueError, OSError, zipfile.BadZipFile,
             PackageNotFoundError, XMLSyntaxError, ET.ParseError) as exc:
         errors.append(_issue("INPUT_OR_DATA_INVALID", None, str(exc)))
 
-    if render and prs is not None:
+    if rendered_dir is not None and prs is not None:
+        try:
+            report["render"] = _manual_render(rendered_dir, source, len(prs.slides), prs.slide_width / prs.slide_height)
+            warnings.append(_issue("MANUAL_RENDER", None,
+                                   "Slides were exported by hand from PowerPoint. The checker verified count, aspect ratio, size and freshness only; text-bounds measurement was not available."))
+        except (RenderError, OSError, ValueError) as exc:
+            report["render"] = {"status": "failed", "renderer": "manual-powerpoint-export", "message": str(exc)}
+            errors.append(_issue("RENDER_FAILED", None, str(exc)))
+    elif render and prs is not None:
         try:
             report["render"] = render_slides(source, directory / "slides", renderer=renderer,
                                               expected_count=len(prs.slides))
@@ -627,7 +853,7 @@ def check_deck(pptx_path, spec_path, tokens_path=None, render=True, renderer="au
         except (RenderError, OSError, ValueError, RuntimeError) as exc:
             report["render"] = {"status": "failed", "renderer": renderer, "message": str(exc)}
             errors.append(_issue("RENDER_FAILED", None, str(exc)))
-    elif not render:
+    elif not render and rendered_dir is None:
         warnings.append(_issue("RENDER_SKIPPED", None, "Structural-only result; this is not release verification"))
 
     # Collapse identical run-level font findings without hiding distinct failures.
@@ -636,7 +862,8 @@ def check_deck(pptx_path, spec_path, tokens_path=None, render=True, renderer="au
         report[key] = [item for item in report[key]
                        if not ((identity := (item["code"], item["slide"], item["message"])) in seen or seen.add(identity))]
     report["passed"] = not report["errors"]
-    report["status"] = "PASSED" if report["passed"] and render else "STRUCTURAL_ONLY" if report["passed"] else "FAILED"
+    report["status"] = ("FAILED" if not report["passed"] else "PASSED_MANUAL_RENDER" if rendered_dir is not None
+                        else "PASSED" if render else "STRUCTURAL_ONLY")
     _write_report(report, directory)
     return report
 
@@ -650,14 +877,16 @@ def main():
     parser.add_argument("--renderer", choices=("auto", "libreoffice", "powerpoint"), default="auto")
     parser.add_argument("--no-render", action="store_true", help="Skip rendering; returns nonzero because release QA is incomplete")
     parser.add_argument("--lint-only", action="store_true", help="Explicit structural-only check; may return zero without a render")
+    parser.add_argument("--rendered-dir", type=Path,
+                        help="Folder of PNGs exported by hand from desktop PowerPoint (File > Export > PNG, all slides) when no automated renderer is permitted")
     args = parser.parse_args()
     result = check_deck(args.pptx, args.spec, args.tokens,
-                        render=not (args.no_render or args.lint_only), renderer=args.renderer,
-                        output_dir=args.output_dir)
+                        render=not (args.no_render or args.lint_only or args.rendered_dir), renderer=args.renderer,
+                        output_dir=args.output_dir, rendered_dir=args.rendered_dir)
     print(f"{result['status']}: {len(result['errors'])} errors; report {result['report_path']}")
     for issue in result["errors"]:
         print(f"  {issue['code']} [slide {issue['slide'] or 'all'}]: {issue['message']}")
-    raise SystemExit(0 if result["passed"] and (not args.no_render or args.lint_only) else 1)
+    raise SystemExit(0 if result["passed"] and (not args.no_render or args.lint_only or args.rendered_dir) else 1)
 
 
 if __name__ == "__main__":

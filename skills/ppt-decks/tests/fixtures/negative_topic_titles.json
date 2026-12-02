@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "name": "Invalid: topic labels instead of action titles",
+  "source_data": "source.json",
+  "slides": [
+    {"type": "single_chart", "title": "Net interest margin trends and drivers", "subtitle": "NIM, FTE", "source_note": "Source: {{meta.source:text}}.",
+     "chart": {"kind": "line", "categories": ["{{meta.prior:text}}", "{{meta.period:text}}"], "series": [{"name": "NIM", "refs": ["nim_prior", "nim_current"]}], "number_format": "0.00%"},
+     "takeaway": "Asset repricing offsets funding costs"},
+    {"type": "table", "title": "Funding and liquidity update", "subtitle": "Deposit balances, USD millions", "source_note": "Source: {{meta.source:text}}.",
+     "table": {"headers": ["Funding source", "Balance"], "rows": [["Core deposits", "{{core_deposits:num0}}"]]}},
+    {"type": "table", "title": "Peer comparison of deposit balances", "subtitle": "Deposit balances, USD millions", "source_note": "Source: {{meta.source:text}}.",
+     "table": {"headers": ["Funding source", "Balance"], "rows": [["Core deposits", "{{core_deposits:num0}}"]]}}
+  ]
+}

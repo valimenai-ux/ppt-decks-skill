@@ -42,15 +42,22 @@ No constants are embedded in formulas: a required assumption should be a sourced
 
 Numeric slide copy must use `{{observation_or_derived_id:format}}`:
 
-| Format | Meaning |
-|---|---|
-| `pct2` | Ratio × 100, two decimals and `%` |
-| `bps0` | Ratio × 10,000, whole basis points |
-| `num1` | Numeric value, one decimal |
-| `int0` | Whole numeric value |
-| `text` | Text-only metadata via `{{meta.period:text}}` |
+| Format | Meaning | Example |
+|---|---|---|
+| `pct2` | Ratio × 100, two decimals and `%` | `3.12%` |
+| `bps0` | Ratio × 10,000, whole basis points | `12 bps` |
+| `num1` | Numeric value, one decimal, thousands separators | `2,808.0` |
+| `int0` | Whole numeric value | `4` |
+| `usdmm0` | Dollars in millions, scaled from the declared source unit | `$702MM` |
+| `usdbn1` | Dollars in billions, scaled from the declared source unit | `$90.0B` |
+| `x1` | A multiple; source unit must be `multiple` | `1.3x` |
+| `text` | Text-only metadata via `{{meta.period:text}}` | `Q3 2026` |
 
-Zero through four decimal places are supported. Narrative literal digits and malformed tokens fail. Titles, subtitles, takeaways, chart categories/series names, table cells and notes use this contract. Text metadata may contain qualitative/source labels without digits. Numeric text metadata is limited to a standalone ISO date (`2026-09-30`), year (`2026`, `FY 2026`) or quarter (`2026 Q3`, `Q3 2026`). Quantitative claims such as `3.12%`, numbered source descriptions and mixed date-plus-prose strings must not pass through metadata. Bind date metadata into the surrounding prose instead. Slide pagination and generated peer statistics are controlled exceptions. Preserve full source precision for arithmetic; display rounding does not alter controls.
+Prefix any numeric format with `s` to show the sign of a change: `{{nim_change:sbps0}}` gives `+12 bps` or `-9 bps`. Without the prefix a positive value has no sign. Lead with percentages and ratios; use the dollar formats for context.
+
+The dollar formats convert units for you and refuse to guess. The observation's `unit` must be one of `USD`, `USD_thousands`, `USD_millions` (also `USD_m`, `USD_mm`), `USD_billions` (also `USD_bn`, `USD_b`), in any letter case. `75000` in `USD_millions` renders as `$75.0B` with `usdbn1`.
+
+Zero through four decimal places are supported. Rounding is half-up and a rounded negative zero displays as zero. Narrative literal digits and malformed tokens fail. Titles, subtitles, takeaways, chart categories/series names, table cells and notes use this contract. Text metadata may contain qualitative/source labels without digits. Numeric text metadata is limited to a standalone ISO date (`2026-09-30`), year (`2026`, `FY 2026`) or quarter (`2026 Q3`, `Q3 2026`). Quantitative claims such as `3.12%`, numbered source descriptions and mixed date-plus-prose strings must not pass through metadata. Bind date metadata into the surrounding prose instead. Slide pagination and generated peer statistics are controlled exceptions. Preserve full source precision for arithmetic; display rounding does not alter controls.
 
 ## Deck spec
 
@@ -79,12 +86,12 @@ Zero through four decimal places are supported. Narrative literal digits and mal
 
 The sample uses a factual comparison. Add causal attribution only when corresponding evidence supports it.
 
-Each slide requires `type`, `title`, `subtitle` and `source_note`; optional `notes` records interpretation, methods and detailed provenance. The supported payloads are:
+Each slide requires `type`, `title` and `subtitle`. Every type except `title` and `section_divider` also requires `source_note`; on those two it is optional. Optional `notes` records interpretation, methods and detailed provenance. The supported payloads are:
 
 | Type | Additional fields |
 |---|---|
 | `title` | Subject in title; audience/period in subtitle |
-| `exec_summary` | `points`: one to three short statements |
+| `exec_summary` | `points`: one to three findings; optional `kpis`: two or three key figures |
 | `single_chart` | `chart`, `takeaway` |
 | `two_chart` | `charts`: exactly two chart objects, each with `label`; `takeaway` |
 | `peer_comparison` | `peer` object described below |
@@ -93,9 +100,59 @@ Each slide requires `type`, `title`, `subtitle` and `source_note`; optional `not
 | `section_divider` | Subject in title; scope in subtitle |
 | `appendix` | `table`; optional `takeaway` |
 
-Chart kinds are `line`, `bar`, `column`, `stacked_column`. Each series has `name` and source `refs` matching category count. The token configuration limits series/categories. A chart must share units and basis; percentages require ratio source units and a percentage number format. Use a bar/column for categorical magnitude, a line for ordered time, and stacked columns only for additive parts whose total matters. `highlight` can identify the focal category where supported; use approved tokens for styling.
+Unknown slide, chart and table keys fail, so a misspelt option cannot be silently ignored.
 
-Tables contain `headers`, rectangular `rows`, and optional column `widths` as positive fractions summing to one. All cell content is text or bound text. Header counts toward row capacity. Numeric columns are right aligned by the builder. Split over-capacity tables; never reduce fonts or row height to hide overflow.
+### Executive summary
+
+```json
+{
+  "type": "exec_summary",
+  "title": "Asset repricing expands NIM to {{nim_current:pct2}}",
+  "subtitle": "Margin review | fully taxable equivalent (FTE)",
+  "source_note": "Source: {{meta.source_label:text}}. FTE; synthetic data.",
+  "kpis": [
+    {"value": "{{nim_current:pct2}}", "label": "NIM, FTE", "caption": "{{nim_change:sbps0}} from prior quarter"},
+    {"value": "{{quarter_nii:usdmm0}}", "label": "Net interest income, FTE"}
+  ],
+  "points": [
+    {"lead": "Repricing drives the gain.", "text": "Loan repricing adds {{loan_effect:bps0}}."},
+    "Deposit costs take part of it back."
+  ]
+}
+```
+
+A point is either a plain string or an object with exactly `lead` (a short bold statement) and `text` (one supporting sentence). `kpis` is optional: two or three figures, each with a `value` that must contain a bound token, a `label`, and an optional `caption`. Layout differs by ratio; see [slide-types.md](slide-types.md).
+
+### Charts
+
+Chart kinds are `line`, `bar`, `column`, `stacked_column` and `combo`. Each series has `name` and source `refs` matching category count. The token configuration limits series and categories. Series on one axis must share units and basis; percentages require ratio source units and a percentage number format. Use a line for ordered time, a column for signed changes by category, a horizontal bar for a ranking, stacked columns only for additive parts whose total matters, and a combo for a dollar amount with its ratio.
+
+| Chart field | Meaning |
+|---|---|
+| `kind`, `categories`, `series` | Required. Categories are bound text. |
+| `number_format` | One of the whitelisted forms: `0`, `0.0`, `0.00`, `#,##0`, `#,##0.0`, each optionally with a leading `$` (USD units only) or a trailing `%` (ratio units only). Anything else fails: literal text, scaling commas and conditional sections can change the displayed magnitude. |
+| `labels` | Optional `"direct"` or `"axis"`. Default is chosen from density; see [slide-types.md](slide-types.md). |
+| `highlight` | Optional category name drawn in the accent colour, others in the comparison colour. |
+| `line_series`, `line_number_format` | `combo` only: exactly one line series on the secondary axis and its format. `series` then holds exactly one nonnegative column series. |
+| `label` | `two_chart` only: the small heading above each chart. |
+
+```json
+{"kind": "combo",
+ "categories": ["{{meta.prior:text}}", "{{meta.period:text}}"],
+ "series": [{"name": "Net interest income, FTE", "refs": ["nii_prior", "nii_current"]}],
+ "line_series": [{"name": "NIM, FTE", "refs": ["nim_prior", "nim_current"]}],
+ "number_format": "#,##0", "line_number_format": "0.00%"}
+```
+
+A category label that cannot fit fails the build. Shorten it, insert `\n` where it should break, or use `bar`. Negative values are supported in `bar`, `column` and `line`; use `column` for signed changes.
+
+### Tables
+
+Tables contain `headers`, rectangular `rows`, optional column `widths` as positive fractions summing to one, and optional `total_row: true`, which sets the last row bold under a single rule. All cell content is text or bound text. Header counts toward row capacity. Without `widths` the first column is twice as wide as the others. A column whose every body cell contains a figure is right aligned; text columns are left aligned. Split over-capacity tables; never reduce fonts or row height to hide overflow.
+
+### Basis labels
+
+If any figure on a slide has basis `FTE`, the slide's visible text (title, subtitle, chart labels, table cells or source note) must say `FTE` or "taxable equivalent"; "FTE unless stated" in the source note is enough. A slide that says FTE while none of its figures are FTE also fails. "non-FTE" does not count as an FTE label.
 
 ## Peer comparisons
 
@@ -114,23 +171,30 @@ Tables contain `headers`, rectangular `rows`, and optional column `widths` as po
 }
 ```
 
+Optional `"format": "pct1"` shows one decimal in the chart and table (use it for efficiency ratios); the default is `pct2`. Up to ten peers fit beside CNB and the median.
+
 Exactly one bank is `CNB` with role `cnb`; at least two other banks have role `peer`. Optional `gsib` records form a separate median population. Names and observation references must be distinct. Inputs must be ratios for a common period and basis. `basis` defaults to `FTE`; use explicit `non-FTE` for non-tax-equivalent NIM/efficiency. Other metrics require their actual explicit basis, such as `regulatory` for CET1 or `GAAP`, consistently across inputs. Do not label capital or balance ratios FTE. Efficiency normally uses `lower`; NIM normally uses `higher`. No silent missing values or population overlap.
 
 `peer.median_ref` is required and must identify a source `derived` record with `op: "median"`. Its `args` must be exactly the `ref` population of the slide's `role: "peer"` records, excluding CNB and GSIBs. For this example, define `peer_nim_median` with `args: ["alder_nim", "birch_nim"]`, ratio units, matching period and FTE basis. Use `{{peer_nim_median:pct2}}` for the narrative median. A missing, extra or CNB input fails instead of producing different peer medians in the text and native table.
 
-The builder displays CNB, unweighted peer median excluding CNB, and competition rank among CNB plus peers; ties share rank and subsequent ranks skip accordingly. A GSIB median, when present, excludes CNB and regular peers. The visible note states rank direction and the exclusion rule. Use the source note to identify period, peer population and metric definition.
+The builder displays CNB, unweighted peer median excluding CNB, and competition rank among CNB plus peers; ties share rank and subsequent ranks skip accordingly. The ranked chart draws the peer median as its own bar, bound to `median_ref`; the name `Peer median` is therefore reserved. A GSIB median, when present, excludes CNB and regular peers. The visible note states rank direction and the exclusion rule. Use the source note to identify period, peer population and metric definition.
 
 ## Bridge/waterfall
 
-The `bridge` object has `start`, `end`, `changes` (source references), `categories` (start, each change, end), and optional `number_format`, `level_format` and `change_format`. Start plus signed changes must equal end exactly; components share units and basis. Ratio units default to axis format `0.00%`, endpoint format `pct2` and change format `bps0`. Other units default to axis format `0.0` and `num1` for endpoint/change labels. Specify consistent units in the subtitle/source note and use supported bound formats for any override.
+The `bridge` object has `start`, `end`, `changes` (source references), `categories` (start, each change, end), and optional `number_format`, `level_format`, `change_format` and `baseline`. Start plus signed changes must equal end exactly; components share units and basis. Ratio units default to axis format `0.00%`, endpoint format `pct2` and change format `bps0`. Other units default to axis format `0.0` and `num1` for endpoint/change labels. Specify consistent units in the subtitle/source note and use supported bound formats for any override.
+
+`baseline` is `"auto"` (default) or `"zero"`. With `auto`, when the range of the walk is under a quarter of its highest level, the vertical axis starts just below the lowest level so the steps can be read, and the slide note gains a generated sentence stating the starting value. Otherwise, and always with `zero`, the axis starts at zero. The value axis is hidden in both cases because the values are in the labels.
 
 It is an editable stacked-column chart with an invisible base, increases, decreases and endpoints. Source-bound endpoint/change values are included in **native category labels**, preserving editable labels and valid chart XML. Reference order follows start, changes, end. Cumulative levels must remain nonnegative; unsupported cross-zero bridges fail. Choose a native table if a faithful bridge cannot be represented by this implementation. Do not insert a screenshot.
 
 ## Build and check
 
 ```text
+python skills/ppt-decks/scripts/preflight.py
 python skills/ppt-decks/scripts/deck_builder.py deck.json --output corporate-local/deck.pptx --ratio 4:3
 python skills/ppt-decks/scripts/check_deck.py corporate-local/deck.pptx --spec deck.json --renderer auto --output-dir corporate-local/check
 ```
+
+`preflight.py` reports which renderer this machine supports. Where neither LibreOffice nor PowerPoint automation is permitted, export the slides from PowerPoint by hand and pass the folder with `--rendered-dir` instead of `--renderer`; see [verification.md](verification.md). Saved reports use paths relative to the report, so they can be shared without exposing a user or machine name.
 
 Supply the same `--tokens` file to both commands when overriding defaults. Real data additionally needs an approved style and actual ratio-matching template whose SHA-256 matches `style.approved_template_sha256` for that ratio. Explicit `--template` overrides the configured ratio environment path but does not bypass the hash check. Any template-based output, even for synthetic data, must stay outside this repo or under ignored `corporate-local/`. See [corporate-setup.md](corporate-setup.md) for activation and [verification.md](verification.md) for release acceptance.

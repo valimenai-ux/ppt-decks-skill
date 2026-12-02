@@ -36,6 +36,16 @@ Researched 2026-12-01. Sources inform engineering and communication choices, not
 - [VS Code agent skills](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference) and [Copilot CLI skills](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills): .github/skills is a portable Copilot project location; support varies by product/version and enterprise policy.
 - [Copilot repository instructions](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/customize-copilot/configure-custom-instructions/add-repository-instructions-in-your-ide): .github/copilot-instructions.md routes work into the canonical skill. Copy-based installation avoids Windows symlink privileges. Reinstall after git updates or corporate token changes.
 
+## Engineering findings from the review
+
+These come from tests run on this package on 2026-12-01, not from external reading.
+
+- [ECMA-376 Office Open XML](https://ecma-international.org/publications-and-standards/standards/ecma-376/) defines `a:pPr`, `a:tcPr` and the chart series types as ordered sequences. Appending a child by hand can break that order. LibreOffice and macOS Quick Look still render such a file; PowerPoint is the consumer that enforces order. Write children through python-pptx's ordered insertion and test the order.
+- python-pptx omits `c:invertIfNegative` on bar series. The LibreOffice build used here then drew negative bars as positive, with unsigned labels. PowerPoint always writes the element with value 0, and writing it restores correct output everywhere.
+- A secondary value axis marked deleted is dropped by LibreOffice, which moves its series onto the primary scale. Keeping the axis and switching its labels off preserves the scale in both renderers. `Chart.value_axis` in python-pptx returns the second value axis once two exist, so the builder addresses axes by element.
+- Dual axes mislead when a reader compares the two scales. The combo chart therefore hides both scales and labels every point, which keeps the standard NII-with-NIM picture without that comparison.
+- A waterfall of basis-point steps on a zero-based percentage axis is unreadable. Bank disclosure decks draw such walks without a value axis; this package does the same and states the starting value on the slide, so the exception to zero-based bars is visible rather than silent.
+
 ## Limits of automated checks
 
 Semantic quality, causality, sufficiently clear action titles, visual crowding, and faithful interpretation of proprietary brand rules require human/agent judgment. Deterministic checks cover a supported spec, native object structure, numeric lineage/reconciliation, object bounds, type limits, banned XML features, rendering completion, and conservative fit estimates. They are not a universal detector of every possible bad slide. A green report requires rendered inspection before release.

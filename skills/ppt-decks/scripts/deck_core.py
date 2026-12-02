@@ -7,14 +7,25 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import re
-from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
+from decimal import Decimal, InvalidOperation, ROUND_FLOOR, ROUND_HALF_UP
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_TOKENS = ROOT / "tokens" / "design_tokens.json"
 TOKEN = re.compile(r"\{\{([\w.-]+):([a-z]+\d*)\}\}")
 SLIDE_TYPES = {"title", "exec_summary", "single_chart", "two_chart", "peer_comparison", "bridge", "table", "section_divider", "appendix"}
+CHART_KINDS = ("line", "bar", "column", "stacked_column", "combo")
+# Display formats. A leading "s" forces an explicit plus sign on positive values.
+FORMAT = re.compile(r"(s?)(pct|bps|num|int|x|usdmm|usdbn)(\d*)")
+# Chart number formats are whitelisted: literal text, scaling commas and
+# conditional sections can change a displayed magnitude without changing data.
+NUMBER_FORMAT = re.compile(r"\$?(?:#,##0|0)(?:\.0{1,4})?%?")
+# Declared source units a dollar format may rescale. Nothing else is guessed.
+USD_UNITS = {"usd": 0, "usd_thousands": 3, "usd_k": 3, "usd_millions": 6, "usd_m": 6, "usd_mm": 6,
+             "usd_mn": 6, "usd_billions": 9, "usd_bn": 9, "usd_b": 9}
+MEDIAN_LABEL = "Peer median"
 
 
 class DeckError(ValueError):
@@ -168,6 +179,34 @@ class Data:
             results.append({"name": check.get("name", left), "left": left, "right": right, "actual": str(actual), "expected": str(expected), "delta": str(delta), "tolerance": str(tolerance)})
         return results
 
+    @staticmethod
+    def render(value, unit, fmt, label="value"):
+        """Format one Decimal for display. Rounding is half-up; arithmetic keeps full precision."""
+        match = FORMAT.fullmatch(fmt)
+        if not match:
+            raise DeckError(f"Unsupported format {fmt}")
+        signed, kind, places = match.groups()
+        places = int(places or 0)
+        if places > 4:
+            raise DeckError("At most four decimal places on slides")
+        if kind in ("pct", "bps") and unit != "ratio":
+            raise DeckError(f"{label}: pct/bps format requires ratio unit")
+        if kind == "x" and unit != "multiple":
+            raise DeckError(f"{label}: x format requires unit 'multiple'")
+        if kind in ("usdmm", "usdbn"):
+            if str(unit).lower() not in USD_UNITS:
+                raise DeckError(f"{label}: dollar formats require a declared USD unit ({', '.join(sorted(USD_UNITS))})")
+            value = value.scaleb(USD_UNITS[str(unit).lower()] - (6 if kind == "usdmm" else 9))
+        value *= {"pct": Decimal(100), "bps": Decimal(10000)}.get(kind, Decimal(1))
+        value = value.quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_UP)
+        if not value:
+            value = abs(value)  # never display negative zero
+        sign = "-" if value < 0 else "+" if signed and value > 0 else ""
+        number = f"{abs(value):,.{places}f}"
+        if kind in ("usdmm", "usdbn"):
+            return f"{sign}${number}{'MM' if kind == 'usdmm' else 'B'}"
+        return sign + number + {"pct": "%", "bps": " bps", "x": "x"}.get(kind, "")
+
     def format(self, key, fmt):
         if fmt == "text":
             if not key.startswith("meta.") or key[5:] not in self.meta:
@@ -178,19 +217,7 @@ class Data:
             if re.search(r"\d", result) and not re.fullmatch(r"(?:Q[1-4]\s*20\d{2}|20\d{2}\s*Q[1-4]|(?:FY\s*)?20\d{2}|20\d{2}-\d{2}-\d{2})", result):
                 raise DeckError(f"Numeric metadata {key} must be a date/year/quarter; quantitative claims require observations")
             return result
-        match = re.fullmatch(r"(pct|bps|num|int)(\d*)", fmt)
-        if not match:
-            raise DeckError(f"Unsupported format {fmt}")
-        kind, places = match.groups()
-        places = int(places or 0)
-        if places > 4:
-            raise DeckError("At most four decimal places on slides")
-        value = self.value(key)
-        if kind in ("pct", "bps") and self.record(key)["unit"] != "ratio":
-            raise DeckError(f"{key}: pct/bps format requires ratio unit")
-        value *= {"pct": Decimal(100), "bps": Decimal(10000)}.get(kind, Decimal(1))
-        value = value.quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_UP)
-        return f"{value:,.{places}f}" + {"pct": "%", "bps": " bps"}.get(kind, "")
+        return self.render(self.value(key), self.record(key)["unit"], fmt, key)
 
     def text(self, text):
         if not isinstance(text, str):
@@ -259,12 +286,50 @@ def load_bundle(spec_path, tokens_path=None):
     return spec, data, tokens, data_path
 
 
+def _grid(value, step=0.05):
+    """Snap a computed coordinate to the layout grid so geometry checks stay exact."""
+    return round(round(value / step + 1e-9) * step, 4)
+
+
+def _axis(value):
+    return float(f"{float(value):.10g}")
+
+
+# Helvetica/Arial advance widths in 1/1000 em for ASCII 32-126. The build has no
+# font files; this only decides whether a chart label is plainly too long.
+_WIDTHS = (278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556,
+           556, 556, 556, 278, 278, 584, 584, 584, 556, 1015, 667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833,
+           722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 278, 278, 278, 469, 556, 333, 556, 556, 500, 556,
+           556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556, 556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500, 334,
+           260, 334, 584)
+
+
+def _text_width(text, size):
+    return sum(_WIDTHS[ord(c) - 32] if 32 <= ord(c) <= 126 else 600 for c in text) * size / 72000
+
+
+def _fit_labels(labels, width, size, vertical):
+    """Fail early when category labels cannot fit; renderers rotate, shrink or collide instead."""
+    if not vertical:
+        longest = max(labels, key=lambda label: _text_width(label, size))
+        if _text_width(longest, size) > width * 0.45:
+            raise DeckError(f"Category label {longest!r} is too long for a bar chart in this layout; shorten it")
+        return
+    band = width * 0.92 / len(labels)
+    for label in labels:
+        for line in label.split("\n"):
+            if any(_text_width(word, size) > band for word in line.split()) or _text_width(line, size) > band * 2:
+                raise DeckError(f"Category label {line!r} does not fit a vertical chart in this layout; shorten it, "
+                                "break it with a newline, or use kind 'bar'")
+
+
 def compile_deck(spec, data, tokens, ratio="4:3"):
     """Return expected objects; checker compares saved content to this source-bound scene."""
     if ratio not in tokens["ratios"]:
         raise DeckError("Ratio must be 4:3 or 16:9")
     grid = tokens["ratios"][ratio]
-    slots, sizes = grid["slots"], grid["type"]
+    slots, sizes, layout = grid["slots"], grid["type"], grid.get("layout", {})
+    chart_tokens, table_tokens = tokens["chart"], tokens["table"]
     for slide in spec["slides"]:
         if slide.get("type") == "peer_comparison":
             peer = slide["peer"]
@@ -279,116 +344,276 @@ def compile_deck(spec, data, tokens, ratio="4:3"):
         kind = slide.get("type")
         if kind not in SLIDE_TYPES:
             raise DeckError(f"Slide {index}: unsupported type {kind}")
-        allowed = {"type", "title", "subtitle", "source_note", "takeaway", "points", "chart", "charts", "peer", "bridge", "table", "notes"}
+        allowed = {"type", "title", "subtitle", "source_note", "takeaway", "points", "kpis", "chart", "charts", "peer", "bridge", "table", "notes"}
         if set(slide) - allowed:
             raise DeckError(f"Slide {index}: unknown keys {sorted(set(slide) - allowed)}")
-        objects = []
-        def text(name, value, role="body", literal=False):
-            value = value if literal else data.text(value)
+        objects, shown, used = [], [], set()
+
+        def need(key):
+            if key not in slide:
+                raise DeckError(f"Slide {index} ({kind}): missing required '{key}'")
+            return slide[key]
+
+        def bind(raw):
+            rendered = data.text(raw)
+            used.update(key for key, fmt in TOKEN.findall(raw) if fmt != "text")
+            shown.append(rendered)
+            return rendered
+
+        def text(name, value, role="body", literal=False, box=None, bold=None, ink=None):
+            if literal:
+                shown.append(value)
+            else:
+                value = bind(value)
             if not value.strip():
                 raise DeckError(f"Slide {index}: empty {name}")
-            objects.append({"kind": "text", "name": name, "box": slots[name], "text": value, "role": role, "font_size": sizes[role]})
-        def chart(name, item):
-            if item.get("kind") not in ("line", "bar", "column", "stacked_column"):
-                raise DeckError("Supported chart kinds: line, bar, column, stacked_column")
-            cats = [data.text(x) for x in item.get("categories", [])]
-            series = item.get("series", [])
-            if not 1 <= len(cats) <= tokens["chart"]["max_categories"] or not 1 <= len(series) <= tokens["chart"]["max_series"]:
+            obj = {"kind": "text", "name": name, "box": list(box or slots[name]), "text": value, "role": role, "font_size": sizes[role]}
+            if bold is not None:
+                obj["bold"] = bold
+            if ink:
+                obj["ink"] = ink
+            objects.append(obj)
+
+        def rule(name, x, y, width):
+            objects.append({"kind": "rule", "name": name, "box": [_grid(x), _grid(y), _grid(width), 0]})
+
+        def chart(name, item, colors=None):
+            chart_kind = item.get("kind")
+            if chart_kind not in CHART_KINDS:
+                raise DeckError("Supported chart kinds: line, bar, column, stacked_column, combo")
+            unknown = set(item) - {"kind", "categories", "series", "line_series", "number_format", "line_number_format", "highlight", "labels", "label"}
+            if unknown:
+                raise DeckError(f"Slide {index}: unknown chart keys {sorted(unknown)}")
+            cats = [bind(x) for x in item.get("categories", [])]
+            columns, lines = item.get("series", []), item.get("line_series", [])
+            if chart_kind == "combo":
+                if len(columns) != 1 or len(lines) != 1:
+                    raise DeckError("combo needs exactly one column series and exactly one line_series")
+            elif lines:
+                raise DeckError("line_series is only valid for kind 'combo'")
+            limit = chart_tokens.get("max_bar_categories", chart_tokens["max_categories"]) if chart_kind == "bar" else chart_tokens["max_categories"]
+            if not 1 <= len(cats) <= limit or not 1 <= len(columns) + len(lines) <= chart_tokens["max_series"]:
                 raise DeckError("Chart exceeds category/series capacity; split the slide")
-            built = []
-            all_refs = []
-            for ser in series:
-                refs = ser.get("refs", [])
-                if len(refs) != len(cats):
-                    raise DeckError("Chart category/series length mismatch")
-                all_refs.extend(refs)
-                built.append({"name": data.text(ser["name"]), "values": [float(data.value(x)) for x in refs], "refs": refs})
-            units = {data.record(r)["unit"] for r in all_refs}
-            bases = {data.record(r)["basis"] for r in all_refs}
-            if len(units) != 1 or len(bases) != 1:
-                raise DeckError("A chart cannot mix units or metric bases")
-            fmt = item.get("number_format", "0.0%" if units == {"ratio"} else "0.0")
-            if ("%" in fmt) != (units == {"ratio"}):
-                raise DeckError("Chart percent format must match source ratio units")
-            objects.append({"kind": "chart", "name": name, "box": slots[name], "chart_kind": item["kind"], "categories": cats, "series": built, "number_format": fmt, "font_size": sizes["chart"], "highlight": item.get("highlight")})
-        def table(name, item):
-            rows = [[data.text(c) for c in row] for row in [item["headers"]] + item["rows"]]
+            built, formats = [], []
+            for plot, group, key in (("primary", columns, "number_format"), ("line", lines, "line_number_format")):
+                if not group:
+                    continue
+                refs_all = []
+                for ser in group:
+                    refs = ser.get("refs", [])
+                    if len(refs) != len(cats):
+                        raise DeckError("Chart category/series length mismatch")
+                    refs_all.extend(refs)
+                    entry = {"name": bind(ser["name"]), "values": [float(data.value(x)) for x in refs], "refs": refs}
+                    if plot == "line":
+                        entry["plot"] = "line"
+                    built.append(entry)
+                used.update(refs_all)
+                units = {data.record(r)["unit"] for r in refs_all}
+                bases = {data.record(r)["basis"] for r in refs_all}
+                if len(units) != 1 or len(bases) != 1:
+                    raise DeckError("A chart cannot mix units or metric bases on one axis")
+                unit = next(iter(units))
+                fmt = item.get(key, "0.0%" if unit == "ratio" else "0.0")
+                if not isinstance(fmt, str) or not NUMBER_FORMAT.fullmatch(fmt):
+                    raise DeckError(f"Unsupported chart number format {fmt!r}; use a form such as 0.00%, 0.0, #,##0 or $#,##0")
+                if ("%" in fmt) != (unit == "ratio"):
+                    raise DeckError("Chart percent format must match source ratio units")
+                if "$" in fmt and str(unit).lower() not in USD_UNITS:
+                    raise DeckError("A dollar chart format requires a declared USD source unit")
+                formats.append(fmt)
+            primary = [s for s in built if s.get("plot") != "line"]
+            values = [v for s in primary for v in s["values"]]
+            mode = item.get("labels")
+            if mode not in (None, "direct", "axis"):
+                raise DeckError("chart.labels must be 'direct' or 'axis'")
+            if chart_kind == "combo":
+                if mode == "axis":
+                    raise DeckError("combo charts label every point and hide both value axes; visible dual axes are not supported")
+                if min(values) < 0:
+                    raise DeckError("combo column series must be nonnegative")
+                mode = "direct"
+            elif mode is None:
+                if chart_kind == "line":
+                    mode = "direct" if len(built) == 1 else "axis"
+                elif chart_kind == "stacked_column":
+                    mode = "direct" if len(cats) <= 6 else "axis"
+                else:
+                    mode = "direct" if len(built) == 1 or len(built) * len(cats) <= chart_tokens.get("max_direct_labels", 8) else "axis"
+            # Bars start at zero. Signed bars get room for their outside labels.
+            axis, low = {"min": None, "max": None}, 0.0
+            if chart_kind != "line":
+                low = min(sum(min(s["values"][i], 0.0) for s in primary) for i in range(len(cats))) if chart_kind == "stacked_column" else min(values)
+                if low >= 0:
+                    axis["min"] = 0.0
+                elif mode == "direct":
+                    # Room for the outside label of the most negative bar, as a share
+                    # of the plotted range; a horizontal label needs more than a vertical one.
+                    axis["min"] = _axis(low - (0.22 if chart_kind == "bar" else 0.12) * (max(max(values), 0.0) - low))
+            width = slots[name][2]
+            _fit_labels(cats, width, sizes["chart"], vertical=chart_kind != "bar")
+            obj = {"kind": "chart", "name": name, "box": slots[name], "chart_kind": chart_kind, "categories": cats, "series": built,
+                   "number_format": formats[0], "font_size": sizes["chart"], "labels": mode, "legend": len(built) > 1,
+                   "axis": axis, "signed": low < 0}
+            if chart_kind == "combo":
+                # Columns keep the lower half and the line the upper band, so
+                # labels never collide and neither hidden scale implies the other.
+                top = max(values)
+                if top > 0:
+                    axis["max"] = _axis(top * 1.9)
+                line_values = [s for s in built if s.get("plot") == "line"][0]["values"]
+                span = (max(line_values) - min(line_values)) or abs(max(line_values)) * 0.1 or 1.0
+                obj["line_number_format"] = formats[1]
+                obj["secondary_axis"] = {"min": _axis(min(line_values) - 2.2 * span), "max": _axis(max(line_values) + 0.45 * span)}
+            highlight = item.get("highlight")
+            if highlight is not None:
+                if highlight not in cats:
+                    raise DeckError("chart.highlight must name one of the chart categories")
+                colors = {highlight: "accent"}
+            if colors:
+                obj["point_colors"] = colors
+            objects.append(obj)
+
+        def table(name, item, takeaway=None):
+            unknown = set(item) - {"headers", "rows", "widths", "total_row"}
+            if unknown:
+                raise DeckError(f"Slide {index}: unknown table keys {sorted(unknown)}")
+            rows = [[bind(c) for c in row] for row in [item["headers"]] + item["rows"]]
             cols = len(rows[0])
-            if not 2 <= cols <= tokens["table"]["max_columns"] or len(rows) > tokens["table"]["max_rows"] or any(len(r) != cols for r in rows):
+            if not 2 <= cols <= table_tokens["max_columns"] or len(rows) > table_tokens["max_rows"] or any(len(r) != cols for r in rows):
                 raise DeckError("Table exceeds capacity or has inconsistent columns")
-            widths = item.get("widths", [1 / cols] * cols)
+            weights = [2] + [1] * (cols - 1)  # the label column needs the room
+            widths = item.get("widths", [w / sum(weights) for w in weights])
             if len(widths) != cols or min(widths) <= 0 or abs(sum(widths) - 1) > 0.00001:
                 raise DeckError("Table widths must be positive fractions summing to one")
-            box = list(slots[name])
-            box[3] = len(rows) * tokens["table"]["row_height"]
-            if box[3] > slots[name][3] + 0.00001:
+            # A narrow table beside its takeaway is a wide-format composition only.
+            compact = bool(takeaway) and "table_compact" in slots and cols <= table_tokens.get("compact_max_columns", 2)
+            slot = slots["table_compact" if compact else name]
+            box = list(slot)
+            box[3] = len(rows) * table_tokens["row_height"]
+            if box[3] > slot[3] + 0.00001:
                 raise DeckError("Table row height exceeds its layout slot")
-            objects.append({"kind": "table", "name": name, "box": box, "rows": rows, "widths": widths, "font_size": sizes["table"]})
+            body = rows[1:]
+            align = ["l"] + ["r" if any(r[c].strip() for r in body) and all(re.search(r"\d", r[c]) for r in body if r[c].strip()) else "l" for c in range(1, cols)]
+            objects.append({"kind": "table", "name": name, "box": box, "rows": rows, "widths": widths, "font_size": sizes["table"],
+                            "align": align, "total_row": bool(item.get("total_row"))})
+            if takeaway:
+                if compact:
+                    text("table_note", takeaway, "takeaway", box=slots["table_side_note"])
+                else:
+                    note = list(slots["table_note"])
+                    note[1] = _grid(box[1] + box[3] + table_tokens.get("note_gap", 0.3))
+                    text("table_note", takeaway, "body", box=note)
 
         if kind == "title":
-            text("cover_title", slide["title"], "cover")
-            text("cover_subtitle", slide["subtitle"], "body")
+            text("cover_title", need("title"), "cover")
+            text("cover_subtitle", need("subtitle"), "body")
         elif kind == "section_divider":
-            text("section_title", slide["title"], "section")
-            text("section_subtitle", slide["subtitle"], "body")
+            text("section_title", need("title"), "section")
+            text("section_subtitle", need("subtitle"), "body")
         else:
-            text("title", slide["title"], "title")
-            text("subtitle", slide["subtitle"], "note")
+            text("title", need("title"), "title")
+            text("subtitle", need("subtitle"), "note")
             if kind == "exec_summary":
-                points = slide.get("points", [])
+                points, kpis = slide.get("points", []), slide.get("kpis", [])
                 if not 1 <= len(points) <= 3:
                     raise DeckError("Executive summary supports one to three distinct findings")
+                if kpis and not 2 <= len(kpis) <= 3:
+                    raise DeckError("Executive summary key figures: provide two or three, or none")
+                lead_height = layout.get("lead_height", 0.4)
                 for i, point in enumerate(points, 1):
-                    text(f"summary_{i}", point, "body")
+                    box = slots[f"{'kpi_summary' if kpis else 'summary'}_{i}"]
+                    if i > 1:
+                        rule(f"rule_summary_{i}", box[0], box[1] - layout.get("rule_gap", 0.15), box[2])
+                    if isinstance(point, dict):
+                        if set(point) != {"lead", "text"}:
+                            raise DeckError("A summary point object needs exactly 'lead' and 'text'")
+                        text(f"summary_lead_{i}", point["lead"], "body", box=[box[0], box[1], box[2], lead_height], bold=True)
+                        text(f"summary_{i}", point["text"], "body", box=[box[0], _grid(box[1] + lead_height), box[2], _grid(box[3] - lead_height)])
+                    else:
+                        text(f"summary_{i}", point, "body", box=box)
+                if kpis:
+                    region, gap = slots["kpi_region"], layout.get("kpi_gap", 0.3)
+                    stacked = layout.get("kpi_orientation") == "column"
+                    value_height, label_height, pad = layout.get("kpi_value_height", 0.6), layout.get("kpi_label_height", 0.3), 0.1
+                    tile_height = pad + value_height + 2 * label_height
+                    tile_width = region[2] if stacked else math.floor((region[2] - gap * (len(kpis) - 1)) / len(kpis) / 0.05 + 1e-9) * 0.05
+                    for i, item in enumerate(kpis, 1):
+                        if not isinstance(item, dict) or set(item) - {"value", "label", "caption"} or not {"value", "label"} <= set(item):
+                            raise DeckError("A key figure needs 'value' and 'label', with optional 'caption'")
+                        if not TOKEN.search(item["value"]):
+                            raise DeckError("A key figure value must be a source-bound token")
+                        x = region[0] if stacked else _grid(region[0] + (i - 1) * (tile_width + gap))
+                        y = _grid(region[1] + (i - 1) * (tile_height + gap)) if stacked else region[1]
+                        if y + tile_height > region[1] + region[3] + 0.00001:
+                            raise DeckError("Key figures exceed their layout region")
+                        rule(f"rule_kpi_{i}", x, y, tile_width)
+                        text(f"kpi_{i}_value", item["value"], "kpi", box=[x, _grid(y + pad), _grid(tile_width), value_height], bold=True, ink="accent")
+                        text(f"kpi_{i}_label", item["label"], "chart", box=[x, _grid(y + pad + value_height), _grid(tile_width), label_height], ink="ink")
+                        if item.get("caption"):
+                            text(f"kpi_{i}_caption", item["caption"], "chart", box=[x, _grid(y + pad + value_height + label_height), _grid(tile_width), label_height])
             elif kind == "single_chart":
-                chart("chart", slide["chart"])
-                text("takeaway", slide["takeaway"], "takeaway")
+                chart("chart", need("chart"))
+                text("takeaway", need("takeaway"), "takeaway")
             elif kind == "two_chart":
                 if len(slide.get("charts", [])) != 2:
                     raise DeckError("two_chart requires exactly two charts")
                 for side, item in zip(("left", "right"), slide["charts"]):
                     text(f"label_{side}", item["label"], "chart")
                     chart(f"chart_{side}", item)
-                text("comparison_note", slide["takeaway"], "body")
+                text("comparison_note", need("takeaway"), "body")
             elif kind in ("table", "appendix"):
-                table("table", slide["table"])
-                if slide.get("takeaway"):
-                    text("table_note", slide["takeaway"], "body")
+                table("table", need("table"), slide.get("takeaway"))
             elif kind == "peer_comparison":
-                peer = slide["peer"]
+                peer = need("peer")
                 summary = peer_summary(peer, data)
-                records = [r for r in summary["records"] if r["role"] != "gsib"]
-                records.sort(key=lambda r: data.value(r["ref"]), reverse=summary["direction"] == "higher")
-                chart("peer_chart", {"kind": "bar", "categories": [r["bank"] for r in records], "series": [{"name": peer["label"], "refs": [r["ref"] for r in records]}], "number_format": "0.00%", "highlight": "CNB"})
-                fmt = lambda value: f"{(value * 100).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP):.2f}%"
+                peer_format = peer.get("format", "pct2")
+                if peer_format not in ("pct1", "pct2"):
+                    raise DeckError("peer.format must be pct1 or pct2")
+                if any(r["bank"] == MEDIAN_LABEL for r in summary["records"]):
+                    raise DeckError(f"'{MEDIAN_LABEL}' is reserved for the generated median bar")
+                # The median is evidence for the title, so it is drawn with the banks.
+                bars = [(r["bank"], r["ref"]) for r in summary["records"] if r["role"] != "gsib"] + [(MEDIAN_LABEL, peer["median_ref"])]
+                bars.sort(key=lambda bar: data.value(bar[1]), reverse=summary["direction"] == "higher")
+                chart("peer_chart", {"kind": "bar", "categories": [b[0] for b in bars], "series": [{"name": peer["label"], "refs": [b[1] for b in bars]}],
+                                     "number_format": "0.0%" if peer_format == "pct1" else "0.00%"}, colors={"CNB": "accent", MEDIAN_LABEL: "ink"})
+                fmt = lambda value: Data.render(value, "ratio", peer_format)
                 rows = [["Measure", summary["basis"]], ["CNB", fmt(summary["cnb"])], ["Peer median", fmt(summary["median"])], ["CNB rank", f"{summary['rank']} of {summary['n']}"]]
                 if summary["gsib"] is not None:
                     rows.append(["GSIB median", fmt(summary["gsib"])])
+                shown.append(summary["basis"])
                 box = list(slots["peer_table"])
-                box[3] = len(rows) * tokens["table"]["row_height"]
-                objects.append({"kind": "table", "name": "peer_table", "box": box, "rows": rows, "widths": [0.6, 0.4], "font_size": sizes["table"], "peer_summary": {k: str(v) for k, v in summary.items() if k != "records"}})
+                box[3] = len(rows) * table_tokens["row_height"]
+                objects.append({"kind": "table", "name": "peer_table", "box": box, "rows": rows, "widths": [0.6, 0.4], "font_size": sizes["table"],
+                                "align": ["l", "r"], "total_row": False, "peer_summary": {k: str(v) for k, v in summary.items() if k != "records"}})
                 text("peer_note", f"Median excludes CNB. Rank includes CNB; {summary['direction']} is better. Ties share rank.", "note", True)
             elif kind == "bridge":
-                bridge = slide["bridge"]
+                bridge = need("bridge")
                 start = data.value(bridge["start"])
                 end = data.value(bridge["end"])
                 refs = bridge["changes"]
                 vals = [data.value(ref) for ref in refs]
                 if start + sum(vals) != end:
                     raise DeckError("Bridge does not tie exactly to endpoint")
-                if len(refs) + 2 > tokens["chart"]["max_categories"]:
+                if len(refs) + 2 > chart_tokens["max_categories"]:
                     raise DeckError("Too many bridge components")
                 all_refs = [bridge["start"]] + refs + [bridge["end"]]
+                used.update(all_refs)
                 if len({data.record(r)["unit"] for r in all_refs}) != 1 or len({data.record(r)["basis"] for r in all_refs}) != 1:
                     raise DeckError("Bridge components must share unit and basis")
-                ratio_units = data.record(bridge["start"])["unit"] == "ratio"
+                unit = data.record(bridge["start"])["unit"]
+                ratio_units = unit == "ratio"
                 level_format = bridge.get("level_format", "pct2" if ratio_units else "num1")
                 change_format = bridge.get("change_format", "bps0" if ratio_units else "num1")
-                cats = [data.text(x) for x in bridge["categories"]]
+                number_format = bridge.get("number_format", "0.00%" if ratio_units else "0.0")
+                if not NUMBER_FORMAT.fullmatch(number_format) or ("%" in number_format) != ratio_units:
+                    raise DeckError("Bridge number format must be a supported form that matches its source units")
+                cats = [bind(x) for x in bridge["categories"]]
                 if len(cats) != len(refs) + 2:
                     raise DeckError("Bridge categories must include start, changes, end")
+                _fit_labels(cats, slots["bridge"][2], sizes["chart"], vertical=True)
                 base, rise, fall, total = [0.0], [0.0], [0.0], [float(start)]
-                cumulative = start
+                cumulative, levels = start, [start]
                 if cumulative < 0:
                     raise DeckError("Bridge cannot cross below zero; use a native table")
                 for delta in vals:
@@ -400,12 +625,41 @@ def compile_deck(spec, data, tokens, ratio="4:3"):
                     fall.append(float(max(-delta, 0)))
                     total.append(0.0)
                     cumulative = next_value
+                    levels.append(cumulative)
                 for arr, value in ((base, 0), (rise, 0), (fall, 0), (total, end)):
                     arr.append(float(value))
+                # A walk of a few basis points on a three-percent level is invisible
+                # from zero. Start just below the lowest level and say so on the slide.
+                baseline = bridge.get("baseline", "auto")
+                if baseline not in ("auto", "zero"):
+                    raise DeckError("bridge.baseline must be 'auto' or 'zero'")
+                floor, low, span = Decimal(0), min(levels), max(levels) - min(levels)
+                if baseline == "auto" and low > 0 and span > 0 and span < max(levels) * Decimal("0.25"):
+                    step = Decimal(1).scaleb(span.adjusted())
+                    candidate = ((low - span * Decimal("1.5")) / step).to_integral_value(rounding=ROUND_FLOOR) * step
+                    if candidate > 0:
+                        floor = candidate
                 labels = [data.format(bridge["start"], level_format)] + [("+" if v > 0 else "") + data.format(r, change_format) for r, v in zip(refs, vals)] + [data.format(bridge["end"], level_format)]
-                objects.append({"kind": "chart", "name": "bridge", "box": slots["bridge"], "chart_kind": "bridge", "categories": [f"{category}\n{label}" for category, label in zip(cats, labels)], "series": [{"name": n, "values": v, "refs": all_refs} for n, v in zip(("Base", "Increase", "Decrease", "Level"), (base, rise, fall, total))], "number_format": bridge.get("number_format", "0.00%" if ratio_units else "0.0"), "font_size": sizes["chart"], "bridge_labels": labels, "label_mode": "category"})
-                text("bridge_note", slide["takeaway"], "note")
-        text("source", slide["source_note"], "note")
+                objects.append({"kind": "chart", "name": "bridge", "box": slots["bridge"], "chart_kind": "bridge", "categories": [f"{category}\n{label}" for category, label in zip(cats, labels)], "series": [{"name": n, "values": v, "refs": all_refs} for n, v in zip(("Base", "Increase", "Decrease", "Level"), (base, rise, fall, total))], "number_format": number_format, "font_size": sizes["chart"], "bridge_labels": labels, "label_mode": "category",
+                                "labels": "category", "legend": False, "axis": {"min": float(floor), "max": None}, "signed": False})
+                shown.extend(labels)
+                note = bind(need("takeaway"))
+                if floor:
+                    note += f" Vertical axis starts at {Data.render(floor, unit, level_format)}; bars show changes, not levels from zero."
+                text("bridge_note", note, "note", True)
+        if kind in ("title", "section_divider"):
+            if slide.get("source_note"):
+                text("source", slide["source_note"], "note")
+        else:
+            text("source", need("source_note"), "note")
+            # A tax-equivalent adjustment must be visible wherever its numbers are.
+            bases = {data.record(ref)["basis"] for ref in used}
+            visible = re.sub(r"non[- ]FTE", "", " ".join(shown), flags=re.IGNORECASE)
+            says_fte = re.search(r"\bFTE\b|taxable[- ]equivalent", visible, flags=re.IGNORECASE)
+            if "FTE" in bases and not says_fte:
+                raise DeckError(f"Slide {index}: FTE-basis figures need a visible FTE label (subtitle, chart label or source note); undisclosed basis")
+            if bases and "FTE" not in bases and says_fte:
+                raise DeckError(f"Slide {index}: the slide is labelled FTE but none of its figures use the FTE basis")
         if not tokens["style"].get("inherited_footer"):
             footer = "SYNTHETIC EXAMPLE | Not CNB results" if data.document["synthetic"] else tokens["style"]["classification"] + " | " + tokens["style"]["disclaimer"]
             text("footer", footer, "note", True)

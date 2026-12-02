@@ -258,3 +258,287 @@ def test_checker_catches_corrupt_source_total(built):
     report = check(built)
     assert "INPUT_OR_DATA_INVALID" in codes(report)
     assert any("Totals do not tie" in item["message"] for item in report["errors"])
+
+
+# --- Review additions: anti-patterns the checker claimed but did not catch ---------------------
+
+from copy import deepcopy
+
+from lxml import etree
+from pptx.dml.color import RGBColor
+from pptx.enum.shapes import MSO_SHAPE
+from pptx.enum.text import MSO_ANCHOR
+
+from deck_core import DeckError, read_json
+
+A_NS = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
+C_NS = "{http://schemas.openxmlformats.org/drawingml/2006/chart}"
+FIXTURES = Path(__file__).resolve().parent / "fixtures"
+
+
+def _background_gradient(deck):
+    deck.slides[0].background.fill.gradient()
+
+
+def _chart_gradient(deck):
+    shape(deck, "chart").chart.series[0].marker.format.fill.gradient()
+
+
+def _chart_shadow(deck):
+    properties = shape(deck, "chart").chart.series[0]._element.find(C_NS + "spPr")
+    effects = etree.SubElement(properties, A_NS + "effectLst")
+    etree.SubElement(effects, A_NS + "outerShdw", blurRad="50800", dist="38100")
+
+
+def _off_font(deck):
+    for run in shape(deck, "title").text_frame.paragraphs[0].runs:
+        run.font.name = "Comic Sans MS"
+
+
+def _inherited_font(deck):
+    run = shape(deck, "title").text_frame.paragraphs[0].runs[0]
+    properties = run._r.find(A_NS + "rPr")
+    properties.remove(properties.find(A_NS + "latin"))
+
+
+def _off_palette_text(deck):
+    shape(deck, "title").text_frame.paragraphs[0].runs[0].font.color.rgb = RGBColor(0xFF, 0x00, 0xFF)
+
+
+def _off_palette_series(deck):
+    shape(deck, "chart").chart.series[0].format.line.color.rgb = RGBColor(0xFF, 0x00, 0xFF)
+
+
+def _gridlines(deck):
+    shape(deck, "chart").chart.value_axis.has_major_gridlines = True
+
+
+def _truncated_bar_axis(deck):
+    shape(deck, "peer_chart", 2).chart.value_axis.minimum_scale = 0.025
+
+
+def _log_axis(deck):
+    scaling = shape(deck, "peer_chart", 2).chart._chartSpace.find(f".//{C_NS}valAx/{C_NS}scaling")
+    scaling.insert(0, etree.Element(C_NS + "logBase", val="10"))
+
+
+def _table_grid(deck):
+    for row in shape(deck, "table", 1).table.rows:
+        for cell in row.cells:
+            line = cell._tc.find(A_NS + "tcPr").find(A_NS + "lnB")
+            for child in list(line):
+                line.remove(child)
+            fill = etree.SubElement(line, A_NS + "solidFill")
+            etree.SubElement(fill, A_NS + "srgbClr", val="182C3C")
+
+
+def _legend(deck):
+    shape(deck, "chart").chart.has_legend = True
+
+
+def _secondary_axis(deck):
+    plot_area = shape(deck, "chart").chart._chartSpace.find(f".//{C_NS}plotArea")
+    extra = deepcopy(plot_area.find(C_NS + "valAx"))
+    extra.find(C_NS + "axId").set("val", "999")
+    plot_area.append(extra)
+
+
+def _hidden_slide(deck):
+    deck.slides[0]._element.set("show", "0")
+
+
+def _centred_vertically(deck):
+    shape(deck, "takeaway").text_frame.vertical_anchor = MSO_ANCHOR.MIDDLE
+
+
+def _card(deck):
+    target = shape(deck, "takeaway")
+    target.fill.solid()
+    target.fill.fore_color.rgb = RGBColor(0xEC, 0xF1, 0xF3)
+
+
+def _outlined_box(deck):
+    target = shape(deck, "takeaway")
+    target.line.color.rgb = RGBColor(0x18, 0x2C, 0x3C)
+    target.line.width = Pt(2)
+
+
+def _icon(deck):
+    deck.slides[0].shapes.add_shape(MSO_SHAPE.STAR_5_POINT, Inches(8.5), Inches(3), Inches(0.5), Inches(0.5))
+
+
+def _smoothed(deck):
+    shape(deck, "chart").chart.series[0].smooth = True
+
+
+def _unsigned_bars(deck):
+    for series in shape(deck, "peer_chart", 2).chart._chartSpace.iter(C_NS + "ser"):
+        series.remove(series.find(C_NS + "invertIfNegative"))
+
+
+def _swapped_focus(deck):
+    points = list(shape(deck, "peer_chart", 2).chart._chartSpace.iter(C_NS + "dPt"))
+    first, second = (point.find(f"{C_NS}spPr/{A_NS}solidFill/{A_NS}srgbClr") for point in points[:2])
+    first_value, second_value = first.get("val"), second.get("val")
+    assert first_value != second_value
+    first.set("val", second_value)
+    second.set("val", first_value)
+
+
+def _labels_removed(deck):
+    shape(deck, "chart").chart.plots[0].has_data_labels = False
+
+
+def _cell_order_broken(deck):
+    properties = shape(deck, "table", 1).table.cell(0, 0)._tc.find(A_NS + "tcPr")
+    properties.append(properties.find(A_NS + "lnL"))
+
+
+def _paragraph_order_broken(deck):
+    properties = shape(deck, "title").text_frame.paragraphs[0]._p.find(A_NS + "pPr")
+    properties.insert(0, properties.find(A_NS + "buNone"))
+
+
+def _pattern_fill(deck):
+    shape(deck, "takeaway").fill.patterned()
+
+
+def _picture_fill(deck):
+    properties = shape(deck, "takeaway")._element.find("{http://schemas.openxmlformats.org/presentationml/2006/main}spPr")
+    for child in properties.findall(A_NS + "noFill"):
+        properties.remove(child)
+    properties.append(etree.Element(A_NS + "blipFill"))
+
+
+def _grow_to_fit(deck):
+    shape(deck, "takeaway").text_frame.auto_size = MSO_AUTO_SIZE.SHAPE_TO_FIT_TEXT
+
+
+@pytest.mark.parametrize("mutate,expected", [
+    (_pattern_fill, "PATTERN_FILL"), (_picture_fill, "PICTURE_FILL"), (_grow_to_fit, "AUTOFIT_EXPAND"),
+    (_background_gradient, "BACKGROUND_FILL"), (_chart_gradient, "GRADIENT"), (_chart_shadow, "SHADOW"),
+    (_off_font, "OFF_TOKEN_FONT"), (_inherited_font, "OFF_TOKEN_FONT"),
+    (_off_palette_text, "OFF_PALETTE_COLOR"), (_off_palette_series, "OFF_PALETTE_COLOR"),
+    (_gridlines, "CHART_STYLE"), (_truncated_bar_axis, "AXIS_SCALE_MISMATCH"), (_log_axis, "AXIS_SCALE_MISMATCH"),
+    (_table_grid, "TABLE_BORDER"), (_legend, "CHART_STYLE"), (_secondary_axis, "CHART_AXIS_MISMATCH"),
+    (_hidden_slide, "HIDDEN_SLIDE"), (_centred_vertically, "TEXT_ANCHOR"), (_card, "TEXT_BOX_STYLE"),
+    (_outlined_box, "TEXT_BOX_STYLE"), (_icon, "UNEXPECTED_OBJECT"), (_smoothed, "CHART_STYLE"),
+    (_unsigned_bars, "CHART_STYLE"), (_swapped_focus, "CHART_STYLE"), (_labels_removed, "CHART_LABEL_MISMATCH"),
+    (_cell_order_broken, "OOXML_ORDER"), (_paragraph_order_broken, "OOXML_ORDER"),
+], ids=lambda value: value.__name__.strip("_") if callable(value) else value)
+def test_style_and_structure_anti_patterns_are_caught(built, mutate, expected):
+    save_change(built, mutate)
+    report = check(built)
+    assert not report["passed"]
+    assert expected in codes(report), report["errors"]
+    assert "BUILD_HASH_MISMATCH" not in codes(report)
+
+
+def build_fixture(bundle, name):
+    spec, tokens, output = bundle(spec=read_json(FIXTURES / name))
+    build_deck(spec, output, tokens_path=tokens)
+    return spec, tokens, output
+
+
+def test_prose_deck_fixture_fails_composition_check(bundle):
+    report = check(build_fixture(bundle, "negative_prose_deck.json"))
+    assert "REPEATED_TEXT_LAYOUT" in codes(report), report["errors"]
+
+
+def test_one_summary_among_evidence_slides_is_fine(built):
+    assert "REPEATED_TEXT_LAYOUT" not in codes(check(built))
+
+
+def test_topic_title_fixture_fails_every_slide(bundle):
+    report = check(build_fixture(bundle, "negative_topic_titles.json"))
+    flagged = {item["slide"] for item in report["errors"] if item["code"] == "NON_ACTION_TITLE"}
+    assert flagged == {1, 2, 3}, report["errors"]
+
+
+@pytest.mark.parametrize("title", ["Margin rises as assets reprice", "CNB funding costs fall below the peer median",
+                                   "Deposit outflows slow after pricing changes", "Liquidity coverage holds above the internal limit"])
+def test_action_titles_are_not_flagged(built, title):
+    save_change(built, lambda deck: setattr(shape(deck, "title").text_frame.paragraphs[0].runs[0], "text", title))
+    assert "NON_ACTION_TITLE" not in codes(check(built))
+
+
+@pytest.mark.parametrize("fixture", ["negative_fte_undisclosed.json", "negative_number_format.json"])
+def test_unbuildable_fixtures_fail_the_build(bundle, fixture):
+    spec, tokens, output = bundle(spec=read_json(FIXTURES / fixture))
+    with pytest.raises(DeckError):
+        build_deck(spec, output, tokens_path=tokens)
+    assert not output.exists()
+
+
+def test_rich_deck_mutations_on_new_objects(bundle, rich):
+    source, spec = rich
+    target = bundle(source=source, spec=spec)
+    build_deck(target[0], target[2], tokens_path=target[1])
+    assert check(target)["passed"]
+
+    def mutate(deck):
+        # A heavy rule reads as a banner, and a revealed secondary scale invites misreading.
+        next(s for s in deck.slides[1].shapes if s.name == "ppt-decks:rule_kpi_1").line.width = Pt(6)
+        combo = next(s.chart for s in deck.slides[2].shapes if s.has_chart)
+        combo._chartSpace.findall(f".//{C_NS}valAx")[1].find(f"{C_NS}scaling/{C_NS}min").set("val", "0")
+        bridge = next(s.chart for s in deck.slides[5].shapes if s.has_chart)
+        bridge._chartSpace.find(f".//{C_NS}valAx/{C_NS}scaling/{C_NS}min").set("val", "0.0319")
+    save_change(target, mutate)
+    report = check(target)
+    assert {"RULE_STYLE", "AXIS_SCALE_MISMATCH"} <= codes(report), report["errors"]
+    assert {item["slide"] for item in report["errors"] if item["code"] == "AXIS_SCALE_MISMATCH"} == {3, 6}
+
+
+# --- Manual PowerPoint export and portable reports ---------------------------------------------
+
+def export_pngs(directory, count, size=(1440, 1080), pattern="Slide{}.PNG"):
+    directory.mkdir(parents=True, exist_ok=True)
+    for index in range(1, count + 1):
+        Image.new("RGB", size, "white").save(directory / pattern.format(index), format="PNG")
+    return directory
+
+
+def test_manual_powerpoint_export_is_accepted_and_labelled(built, tmp_path):
+    spec, tokens, output = built
+    exported = export_pngs(tmp_path / "exported", 3)
+    report = checker.check_deck(output, spec, tokens_path=tokens, render=False, rendered_dir=exported)
+    assert report["passed"], report["errors"]
+    assert report["status"] == "PASSED_MANUAL_RENDER"
+    assert report["render"]["renderer"] == "manual-powerpoint-export"
+    assert "MANUAL_RENDER" in {item["code"] for item in report["warnings"]}
+
+
+@pytest.mark.parametrize("problem", ["missing", "ratio", "small", "stale", "extra"])
+def test_manual_export_must_be_complete_current_and_the_right_shape(built, tmp_path, problem):
+    import os
+    spec, tokens, output = built
+    exported = export_pngs(tmp_path / "exported", 2 if problem == "missing" else 3,
+                           (1920, 1080) if problem == "ratio" else (640, 480) if problem == "small" else (1440, 1080))
+    if problem == "stale":
+        old = output.stat().st_mtime - 3600
+        os.utime(exported / "Slide2.PNG", (old, old))
+    if problem == "extra":
+        Image.new("RGB", (1440, 1080), "white").save(exported / "slide-002.png")
+    report = checker.check_deck(output, spec, tokens_path=tokens, render=False, rendered_dir=exported)
+    assert report["status"] == "FAILED" and "RENDER_FAILED" in codes(report)
+
+
+def test_cli_accepts_rendered_dir(built, tmp_path):
+    spec, tokens, output = built
+    exported = export_pngs(tmp_path / "exported", 3)
+    result = subprocess.run([sys.executable, checker.__file__, str(output), "--spec", str(spec), "--tokens", str(tokens),
+                             "--rendered-dir", str(exported)], capture_output=True, text=True, timeout=30)
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "PASSED_MANUAL_RENDER" in result.stdout
+
+
+def test_saved_report_carries_no_absolute_paths(built, tmp_path):
+    spec, tokens, output = built
+    exported = export_pngs(tmp_path / "exported", 3)
+    report = checker.check_deck(output, spec, tokens_path=tokens, render=False, rendered_dir=exported)
+    saved_text = Path(report["report_path"]).read_text(encoding="utf-8")
+    saved = json.loads(saved_text)
+    assert str(tmp_path) not in saved_text and str(Path.home()) not in saved_text
+    assert saved["pptx"] == "../deck.pptx" and saved["spec"] == "../spec.json"
+    assert saved["render"]["slides"][0].endswith("exported/Slide1.PNG")
+    assert str(tmp_path) not in Path(report["report_path"]).with_suffix(".md").read_text(encoding="utf-8")

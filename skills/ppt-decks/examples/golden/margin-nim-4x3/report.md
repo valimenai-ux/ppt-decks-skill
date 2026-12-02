@@ -1,6 +1,6 @@
 # Deck check: PASSED
 
-Deck: /Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/golden/margin-nim-4x3.pptx
+Deck: ../margin-nim-4x3.pptx
 Slides: 5
 Ratio: 4:3
 Render: rendered

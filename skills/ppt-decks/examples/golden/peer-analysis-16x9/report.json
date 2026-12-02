@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "pptx": "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/golden/peer-analysis-16x9.pptx",
-  "spec": "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/peer-analysis/spec.json",
-  "tokens": "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/tokens/design_tokens.json",
+  "pptx": "../peer-analysis-16x9.pptx",
+  "spec": "../../peer-analysis/spec.json",
+  "tokens": "../../../tokens/design_tokens.json",
   "passed": true,
   "structural_passed": true,
   "status": "PASSED",
@@ -18,11 +18,11 @@
     "status": "rendered",
     "renderer": "libreoffice",
     "slides": [
-      "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/golden/peer-analysis-16x9/slides/slide-001.png",
-      "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/golden/peer-analysis-16x9/slides/slide-002.png",
-      "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/golden/peer-analysis-16x9/slides/slide-003.png",
-      "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/golden/peer-analysis-16x9/slides/slide-004.png",
-      "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/golden/peer-analysis-16x9/slides/slide-005.png"
+      "slides/slide-001.png",
+      "slides/slide-002.png",
+      "slides/slide-003.png",
+      "slides/slide-004.png",
+      "slides/slide-005.png"
     ],
     "dimensions": [
       [
@@ -209,6 +209,5 @@
   ],
   "synthetic": true,
   "slide_count": 5,
-  "ratio": "16:9",
-  "report_path": "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/golden/peer-analysis-16x9/report.json"
+  "ratio": "16:9"
 }

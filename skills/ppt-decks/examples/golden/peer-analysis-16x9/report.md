@@ -1,6 +1,6 @@
 # Deck check: PASSED
 
-Deck: /Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/golden/peer-analysis-16x9.pptx
+Deck: ../peer-analysis-16x9.pptx
 Slides: 5
 Ratio: 16:9
 Render: rendered

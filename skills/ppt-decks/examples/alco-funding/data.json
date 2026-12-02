@@ -148,6 +148,62 @@
       "basis": "non-FTE",
       "period": "Q3 2026",
       "source": "Invented management ledger; synthetic fixture only"
+    },
+    "other1": {
+      "value": ".10",
+      "unit": "ratio",
+      "basis": "non-FTE",
+      "period": "Q4 2025",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "other2": {
+      "value": ".10",
+      "unit": "ratio",
+      "basis": "non-FTE",
+      "period": "Q1 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "other3": {
+      "value": ".10",
+      "unit": "ratio",
+      "basis": "non-FTE",
+      "period": "Q2 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "other4": {
+      "value": ".10",
+      "unit": "ratio",
+      "basis": "non-FTE",
+      "period": "Q3 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "growth_nib": {
+      "value": "-.021",
+      "unit": "ratio",
+      "basis": "non-FTE",
+      "period": "Q3 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "growth_checking": {
+      "value": ".008",
+      "unit": "ratio",
+      "basis": "non-FTE",
+      "period": "Q3 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "growth_mm": {
+      "value": ".015",
+      "unit": "ratio",
+      "basis": "non-FTE",
+      "period": "Q3 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "growth_time": {
+      "value": ".032",
+      "unit": "ratio",
+      "basis": "non-FTE",
+      "period": "Q3 2026",
+      "source": "Invented management ledger; synthetic fixture only"
     }
   },
   "derived": {
@@ -227,6 +283,14 @@
       "left": "wholesale4",
       "right": [
         "wholesale_pct"
+      ],
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "Other funding mix",
+      "left": "other4",
+      "right": [
+        "other_pct"
       ],
       "tolerance": "0.000001"
     }

@@ -2,10 +2,10 @@
   "schema_version": 1,
   "ratio": "4:3",
   "synthetic": true,
-  "spec_sha256": "424854f7d15bdc44848a6d5128ade0a0f27aa54c35a231520e20b01a48ee94b9",
+  "spec_sha256": "750a815f3a2cac250ab79e1f720493b4e6bd18e1bc72f84809d7572cb69a7901",
   "data_sha256": "afc056c5ab3ed143b4e662bb47adb85621a462506f42c96749591391e9678ec0",
-  "tokens_sha256": "d477809e4a9c5f66ebabfe0d1f8e6059b563cf9284261b926263555c9f48fb3a",
-  "pptx_sha256": "c47b35c16c03bb0239cbd9d2e28afc4c89b2b774b5417e888d4a37ec833294f9",
+  "tokens_sha256": "a81ed0bac592d7756a1c3db593867d269fbd16967fcf685053f32276c2000c4d",
+  "pptx_sha256": "23cbe33dd3e777ef42c78a5edcb4d5a5073257db2569d9737f49bdf9dd6ec39c",
   "template_sha256": null,
   "template_path": null,
   "spec_path": "spec.json",
@@ -23,7 +23,7 @@
             8.4,
             1.5
           ],
-          "text": "Efficiency outperforms the peer median",
+          "text": "Efficiency beats the peer median",
           "role": "cover",
           "font_size": 34
         },
@@ -42,25 +42,12 @@
         },
         {
           "kind": "text",
-          "name": "source",
-          "box": [
-            0.5,
-            6.65,
-            8.5,
-            0.45
-          ],
-          "text": "Source: synthetic management ledger. Q3 2026. FTE unless stated.",
-          "role": "note",
-          "font_size": 10
-        },
-        {
-          "kind": "text",
           "name": "footer",
           "box": [
             0.5,
             7.15,
             8.5,
-            0.2
+            0.25
           ],
           "text": "SYNTHETIC EXAMPLE | Not CNB results",
           "role": "note",
@@ -73,7 +60,7 @@
             9.1,
             7.15,
             0.4,
-            0.2
+            0.25
           ],
           "text": "1",
           "role": "note",
@@ -92,7 +79,7 @@
             0.5,
             0.4,
             9,
-            0.95
+            1.0
           ],
           "text": "CNB pairs better efficiency with a small NIM gap",
           "role": "title",
@@ -113,40 +100,102 @@
         },
         {
           "kind": "text",
-          "name": "summary_1",
+          "name": "summary_lead_1",
           "box": [
             0.5,
             2.0,
             9,
-            1.0
+            0.4
           ],
-          "text": "CNB efficiency is 100 bps better than the peer median on an FTE basis.",
+          "text": "Efficiency is ahead.",
+          "role": "body",
+          "font_size": 18,
+          "bold": true
+        },
+        {
+          "kind": "text",
+          "name": "summary_1",
+          "box": [
+            0.5,
+            2.4,
+            9,
+            0.8
+          ],
+          "text": "CNB is 100 bps better than the peer median on an FTE basis.",
           "role": "body",
           "font_size": 18
+        },
+        {
+          "kind": "rule",
+          "name": "rule_summary_2",
+          "box": [
+            0.5,
+            3.35,
+            9.0,
+            0
+          ]
+        },
+        {
+          "kind": "text",
+          "name": "summary_lead_2",
+          "box": [
+            0.5,
+            3.45,
+            9,
+            0.4
+          ],
+          "text": "Margin is just behind.",
+          "role": "body",
+          "font_size": 18,
+          "bold": true
         },
         {
           "kind": "text",
           "name": "summary_2",
           "box": [
             0.5,
-            3.4,
+            3.85,
             9,
-            1.0
+            0.8
           ],
           "text": "CNB NIM of 3.12% trails the 3.15% peer median.",
           "role": "body",
           "font_size": 18
         },
         {
+          "kind": "rule",
+          "name": "rule_summary_3",
+          "box": [
+            0.5,
+            4.8,
+            9.0,
+            0
+          ]
+        },
+        {
+          "kind": "text",
+          "name": "summary_lead_3",
+          "box": [
+            0.5,
+            4.9,
+            9,
+            0.4
+          ],
+          "text": "Protect the cost lead; close the pricing gap.",
+          "role": "body",
+          "font_size": 18,
+          "bold": true
+        },
+        {
           "kind": "text",
           "name": "summary_3",
           "box": [
             0.5,
-            4.8,
+            5.3,
             9,
-            1.0
+            0.8
           ],
-          "text": "Preserve expense discipline while targeting pricing opportunities. Peer medians exclude CNB.",
+          "text": "Peer medians exclude CNB throughout.",
           "role": "body",
           "font_size": 18
         },
@@ -170,7 +219,7 @@
             0.5,
             7.15,
             8.5,
-            0.2
+            0.25
           ],
           "text": "SYNTHETIC EXAMPLE | Not CNB results",
           "role": "note",
@@ -183,7 +232,7 @@
             9.1,
             7.15,
             0.4,
-            0.2
+            0.25
           ],
           "text": "2",
           "role": "note",
@@ -202,7 +251,7 @@
             0.5,
             0.4,
             9,
-            0.95
+            1.0
           ],
           "text": "CNB NIM sits just below the peer median",
           "role": "title",
@@ -234,6 +283,7 @@
           "categories": [
             "Peer D",
             "Peer C",
+            "Peer median",
             "CNB",
             "Peer B",
             "Peer A"
@@ -244,6 +294,7 @@
               "values": [
                 0.034,
                 0.033,
+                0.0315,
                 0.0312,
                 0.03,
                 0.028
@@ -251,6 +302,7 @@
               "refs": [
                 "nim_4",
                 "nim_3",
+                "peer_nim",
                 "nim_0",
                 "nim_2",
                 "nim_1"
@@ -259,7 +311,17 @@
           ],
           "number_format": "0.00%",
           "font_size": 13,
-          "highlight": "CNB"
+          "labels": "direct",
+          "legend": false,
+          "axis": {
+            "min": 0.0,
+            "max": null
+          },
+          "signed": false,
+          "point_colors": {
+            "CNB": "accent",
+            "Peer median": "ink"
+          }
         },
         {
           "kind": "table",
@@ -297,6 +359,11 @@
             0.4
           ],
           "font_size": 14,
+          "align": [
+            "l",
+            "r"
+          ],
+          "total_row": false,
           "peer_summary": {
             "cnb": "0.0312",
             "median": "0.0315",
@@ -342,7 +409,7 @@
             0.5,
             7.15,
             8.5,
-            0.2
+            0.25
           ],
           "text": "SYNTHETIC EXAMPLE | Not CNB results",
           "role": "note",
@@ -355,7 +422,7 @@
             9.1,
             7.15,
             0.4,
-            0.2
+            0.25
           ],
           "text": "3",
           "role": "note",
@@ -374,7 +441,7 @@
             0.5,
             0.4,
             9,
-            0.95
+            1.0
           ],
           "text": "CNB efficiency beats the peer median",
           "role": "title",
@@ -407,6 +474,7 @@
             "Peer D",
             "Peer C",
             "CNB",
+            "Peer median",
             "Peer B",
             "Peer A"
           ],
@@ -417,6 +485,7 @@
                 0.55,
                 0.57,
                 0.575,
+                0.585,
                 0.6,
                 0.62
               ],
@@ -424,14 +493,25 @@
                 "eff_4",
                 "eff_3",
                 "eff_0",
+                "peer_eff",
                 "eff_2",
                 "eff_1"
               ]
             }
           ],
-          "number_format": "0.00%",
+          "number_format": "0.0%",
           "font_size": 13,
-          "highlight": "CNB"
+          "labels": "direct",
+          "legend": false,
+          "axis": {
+            "min": 0.0,
+            "max": null
+          },
+          "signed": false,
+          "point_colors": {
+            "CNB": "accent",
+            "Peer median": "ink"
+          }
         },
         {
           "kind": "table",
@@ -449,11 +529,11 @@
             ],
             [
               "CNB",
-              "57.50%"
+              "57.5%"
             ],
             [
               "Peer median",
-              "58.50%"
+              "58.5%"
             ],
             [
               "CNB rank",
@@ -461,7 +541,7 @@
             ],
             [
               "GSIB median",
-              "57.00%"
+              "57.0%"
             ]
           ],
           "widths": [
@@ -469,6 +549,11 @@
             0.4
           ],
           "font_size": 14,
+          "align": [
+            "l",
+            "r"
+          ],
+          "total_row": false,
           "peer_summary": {
             "cnb": "0.575",
             "median": "0.585",
@@ -514,7 +599,7 @@
             0.5,
             7.15,
             8.5,
-            0.2
+            0.25
           ],
           "text": "SYNTHETIC EXAMPLE | Not CNB results",
           "role": "note",
@@ -527,7 +612,7 @@
             9.1,
             7.15,
             0.4,
-            0.2
+            0.25
           ],
           "text": "4",
           "role": "note",
@@ -546,7 +631,7 @@
             0.5,
             0.4,
             9,
-            0.95
+            1.0
           ],
           "text": "Comparable definitions keep rankings meaningful",
           "role": "title",
@@ -572,42 +657,58 @@
             0.5,
             2.0,
             9,
-            1.5
+            2.5
           ],
           "rows": [
             [
-              "Metric",
-              "CNB",
-              "Peer median"
+              "Measure",
+              "Definition",
+              "Better"
             ],
             [
               "NIM, FTE",
-              "3.12%",
-              "3.15%"
+              "FTE net interest income / average earning assets",
+              "Higher"
             ],
             [
               "Efficiency, FTE",
-              "57.50%",
-              "58.50%"
+              "Noninterest expense / FTE total revenue",
+              "Lower"
+            ],
+            [
+              "Peer median",
+              "Middle value of the peer banks; CNB excluded",
+              "n/a"
+            ],
+            [
+              "GSIB median",
+              "Separate reference group; never ranked",
+              "n/a"
             ]
           ],
           "widths": [
-            0.5,
-            0.25,
-            0.25
+            0.24,
+            0.62,
+            0.14
           ],
-          "font_size": 14
+          "font_size": 14,
+          "align": [
+            "l",
+            "l",
+            "l"
+          ],
+          "total_row": false
         },
         {
           "kind": "text",
           "name": "table_note",
           "box": [
             0.5,
-            5.75,
+            4.8,
             9,
             0.65
           ],
-          "text": "Peer and GSIB groups are separate. Ranks include CNB and the peer group; equal values share rank.",
+          "text": "Ranks include CNB and the peer group; equal values share a rank.",
           "role": "body",
           "font_size": 18
         },
@@ -631,7 +732,7 @@
             0.5,
             7.15,
             8.5,
-            0.2
+            0.25
           ],
           "text": "SYNTHETIC EXAMPLE | Not CNB results",
           "role": "note",
@@ -644,7 +745,7 @@
             9.1,
             7.15,
             0.4,
-            0.2
+            0.25
           ],
           "text": "5",
           "role": "note",

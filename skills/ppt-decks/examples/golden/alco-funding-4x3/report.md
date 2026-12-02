@@ -1,7 +1,7 @@
 # Deck check: PASSED
 
-Deck: /Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/golden/alco-funding-4x3.pptx
-Slides: 6
+Deck: ../alco-funding-4x3.pptx
+Slides: 7
 Ratio: 4:3
 Render: rendered
 

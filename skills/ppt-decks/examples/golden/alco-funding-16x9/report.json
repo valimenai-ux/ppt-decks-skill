@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "pptx": "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/golden/alco-funding-16x9.pptx",
-  "spec": "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/alco-funding/spec.json",
-  "tokens": "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/tokens/design_tokens.json",
+  "pptx": "../alco-funding-16x9.pptx",
+  "spec": "../../alco-funding/spec.json",
+  "tokens": "../../../tokens/design_tokens.json",
   "passed": true,
   "structural_passed": true,
   "status": "PASSED",
@@ -18,14 +18,19 @@
     "status": "rendered",
     "renderer": "libreoffice",
     "slides": [
-      "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/golden/alco-funding-16x9/slides/slide-001.png",
-      "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/golden/alco-funding-16x9/slides/slide-002.png",
-      "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/golden/alco-funding-16x9/slides/slide-003.png",
-      "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/golden/alco-funding-16x9/slides/slide-004.png",
-      "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/golden/alco-funding-16x9/slides/slide-005.png",
-      "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/golden/alco-funding-16x9/slides/slide-006.png"
+      "slides/slide-001.png",
+      "slides/slide-002.png",
+      "slides/slide-003.png",
+      "slides/slide-004.png",
+      "slides/slide-005.png",
+      "slides/slide-006.png",
+      "slides/slide-007.png"
     ],
     "dimensions": [
+      [
+        1920,
+        1080
+      ],
       [
         1920,
         1080
@@ -91,10 +96,20 @@
       "expected": "0.15",
       "delta": "0.00",
       "tolerance": "0.000001"
+    },
+    {
+      "name": "Other funding mix",
+      "left": "other4",
+      "right": [
+        "other_pct"
+      ],
+      "actual": "0.10",
+      "expected": "0.1",
+      "delta": "0.00",
+      "tolerance": "0.000001"
     }
   ],
   "synthetic": true,
-  "slide_count": 6,
-  "ratio": "16:9",
-  "report_path": "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/golden/alco-funding-16x9/report.json"
+  "slide_count": 7,
+  "ratio": "16:9"
 }

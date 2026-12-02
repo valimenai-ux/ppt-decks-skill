@@ -5,9 +5,8 @@
   "slides": [
     {
       "type": "title",
-      "title": "Core funding reduces wholesale reliance",
-      "subtitle": "Synthetic ALCO funding update\n{{meta.period:text}}",
-      "source_note": "Source: synthetic ALCO ledger. {{meta.period:text}}. Ratios on a non-FTE basis."
+      "title": "Core funding replaces wholesale",
+      "subtitle": "Synthetic ALCO funding update\n{{meta.period:text}}"
     },
     {
       "type": "exec_summary",
@@ -15,18 +14,44 @@
       "subtitle": "Funding review | ratios before balances",
       "source_note": "Source: synthetic ALCO ledger. {{meta.period:text}}. Ratios on a non-FTE basis.",
       "points": [
-        "Wholesale reliance falls {{wholesale_change:bps0}} across the reporting window.",
-        "Liquid assets rise to {{liquid4:pct0}} of total assets while deposit cost declines to {{deposit_cost4:pct2}}.",
-        "Maintain contingent borrowing capacity while protecting core deposit relationships."
+        {
+          "lead": "Core deposits are replacing wholesale funding.",
+          "text": "Wholesale reliance is down to {{wholesale4:pct0}} of the mix."
+        },
+        {
+          "lead": "Liquidity and cost both improve.",
+          "text": "Liquid assets reach {{liquid4:pct0}} of total assets."
+        },
+        {
+          "lead": "Keep contingent borrowing capacity.",
+          "text": "Protect core deposit relationships as pricing changes."
+        }
+      ],
+      "kpis": [
+        {
+          "value": "{{core4:pct0}}",
+          "label": "Core funding share",
+          "caption": "Of total funding"
+        },
+        {
+          "value": "{{wholesale_change:bps0}}",
+          "label": "Lower wholesale reliance",
+          "caption": "Since {{meta.p1:text}}"
+        },
+        {
+          "value": "{{deposit_cost4:pct2}}",
+          "label": "Deposit cost",
+          "caption": "Annualized"
+        }
       ]
     },
     {
       "type": "single_chart",
-      "title": "Core funding expands to {{core4:pct0}}",
-      "subtitle": "Core funding / total funding | non-FTE",
+      "title": "Core funding expands to {{core4:pct0}} of the mix",
+      "subtitle": "Share of total funding | non-FTE",
       "source_note": "Source: synthetic ALCO ledger. {{meta.period:text}}. Ratios on a non-FTE basis.",
       "chart": {
-        "kind": "line",
+        "kind": "stacked_column",
         "categories": [
           "{{meta.p1:text}}",
           "{{meta.p2:text}}",
@@ -35,18 +60,36 @@
         ],
         "series": [
           {
-            "name": "Core funding",
+            "name": "Core deposits",
             "refs": [
               "core1",
               "core2",
               "core3",
               "core4"
             ]
+          },
+          {
+            "name": "Wholesale",
+            "refs": [
+              "wholesale1",
+              "wholesale2",
+              "wholesale3",
+              "wholesale4"
+            ]
+          },
+          {
+            "name": "Other",
+            "refs": [
+              "other1",
+              "other2",
+              "other3",
+              "other4"
+            ]
           }
         ],
         "number_format": "0%"
       },
-      "takeaway": "Core deposits replace wholesale funding.\n\nWholesale funding falls to {{wholesale4:pct0}} of the mix."
+      "takeaway": "Core deposits replace wholesale funding.\n\nWholesale falls to {{wholesale4:pct0}} of the mix."
     },
     {
       "type": "two_chart",
@@ -102,10 +145,37 @@
       "takeaway": "Keep liquidity capacity available as pricing conditions change."
     },
     {
+      "type": "single_chart",
+      "title": "Deposit mix shifts toward time deposits",
+      "subtitle": "Deposit balance growth by product | quarter over quarter, non-FTE",
+      "source_note": "Source: synthetic ALCO ledger. {{meta.period:text}}. Ratios on a non-FTE basis.",
+      "chart": {
+        "kind": "column",
+        "categories": [
+          "Demand",
+          "Interest checking",
+          "Money market",
+          "Time"
+        ],
+        "series": [
+          {
+            "name": "Growth",
+            "refs": [
+              "growth_nib",
+              "growth_checking",
+              "growth_mm",
+              "growth_time"
+            ]
+          }
+        ],
+        "number_format": "0.0%"
+      },
+      "takeaway": "Demand balances change {{growth_nib:spct1}} in the quarter.\n\nMix shift is the main risk to deposit cost."
+    },
+    {
       "type": "section_divider",
       "title": "Funding composition and definitions",
-      "subtitle": "Appendix | source controls and calculation support",
-      "source_note": "Source: synthetic ALCO ledger. {{meta.period:text}}. Ratios on a non-FTE basis."
+      "subtitle": "Appendix | source controls and calculation support"
     },
     {
       "type": "appendix",
@@ -144,7 +214,8 @@
           0.5,
           0.25,
           0.25
-        ]
+        ],
+        "total_row": true
       },
       "takeaway": "Other funding includes synthetic equity and other liabilities."
     }

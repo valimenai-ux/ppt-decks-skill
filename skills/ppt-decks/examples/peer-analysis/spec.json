@@ -5,9 +5,8 @@
   "slides": [
     {
       "type": "title",
-      "title": "Efficiency outperforms the peer median",
-      "subtitle": "Synthetic peer analysis\n{{meta.period:text}}",
-      "source_note": "Source: synthetic management ledger. {{meta.period:text}}. FTE unless stated."
+      "title": "Efficiency beats the peer median",
+      "subtitle": "Synthetic peer analysis\n{{meta.period:text}}"
     },
     {
       "type": "exec_summary",
@@ -15,9 +14,18 @@
       "subtitle": "Comparable ratios | all institutions are synthetic",
       "source_note": "Source: synthetic management ledger. {{meta.period:text}}. FTE unless stated.",
       "points": [
-        "CNB efficiency is {{eff_gap:bps0}} better than the peer median on an FTE basis.",
-        "CNB NIM of {{nim_0:pct2}} trails the {{peer_nim:pct2}} peer median.",
-        "Preserve expense discipline while targeting pricing opportunities. Peer medians exclude CNB."
+        {
+          "lead": "Efficiency is ahead.",
+          "text": "CNB is {{eff_gap:bps0}} better than the peer median on an FTE basis."
+        },
+        {
+          "lead": "Margin is just behind.",
+          "text": "CNB NIM of {{nim_0:pct2}} trails the {{peer_nim:pct2}} peer median."
+        },
+        {
+          "lead": "Protect the cost lead; close the pricing gap.",
+          "text": "Peer medians exclude CNB throughout."
+        }
       ]
     },
     {
@@ -115,7 +123,8 @@
             "role": "gsib"
           }
         ],
-        "median_ref": "peer_eff"
+        "median_ref": "peer_eff",
+        "format": "pct1"
       }
     },
     {
@@ -125,29 +134,39 @@
       "source_note": "Source: synthetic management ledger. {{meta.period:text}}. FTE unless stated.",
       "table": {
         "headers": [
-          "Metric",
-          "CNB",
-          "Peer median"
+          "Measure",
+          "Definition",
+          "Better"
         ],
         "rows": [
           [
             "NIM, FTE",
-            "{{nim_0:pct2}}",
-            "{{peer_nim:pct2}}"
+            "FTE net interest income / average earning assets",
+            "Higher"
           ],
           [
             "Efficiency, FTE",
-            "{{eff_0:pct2}}",
-            "{{peer_eff:pct2}}"
+            "Noninterest expense / FTE total revenue",
+            "Lower"
+          ],
+          [
+            "Peer median",
+            "Middle value of the peer banks; CNB excluded",
+            "n/a"
+          ],
+          [
+            "GSIB median",
+            "Separate reference group; never ranked",
+            "n/a"
           ]
         ],
         "widths": [
-          0.5,
-          0.25,
-          0.25
+          0.24,
+          0.62,
+          0.14
         ]
       },
-      "takeaway": "Peer and GSIB groups are separate. Ranks include CNB and the peer group; equal values share rank."
+      "takeaway": "Ranks include CNB and the peer group; equal values share a rank."
     }
   ]
 }

@@ -2,10 +2,10 @@
   "schema_version": 1,
   "ratio": "4:3",
   "synthetic": true,
-  "spec_sha256": "de347c175365f3e473d5dd6c398027db95c28a18f7e2ab11a87fc54ec7f95c02",
-  "data_sha256": "67529404034ee3722001af089eb5a15214af1b4bdf622b469955c88e5ce650bf",
-  "tokens_sha256": "d477809e4a9c5f66ebabfe0d1f8e6059b563cf9284261b926263555c9f48fb3a",
-  "pptx_sha256": "9a898933d84b5b0dcfe6f86d97c1c242074fcb3924f3271e197d57d20430a2c0",
+  "spec_sha256": "e3c829114b3b3d4ddc61bca60ba6749ce21bd60ccf60c6c57aa21a08ad68fee4",
+  "data_sha256": "51fa9dedcfa37f1d9f732cd6128e73dc4818e1b22651ab9f3133e97091858699",
+  "tokens_sha256": "a81ed0bac592d7756a1c3db593867d269fbd16967fcf685053f32276c2000c4d",
+  "pptx_sha256": "e75dafc5a5e3ae2b9e9c46a132107ae66ae1718bb228354003de372dcff76e41",
   "template_sha256": null,
   "template_path": null,
   "spec_path": "spec.json",
@@ -42,25 +42,12 @@
         },
         {
           "kind": "text",
-          "name": "source",
-          "box": [
-            0.5,
-            6.65,
-            8.5,
-            0.45
-          ],
-          "text": "Source: synthetic management ledger. Q3 2026. FTE unless stated.",
-          "role": "note",
-          "font_size": 10
-        },
-        {
-          "kind": "text",
           "name": "footer",
           "box": [
             0.5,
             7.15,
             8.5,
-            0.2
+            0.25
           ],
           "text": "SYNTHETIC EXAMPLE | Not CNB results",
           "role": "note",
@@ -73,7 +60,7 @@
             9.1,
             7.15,
             0.4,
-            0.2
+            0.25
           ],
           "text": "1",
           "role": "note",
@@ -92,7 +79,7 @@
             0.5,
             0.4,
             9,
-            0.95
+            1.0
           ],
           "text": "Asset repricing expands NIM to 3.12%",
           "role": "title",
@@ -107,48 +94,266 @@
             9,
             0.4
           ],
-          "text": "Margin review | fully taxable equivalent",
+          "text": "Margin review | fully taxable equivalent (FTE)",
           "role": "note",
           "font_size": 10
+        },
+        {
+          "kind": "text",
+          "name": "summary_lead_1",
+          "box": [
+            0.5,
+            3.6,
+            9,
+            0.4
+          ],
+          "text": "Repricing drives the gain.",
+          "role": "body",
+          "font_size": 18,
+          "bold": true
         },
         {
           "kind": "text",
           "name": "summary_1",
           "box": [
             0.5,
-            2.0,
+            4.0,
             9,
-            1.0
+            0.4
           ],
-          "text": "NIM rises 12 bps from the prior quarter. Asset repricing contributes 18 bps before funding pressure.",
+          "text": "Loan repricing adds 18 bps before funding pressure.",
           "role": "body",
           "font_size": 18
+        },
+        {
+          "kind": "rule",
+          "name": "rule_summary_2",
+          "box": [
+            0.5,
+            4.5,
+            9.0,
+            0
+          ]
+        },
+        {
+          "kind": "text",
+          "name": "summary_lead_2",
+          "box": [
+            0.5,
+            4.6,
+            9,
+            0.4
+          ],
+          "text": "Deposit costs take part of it back.",
+          "role": "body",
+          "font_size": 18,
+          "bold": true
         },
         {
           "kind": "text",
           "name": "summary_2",
           "box": [
             0.5,
-            3.4,
+            5.0,
             9,
-            1.0
+            0.4
           ],
-          "text": "Deposit costs offset part of the benefit. The deposit contribution is -9 bps.",
+          "text": "The deposit contribution is -9 bps.",
           "role": "body",
           "font_size": 18
+        },
+        {
+          "kind": "rule",
+          "name": "rule_summary_3",
+          "box": [
+            0.5,
+            5.5,
+            9.0,
+            0
+          ]
+        },
+        {
+          "kind": "text",
+          "name": "summary_lead_3",
+          "box": [
+            0.5,
+            5.6,
+            9,
+            0.4
+          ],
+          "text": "Hold pricing discipline.",
+          "role": "body",
+          "font_size": 18,
+          "bold": true
         },
         {
           "kind": "text",
           "name": "summary_3",
           "box": [
             0.5,
-            4.8,
+            6.0,
             9,
-            1.0
+            0.4
           ],
-          "text": "Keep pricing discipline while deposit costs offset repricing gains.",
+          "text": "Deposit costs are still offsetting repricing gains.",
           "role": "body",
           "font_size": 18
+        },
+        {
+          "kind": "rule",
+          "name": "rule_kpi_1",
+          "box": [
+            0.5,
+            2.0,
+            2.8,
+            0
+          ]
+        },
+        {
+          "kind": "text",
+          "name": "kpi_1_value",
+          "box": [
+            0.5,
+            2.1,
+            2.8,
+            0.6
+          ],
+          "text": "3.12%",
+          "role": "kpi",
+          "font_size": 30,
+          "bold": true,
+          "ink": "accent"
+        },
+        {
+          "kind": "text",
+          "name": "kpi_1_label",
+          "box": [
+            0.5,
+            2.7,
+            2.8,
+            0.3
+          ],
+          "text": "NIM, FTE",
+          "role": "chart",
+          "font_size": 13,
+          "ink": "ink"
+        },
+        {
+          "kind": "text",
+          "name": "kpi_1_caption",
+          "box": [
+            0.5,
+            3.0,
+            2.8,
+            0.3
+          ],
+          "text": "+12 bps from prior quarter",
+          "role": "chart",
+          "font_size": 13
+        },
+        {
+          "kind": "rule",
+          "name": "rule_kpi_2",
+          "box": [
+            3.6,
+            2.0,
+            2.8,
+            0
+          ]
+        },
+        {
+          "kind": "text",
+          "name": "kpi_2_value",
+          "box": [
+            3.6,
+            2.1,
+            2.8,
+            0.6
+          ],
+          "text": "$702MM",
+          "role": "kpi",
+          "font_size": 30,
+          "bold": true,
+          "ink": "accent"
+        },
+        {
+          "kind": "text",
+          "name": "kpi_2_label",
+          "box": [
+            3.6,
+            2.7,
+            2.8,
+            0.3
+          ],
+          "text": "Net interest income, FTE",
+          "role": "chart",
+          "font_size": 13,
+          "ink": "ink"
+        },
+        {
+          "kind": "text",
+          "name": "kpi_2_caption",
+          "box": [
+            3.6,
+            3.0,
+            2.8,
+            0.3
+          ],
+          "text": "Quarterly, not annualized",
+          "role": "chart",
+          "font_size": 13
+        },
+        {
+          "kind": "rule",
+          "name": "rule_kpi_3",
+          "box": [
+            6.7,
+            2.0,
+            2.8,
+            0
+          ]
+        },
+        {
+          "kind": "text",
+          "name": "kpi_3_value",
+          "box": [
+            6.7,
+            2.1,
+            2.8,
+            0.6
+          ],
+          "text": "+18 bps",
+          "role": "kpi",
+          "font_size": 30,
+          "bold": true,
+          "ink": "accent"
+        },
+        {
+          "kind": "text",
+          "name": "kpi_3_label",
+          "box": [
+            6.7,
+            2.7,
+            2.8,
+            0.3
+          ],
+          "text": "Loan repricing",
+          "role": "chart",
+          "font_size": 13,
+          "ink": "ink"
+        },
+        {
+          "kind": "text",
+          "name": "kpi_3_caption",
+          "box": [
+            6.7,
+            3.0,
+            2.8,
+            0.3
+          ],
+          "text": "Largest driver of the change",
+          "role": "chart",
+          "font_size": 13
         },
         {
           "kind": "text",
@@ -170,7 +375,7 @@
             0.5,
             7.15,
             8.5,
-            0.2
+            0.25
           ],
           "text": "SYNTHETIC EXAMPLE | Not CNB results",
           "role": "note",
@@ -183,14 +388,14 @@
             9.1,
             7.15,
             0.4,
-            0.2
+            0.25
           ],
           "text": "2",
           "role": "note",
           "font_size": 10
         }
       ],
-      "notes": ""
+      "notes": "Detail on slides three and four; calculation support in the appendix."
     },
     {
       "type": "single_chart",
@@ -202,9 +407,9 @@
             0.5,
             0.4,
             9,
-            0.95
+            1.0
           ],
-          "text": "NIM extends its recovery to 3.12%",
+          "text": "Income and margin both extend their recovery",
           "role": "title",
           "font_size": 27
         },
@@ -217,7 +422,7 @@
             9,
             0.4
           ],
-          "text": "Net interest margin | FTE, annualized",
+          "text": "Net interest income (USD millions) and NIM | FTE, quarterly",
           "role": "note",
           "font_size": 10
         },
@@ -230,7 +435,7 @@
             6.05,
             4.15
           ],
-          "chart_kind": "line",
+          "chart_kind": "combo",
           "categories": [
             "Q4 2025",
             "Q1 2026",
@@ -239,7 +444,22 @@
           ],
           "series": [
             {
-              "name": "NIM",
+              "name": "Net interest income, FTE",
+              "values": [
+                648.0,
+                662.0,
+                675.0,
+                702.0
+              ],
+              "refs": [
+                "nii1",
+                "nii2",
+                "nii3",
+                "quarter_nii"
+              ]
+            },
+            {
+              "name": "NIM, FTE",
               "values": [
                 0.0288,
                 0.0294,
@@ -251,12 +471,24 @@
                 "nim2",
                 "nim3",
                 "nim4"
-              ]
+              ],
+              "plot": "line"
             }
           ],
-          "number_format": "0.00%",
+          "number_format": "#,##0",
           "font_size": 13,
-          "highlight": null
+          "labels": "direct",
+          "legend": true,
+          "axis": {
+            "min": 0.0,
+            "max": 1333.8
+          },
+          "signed": false,
+          "line_number_format": "0.00%",
+          "secondary_axis": {
+            "min": 0.02352,
+            "max": 0.03228
+          }
         },
         {
           "kind": "text",
@@ -267,7 +499,7 @@
             2.6,
             3.75
           ],
-          "text": "The quarterly increase is 12 bps.\n\nRepricing remains the main contributor.",
+          "text": "NIM is up 12 bps in the quarter.\n\nIncome reaches $702MM.",
           "role": "takeaway",
           "font_size": 19
         },
@@ -291,7 +523,7 @@
             0.5,
             7.15,
             8.5,
-            0.2
+            0.25
           ],
           "text": "SYNTHETIC EXAMPLE | Not CNB results",
           "role": "note",
@@ -304,7 +536,7 @@
             9.1,
             7.15,
             0.4,
-            0.2
+            0.25
           ],
           "text": "3",
           "role": "note",
@@ -323,7 +555,7 @@
             0.5,
             0.4,
             9,
-            0.95
+            1.0
           ],
           "text": "Repricing more than offsets deposit pressure",
           "role": "title",
@@ -438,7 +670,14 @@
             "+3 bps",
             "3.12%"
           ],
-          "label_mode": "category"
+          "label_mode": "category",
+          "labels": "category",
+          "legend": false,
+          "axis": {
+            "min": 0.027,
+            "max": null
+          },
+          "signed": false
         },
         {
           "kind": "text",
@@ -449,7 +688,7 @@
             9,
             0.4
           ],
-          "text": "Contribution estimates reconcile to the reported NIM change.",
+          "text": "Contribution estimates reconcile to the reported NIM change. Vertical axis starts at 2.70%; bars show changes, not levels from zero.",
           "role": "note",
           "font_size": 10
         },
@@ -473,7 +712,7 @@
             0.5,
             7.15,
             8.5,
-            0.2
+            0.25
           ],
           "text": "SYNTHETIC EXAMPLE | Not CNB results",
           "role": "note",
@@ -486,7 +725,7 @@
             9.1,
             7.15,
             0.4,
-            0.2
+            0.25
           ],
           "text": "4",
           "role": "note",
@@ -505,7 +744,7 @@
             0.5,
             0.4,
             9,
-            0.95
+            1.0
           ],
           "text": "NIM reconciles to annualized interest income",
           "role": "title",
@@ -544,7 +783,7 @@
             ],
             [
               "Annualization factor",
-              "4"
+              "4x"
             ],
             [
               "Annualized NII, FTE",
@@ -563,14 +802,19 @@
             0.7,
             0.3
           ],
-          "font_size": 14
+          "font_size": 14,
+          "align": [
+            "l",
+            "r"
+          ],
+          "total_row": true
         },
         {
           "kind": "text",
           "name": "table_note",
           "box": [
             0.5,
-            5.75,
+            5.3,
             9,
             0.65
           ],
@@ -598,7 +842,7 @@
             0.5,
             7.15,
             8.5,
-            0.2
+            0.25
           ],
           "text": "SYNTHETIC EXAMPLE | Not CNB results",
           "role": "note",
@@ -611,7 +855,7 @@
             9.1,
             7.15,
             0.4,
-            0.2
+            0.25
           ],
           "text": "5",
           "role": "note",
@@ -730,6 +974,24 @@
       "value": "11000",
       "source_observations": [
         "cash"
+      ]
+    },
+    "nii1": {
+      "value": "648",
+      "source_observations": [
+        "nii1"
+      ]
+    },
+    "nii2": {
+      "value": "662",
+      "source_observations": [
+        "nii2"
+      ]
+    },
+    "nii3": {
+      "value": "675",
+      "source_observations": [
+        "nii3"
       ]
     },
     "annualized_nii": {

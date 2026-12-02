@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "name": "Invalid: prose on every slide",
+  "source_data": "source.json",
+  "slides": [
+    {"type": "exec_summary", "title": "Funding costs keep rising this quarter", "subtitle": "Summary", "source_note": "Source: {{meta.source:text}}.", "points": ["Costs rise as deposits reprice.", "Margins compress as a result."]},
+    {"type": "exec_summary", "title": "Deposit mix shifts toward costlier products", "subtitle": "Summary", "source_note": "Source: {{meta.source:text}}.", "points": ["Customers move balances.", "Pricing follows."]},
+    {"type": "exec_summary", "title": "Pricing discipline should be restored now", "subtitle": "Summary", "source_note": "Source: {{meta.source:text}}.", "points": ["Management should act."]}
+  ]
+}

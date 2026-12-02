@@ -41,6 +41,23 @@ def _run(args: list[str], timeout: int) -> subprocess.CompletedProcess:
     return result
 
 
+def powershell_hint(detail: str) -> str:
+    """Turn a raw PowerShell/COM failure into the next step. Never suggests changing policy."""
+    lowered = detail.lower()
+    manual = ("Options: render with LibreOffice (--renderer libreoffice, SOFFICE_PATH), or export the slides by hand in "
+              "PowerPoint (File > Export > Change File Type > PNG > All Slides) and pass that folder to "
+              "check_deck.py --rendered-dir. See references/verification.md.")
+    if any(text in lowered for text in ("running scripts is disabled", "not digitally signed", "execution polic",
+                                        "unauthorizedaccess", "pssecurityexception")):
+        return ("The PowerShell execution policy on this machine blocks the bundled render script. Do not change or "
+                "bypass the policy yourself; ask IT if script execution can be allowed. " + manual)
+    if any(text in lowered for text in ("80040154", "class not registered", "com class factory", "cannot create type",
+                                        "constrainedlanguage", "language mode", "powerpoint.application")):
+        return ("Desktop PowerPoint automation is unavailable or blocked (PowerPoint not installed, COM blocked, or "
+                "PowerShell constrained language mode). " + manual)
+    return ""
+
+
 def render_slides(pptx_path, output_dir, *, renderer="auto", dpi=144,
                   expected_count=None, timeout=120) -> dict:
     source = Path(pptx_path).resolve()
@@ -74,10 +91,13 @@ def render_slides(pptx_path, output_dir, *, renderer="auto", dpi=144,
                 _run([powershell, "-NoProfile", "-NonInteractive", "-File", str(script),
                       "-InputPptx", str(source), "-OutputDirectory", str(stage),
                       "-Dpi", str(dpi)], timeout)
-            except RenderError:
+            except RenderError as exc:
                 if renderer == "auto" and soffice:
                     return render_slides(source, destination, renderer="libreoffice", dpi=dpi,
                                          expected_count=expected_count, timeout=timeout)
+                hint = powershell_hint(str(exc))
+                if hint:
+                    raise RenderError(f"{exc}\n{hint}") from exc
                 raise
             metrics_file = stage / "powerpoint-metrics.json"
             if metrics_file.exists():

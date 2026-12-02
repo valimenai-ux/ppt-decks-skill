@@ -40,3 +40,16 @@ Builder refuses real data while corporate status is pending; synthetic examples 
 - Visual fit and semantic action titles cannot be proven by static lint. Structural checks plus rendered review are mandatory. Fonts/renderer differences require final PowerPoint inspection at corporate activation.
 - Master preservation uses existing OOXML parts; complex legacy assets may need local validation. A wrong-ratio master is rejected rather than stretched.
 - Git repository is local; no remote publishing without an identified destination. Corporate originals never enter the portable repository or AI services outside approved corporate tooling.
+
+## Revision after independent review (2026-12-01)
+
+[REVIEW.md](REVIEW.md) lists the findings. The plan above stands; these points refine it.
+
+- Generated XML follows ECMA-376 child order, and text carries run-level properties. PowerPoint validates order; LibreOffice does not, so this could not be seen in a LibreOffice render.
+- Charts follow one labelling policy: direct labels with no value axis, or a light axis with no point labels. Bars carry an explicit sign flag. Lines have markers and masked labels.
+- A `combo` chart (one column series plus one line on a hidden secondary scale) is supported because NII with NIM is a standard ALCO picture. Visible dual axes remain banned.
+- A bridge whose steps are small against its level starts just below the lowest level and discloses that on the slide. Ordinary bars stay zero-based.
+- Executive summaries use lead-in plus support, thin rules and optional type-only key figures, with a different composition in each ratio. Narrow tables sit beside their takeaway in 16:9.
+- Peer charts draw the median as a bar and hold up to ten peers.
+- The checker enforces token fonts and colours, axis scales, gridlines, legends, table borders, backgrounds, effects inside chart parts, hidden slides, deck composition and schema order.
+- `preflight.py` reports machine readiness and a renderer plan. A hand export from PowerPoint is an accepted, separately labelled render path for machines where automation is blocked.

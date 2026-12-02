@@ -106,6 +106,27 @@
       "basis": "FTE",
       "period": "Q3 2026",
       "source": "Invented management ledger; synthetic fixture only"
+    },
+    "nii1": {
+      "value": "648",
+      "unit": "USD_millions",
+      "basis": "FTE",
+      "period": "Q4 2025",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "nii2": {
+      "value": "662",
+      "unit": "USD_millions",
+      "basis": "FTE",
+      "period": "Q1 2026",
+      "source": "Invented management ledger; synthetic fixture only"
+    },
+    "nii3": {
+      "value": "675",
+      "unit": "USD_millions",
+      "basis": "FTE",
+      "period": "Q2 2026",
+      "source": "Invented management ledger; synthetic fixture only"
     }
   },
   "derived": {

@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "name": "Invalid: FTE figures with no FTE label",
+  "source_data": "source.json",
+  "slides": [{"type": "single_chart", "title": "Margin rises to {{nim_current:pct2}}", "subtitle": "Quarterly margin", "source_note": "Source: {{meta.source:text}}.",
+              "chart": {"kind": "line", "categories": ["{{meta.prior:text}}", "{{meta.period:text}}"], "series": [{"name": "NIM", "refs": ["nim_prior", "nim_current"]}], "number_format": "0.00%"},
+              "takeaway": "Asset repricing offsets funding costs"}]
+}

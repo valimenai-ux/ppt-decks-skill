@@ -2,37 +2,43 @@
   {
     "deck": "margin-nim-4x3",
     "passed": true,
+    "status": "PASSED",
     "slides": 5,
-    "report": "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/golden/margin-nim-4x3/report.json"
+    "report": "margin-nim-4x3/report.json"
   },
   {
     "deck": "margin-nim-16x9",
     "passed": true,
+    "status": "PASSED",
     "slides": 5,
-    "report": "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/golden/margin-nim-16x9/report.json"
+    "report": "margin-nim-16x9/report.json"
   },
   {
     "deck": "peer-analysis-4x3",
     "passed": true,
+    "status": "PASSED",
     "slides": 5,
-    "report": "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/golden/peer-analysis-4x3/report.json"
+    "report": "peer-analysis-4x3/report.json"
   },
   {
     "deck": "peer-analysis-16x9",
     "passed": true,
+    "status": "PASSED",
     "slides": 5,
-    "report": "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/golden/peer-analysis-16x9/report.json"
+    "report": "peer-analysis-16x9/report.json"
   },
   {
     "deck": "alco-funding-4x3",
     "passed": true,
-    "slides": 6,
-    "report": "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/golden/alco-funding-4x3/report.json"
+    "status": "PASSED",
+    "slides": 7,
+    "report": "alco-funding-4x3/report.json"
   },
   {
     "deck": "alco-funding-16x9",
     "passed": true,
-    "slides": 6,
-    "report": "/Users/valimenai/dev/ppt-decks-skill/skills/ppt-decks/examples/golden/alco-funding-16x9/report.json"
+    "status": "PASSED",
+    "slides": 7,
+    "report": "alco-funding-16x9/report.json"
   }
 ]
