@@ -38,4 +38,9 @@ Fix only flagged spec fields, at most two repair rounds; stop/report unresolved 
 
 8. **Local activation.** Only after checks, visual QA and human comparison pass, set local `style.status` to `APPROVED`, clear resolved `style.unresolved`, and record `approved_by`, guide hash and accepted `approved_template_sha256` by ratio. A human/local hash command supplies hashes without exposing contents. Unavailable ratios remain unapproved. Keep the portable package pending; use the local brand on every build/check.
 
+9. **Measure the first run.** Before building the first real deck, open **Developer: Open Agent Debug Logs → Cache Explorer** and the **Chat Debug View**. Mark the run boundaries so the total covers outline through final QA, including repairs.
+Copy the blank [measurements/first-run.md template](../measurements/first-run.md) to `corporate-local/measurements/first-run.md`; keep the completed record local. Baseline: approximately **1,000 credits** for one Copilot agent-mode deck without this skill (user estimate).
+After the run, record total credits, model turns, cache hit %, images sent, files read, fix rounds used, and the three most expensive turns with each cause. Record only operational counts and sanitized causes: no CNB content, filenames, client names, prompts, screenshots or raw logs. Mark unavailable metrics honestly.
+If the run exceeds approximately **200 credits**, use those top three turns to choose the next fix in scripts or config; do not add instructions to `SKILL.md`. Record the evidence, selected change and next-run result in the template; the threshold is a diagnostic target, not a claimed saving.
+
 Stop/report missing rules, template or acceptance. No security-policy bypass, global TLS changes or public converters. Inspect staged paths before transfer; ignored files can still be force-added.

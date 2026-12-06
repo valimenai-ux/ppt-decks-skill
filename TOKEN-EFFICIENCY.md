@@ -15,7 +15,7 @@ Estimates use `ceil(Unicode characters / 4)` per file. [TOKEN-AUDIT.json](TOKEN-
 | Model-written layout code per run | 0 | 0 |
 | Repair rounds | Unbounded | At most 2 |
 | Images examined on a successful new run | Every slide, every check | One final grid |
-| Corporate handoff lines | 187 | 41 |
+| Corporate handoff lines | 187 | 46 |
 
 Entrypoint context falls 46%; normal-run instruction context falls 76%, even counting all three conditional references. Only SKILL.md is required at trigger. Both old and new discovery initially load just name/description; the table measures activated skill instructions. Source/spec content, optional examples, system/tool overhead, image tokens, reasoning, caching and repeated turns are excluded. No dollar saving, 3–10× speedup or actual Claude/Copilot usage reduction is claimed. Measure matched real sessions in each client after corporate activation to establish those results.
 
@@ -61,4 +61,4 @@ Current [4:3 deck](.claude/skills/ppt-decks/examples/example-4x3.pptx), [4:3 gri
 
 ## Remaining acceptance
 
-All CNB brand values remain explicitly provisional. Windows Store Python, the corporate proxy, enterprise Copilot discovery, installed font behavior and real CNB template compatibility need local acceptance. Follow the [41-line corporate handoff](.claude/skills/ppt-decks/references/corporate-setup.md): inventory originals without their content entering context, inventory/bind the actual template by hash, apply sanitized design rules to local config/layouts/checks, build a synthetic representative deck, check/grid once, and have a human compare it against an original. Keep the portable package pending; only the local approved brand enables real work. No original or confidential derived content is committed or published.
+All CNB brand values remain explicitly provisional. Windows Store Python, the corporate proxy, enterprise Copilot discovery, installed font behavior and real CNB template compatibility need local acceptance. Follow the [46-line corporate handoff](.claude/skills/ppt-decks/references/corporate-setup.md): inventory originals without their content entering context, inventory/bind the actual template by hash, apply sanitized design rules to local config/layouts/checks, build a synthetic representative deck, check/grid once, and have a human compare it against an original. Keep the portable package pending; only the local approved brand enables real work. No original or confidential derived content is committed or published.
