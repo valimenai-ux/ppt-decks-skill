@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-06",
+  "tests_passed": 240,
+  "historical_regression": [
+    {
+      "name": "margin-nim",
+      "ratio": "4:3",
+      "slides": 5,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "margin-nim",
+      "ratio": "16:9",
+      "slides": 5,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "peer-analysis",
+      "ratio": "4:3",
+      "slides": 5,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "peer-analysis",
+      "ratio": "16:9",
+      "slides": 5,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "alco-funding",
+      "ratio": "4:3",
+      "slides": 7,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "alco-funding",
+      "ratio": "16:9",
+      "slides": 7,
+      "passed": true,
+      "errors": []
+    }
+  ],
+  "examples": [
+    {
+      "ratio": "4x3",
+      "deck": "example-4x3.pptx",
+      "deck_sha256": "dfecba8f3f9db1a4b74e81d4d0cedeb5e80de05afa79b185d242185484d03e0c",
+      "grid": "example-4x3-grid.png",
+      "grid_sha256": "45761e5410df46422383dbdc86627f95ce21ea3a25c9b08b4ff8afe89196e808",
+      "structural_check": "PASS",
+      "visual_review": "Reviewed by Codex; no observed crowding or misalignment",
+      "render_reuse": "Current compiled objects equal objects reviewed in the single final grid; metadata/source-gate changes only"
+    },
+    {
+      "ratio": "16x9",
+      "deck": "example-16x9.pptx",
+      "deck_sha256": "71f2c9d1286e121357e7979a0a92eb704712763e43d479a179d659e336358496",
+      "grid": "example-16x9-grid.png",
+      "grid_sha256": "1d345e71b51e3a2a120ba92b763a7a6f5dca9c1308defc6cdfe252903cb98238",
+      "structural_check": "PASS",
+      "visual_review": "Reviewed by Codex; no observed crowding or misalignment",
+      "render_reuse": "Current compiled objects equal objects reviewed in the single final grid; metadata/source-gate changes only"
+    }
+  ]
+}

@@ -3,7 +3,6 @@ __pycache__/
 .pytest_cache/
 .venv/
 .DS_Store
-.claude/skills/ppt-decks/
 .github/skills/ppt-decks/
 .ppt-decks-stage-*/
 .ppt-decks-backup-*/
@@ -13,3 +12,6 @@ corporate-local/
 *.potx
 .env
 .env.*
+
+# Detailed local diagnostics are not deliverables.
+*.log

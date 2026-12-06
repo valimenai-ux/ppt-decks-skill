@@ -1,0 +1,85 @@
+{
+  "baseline_commit": "b2ff290800a3d0f5ecd520d0cb0e12cdd3cd089a",
+  "method": "ceil(Unicode characters / 4), estimates not measured billing or tokenizer counts",
+  "before": [
+    {
+      "path": "SKILL.md",
+      "lines": 80,
+      "characters": 9736,
+      "estimated_tokens": 2434
+    },
+    {
+      "path": "references/storyline.md",
+      "lines": 35,
+      "characters": 3580,
+      "estimated_tokens": 895
+    },
+    {
+      "path": "references/slide-types.md",
+      "lines": 173,
+      "characters": 10231,
+      "estimated_tokens": 2558
+    },
+    {
+      "path": "references/anti-patterns.md",
+      "lines": 38,
+      "characters": 5707,
+      "estimated_tokens": 1427
+    },
+    {
+      "path": "references/spec.md",
+      "lines": 200,
+      "characters": 16450,
+      "estimated_tokens": 4113
+    },
+    {
+      "path": "references/verification.md",
+      "lines": 61,
+      "characters": 7440,
+      "estimated_tokens": 1860
+    }
+  ],
+  "after": [
+    {
+      "path": "SKILL.md",
+      "lines": 59,
+      "characters": 5254,
+      "estimated_tokens": 1314
+    },
+    {
+      "path": "references/layouts.md",
+      "lines": 24,
+      "characters": 2305,
+      "estimated_tokens": 577
+    },
+    {
+      "path": "references/spec-schema.md",
+      "lines": 17,
+      "characters": 3189,
+      "estimated_tokens": 798
+    },
+    {
+      "path": "references/style-rules.md",
+      "lines": 11,
+      "characters": 1861,
+      "estimated_tokens": 466
+    }
+  ],
+  "summary": {
+    "before": {
+      "skill_lines": 80,
+      "entrypoint_tokens": 2434,
+      "ordinary_run_instruction_tokens": 13287,
+      "instruction_files": 6,
+      "model_written_layout_code_lines": 0
+    },
+    "after": {
+      "skill_lines": 59,
+      "entrypoint_tokens": 1314,
+      "ordinary_run_instruction_tokens": 3155,
+      "instruction_files": 4,
+      "model_written_layout_code_lines": 0
+    }
+  },
+  "after_load_note": "Only SKILL.md is required at trigger; the three compact references are conditional. After ordinary-run total conservatively includes all three."
+}

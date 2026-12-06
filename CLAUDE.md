@@ -1,5 +1,7 @@
 # PowerPoint deck skill
 
-Use `skills/ppt-decks/SKILL.md` for PowerPoint generation, validation, and corporate style setup. It is the canonical source; `.claude/skills/ppt-decks` is an installer-managed discovery copy. Read `AGENTS.md` for repository conventions. If discovery is missing or stale, run `python skills/ppt-decks/scripts/install_skill.py` from this repository.
+For deck work, read `.claude/skills/ppt-decks/SKILL.md` first; it is the canonical skill, not a generated copy. Load only the compact references needed by the current step. See `AGENTS.md` for repository collaboration and privacy rules.
 
-Follow the corporate activation gate. Keep CNB originals and confidential material on the corporate machine. All shipped fixtures must be synthetic. Do not substitute image charts, shrink text to fit, or waive source tie failures.
+Use the existing spec engine: outline → short source-bound JSON → build → default no-render check → at most two targeted repair rounds → one final grid/visual QA. Do not write layout code or inspect scripts/templates/packages during ordinary deck runs. Preserve old/new source snapshots for revisions and build/check the full deck, then render only affected slides.
+
+Corporate activation is a separate compact handoff in `references/corporate-setup.md`. Shipped defaults remain pending; real data cannot bypass approval by being labelled synthetic. AI reads only safe inventory and human-sanitized design rules, never corporate originals or renders. Confidential config and template-derived output stay local, ignored and uncommitted.

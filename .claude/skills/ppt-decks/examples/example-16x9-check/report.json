@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "pptx": "../example-16x9.pptx",
+  "spec": "../../assets/example.spec.json",
+  "tokens": "../../assets/brand.json",
+  "passed": true,
+  "structural_passed": true,
+  "status": "STRUCTURAL_ONLY",
+  "errors": [],
+  "warnings": [
+    {
+      "code": "TEMPLATE_REVIEW",
+      "slide": null,
+      "message": "Inherited corporate master artwork and explicit guide exceptions require template visual review."
+    },
+    {
+      "code": "VISUAL_REVIEW_REQUIRED",
+      "slide": null,
+      "message": "Inspect every rendered PNG for title/evidence agreement, legibility, crowding, alignment, and corporate template fidelity. Static lint cannot certify these."
+    },
+    {
+      "code": "RENDER_SKIPPED",
+      "slide": null,
+      "message": "Structural-only result; this is not release verification"
+    }
+  ],
+  "render": {
+    "status": "not_requested"
+  },
+  "visual_review_required": true,
+  "reconciliations": [
+    {
+      "name": "NIM equals annualized NII over earning assets",
+      "left": "nim4",
+      "right": [
+        "calculated_nim"
+      ],
+      "actual": "0.0312",
+      "expected": "0.0312",
+      "delta": "0.0000",
+      "tolerance": "0.000001"
+    },
+    {
+      "name": "Balance sheet control",
+      "left": "assets",
+      "right": [
+        "loans",
+        "securities",
+        "cash"
+      ],
+      "actual": "100000",
+      "expected": "100000",
+      "delta": "0",
+      "tolerance": "0.000001"
+    }
+  ],
+  "synthetic": true,
+  "slide_count": 5,
+  "ratio": "16:9"
+}

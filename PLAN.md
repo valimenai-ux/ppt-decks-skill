@@ -2,16 +2,16 @@
 
 ## Scope and design direction
 
-Build a self-contained, git-portable PowerPoint skill at skills/ppt-decks, with Claude Code and Copilot discovery copies generated locally. The single design direction is a restrained financial editorial style: white canvas, dark left-aligned action titles, one muted accent on the primary evidence, native charts/tables, deliberate whitespace, thin rules only when meaningful, visible source/basis footnotes. No stock illustrations, gradients, centered compositions, or repeated bullet layouts. These are provisional generic defaults, explicitly PENDING CNB STYLE GUIDE.
+Build a self-contained, git-portable PowerPoint skill at .claude/skills/ppt-decks, with Claude Code and Copilot discovery copies generated locally. The single design direction is a restrained financial editorial style: white canvas, dark left-aligned action titles, one muted accent on the primary evidence, native charts/tables, deliberate whitespace, thin rules only when meaningful, visible source/basis footnotes. No stock illustrations, gradients, centered compositions, or repeated bullet layouts. These are provisional generic defaults, explicitly PENDING CNB STYLE GUIDE.
 
 Default 4:3 is 10 x 7.5 inches. Optional 16:9 is 13.333 x 7.5. Each has independent layout slots, type sizes, and content capacities; no aspect scaling. Corporate masters must match the target ratio and remain outside the repository. Corporate activation is a required local acceptance step.
 
 ## Files
 
 - Root README.md, AGENTS.md, CLAUDE.md, .github/copilot-instructions.md, .gitignore, and this PLAN.md.
-- skills/ppt-decks/SKILL.md and README.md.
+- .claude/skills/ppt-decks/SKILL.md and README.md.
 - references/SOURCES.md (research completed before this plan), anti-patterns.md, storyline.md, slide-types.md, spec.md, verification.md, corporate-setup.md.
-- tokens/design_tokens.json: provisional palette, fonts, type scales, chart/table styles, both grids, corporate placeholder registry and activation status.
+- assets/brand.json: provisional palette, fonts, type scales, chart/table styles, both grids, corporate placeholder registry and activation status.
 - scripts/deck_builder.py: native python-pptx builder; scripts/deck_core.py: strict JSON spec, Decimal lineage, supported expressions, peer statistics, formatting and tie checks.
 - scripts/check_deck.py and render_slides.py: source/spec comparison against actual PPTX XML, chart workbooks, structural lint, real render, machine-readable report; render_powerpoint.ps1 as Windows fallback.
 - scripts/extract_style.py: local PPTX theme/master/layout/font/text inventory to aid Copilot, with explicit manual interpretation/render requirement.
@@ -53,3 +53,11 @@ Builder refuses real data while corporate status is pending; synthetic examples 
 - Peer charts draw the median as a bar and hold up to ten peers.
 - The checker enforces token fonts and colours, axis scales, gridlines, legends, table borders, backgrounds, effects inside chart parts, hidden slides, deck composition and schema order.
 - `preflight.py` reports machine readiness and a renderer plan. A hand export from PowerPoint is an accepted, separately labelled render path for machines where automation is blocked.
+
+## Token-efficiency revision (2026-12-06)
+
+Preserve the reviewed source arithmetic, native object writer, chart styling and structural checks. Move the maintained package to `.claude/skills/ppt-decks`; VS Code Copilot reads it directly. Optional `.github/skills` installation stays generated. Replace per-slide composition dispatch with declarative recipes in one `assets/brand.json`, retaining ratio-specific slots and semantic chart/peer/bridge primitives. Ship neutral templates and one complete source-bound example.
+
+Routine workflow: outline, content spec, build, structural check, at most two repairs of flagged spec entries, one grid review. No script/template/package reads or model-written layout code. Add compact check output, data-aware spec diff, selective grid rendering and a content-free corporate deck inventory. Corporate adaptation changes config, layout recipes, check rules and synthetic examples without changing the workflow; humans review original decks locally because their content cannot enter model context.
+
+Validate existing regression tests plus new config, CLI, privacy, selective rendering and diff tests. Rebuild the six existing example decks for structural regression; demonstrate the new entrypoint end-to-end, view its grids, and exercise inventory. Report character-based instruction-token estimates separately from unmeasured session/billing savings. Publish the authorized branch and PR after checks pass.
