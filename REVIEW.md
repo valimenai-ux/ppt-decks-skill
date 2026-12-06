@@ -4,7 +4,7 @@ Reviewed 2026-12-01 and completed 2026-12-02 on branch `claude/review-enhance`, 
 
 The architecture is sound and stays: the declarative scene compiled by `deck_core.py`, Decimal lineage, the independent re-derivation in the checker, the template hash gate, the ratio-specific token grids, the copy-based installer and the pending-style gate. Findings below are ranked by impact. Each names the evidence, why it matters and the fix. The **Disposition** line records what was done on this branch; [VERIFICATION.md](VERIFICATION.md) has the test and render results. Slide images cited as evidence are the ones at commit `35b0d52`; the golden folder now holds the rebuilt decks.
 
-Paths are relative to `skills/ppt-decks/` unless they start at the repository root. Line numbers refer to commit `35b0d52`.
+Paths are relative to `.claude/skills/ppt-decks/` unless they start at the repository root. Line numbers refer to commit `35b0d52`.
 
 ## Ranked findings
 
@@ -46,7 +46,7 @@ Paths are relative to `skills/ppt-decks/` unless they start at the repository ro
 
 ### 6. Chart types ALCO and Board decks rely on are missing or unexercised
 
-- **Evidence.** `scripts/deck_core.py:292` allows `line`, `bar`, `column`, `stacked_column`. There is no bar-plus-line chart, so the standard "NII in dollars with NIM in percent" picture cannot be built; `references/slide-types.md:126` bans dual axes outright. `column` and `stacked_column` appear in no golden deck, so their rendering was never part of the visual record. The peer chart is capped at eight bars (`tokens/design_tokens.json` `chart.max_categories`), so a peer group larger than seven banks cannot be shown. A bridge whose running total crosses zero is rejected.
+- **Evidence.** `scripts/deck_core.py:292` allows `line`, `bar`, `column`, `stacked_column`. There is no bar-plus-line chart, so the standard "NII in dollars with NIM in percent" picture cannot be built; `references/slide-types.md:126` bans dual axes outright. `column` and `stacked_column` appear in no golden deck, so their rendering was never part of the visual record. The peer chart is capped at eight bars (`assets/brand.json` `chart.max_categories`), so a peer group larger than seven banks cannot be shown. A bridge whose running total crosses zero is rejected.
 - **Why it matters.** Funding mix is a stacked column, NII/NIM is a combo, and peer groups are routinely ten or more banks.
 - **Fix.** Add a `combo` kind: one column series on the primary axis and one line on a secondary axis, both value axes hidden and every point labelled, so there is no dual scale to misread. Raise the horizontal-bar capacity. Add stacked-column, combo and signed-column slides to the golden decks.
 - **Disposition.** Fixed, except cross-zero bridges, which still fail explicitly (see "Left alone").

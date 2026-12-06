@@ -6,7 +6,7 @@ This record covers the independent review in [REVIEW.md](REVIEW.md) and the chan
 
 ## Tests
 
-`python -m pytest skills/ppt-decks/tests -q`: **200 passed** (101 before the review; all 101 still pass unchanged).
+`python -m pytest .claude/skills/ppt-decks/tests -q`: **200 passed** (101 before the review; all 101 still pass unchanged).
 
 | File | Tests | Added | What the additions cover |
 |---|---:|---:|---|
@@ -27,7 +27,7 @@ Windows-only branches (`winreg`, PowerShell policy and language mode) are exerci
 
 ## Example decks and visual review
 
-`python skills/ppt-decks/scripts/build_examples.py --renderer libreoffice`: all six decks report `PASSED` with real LibreOffice rendering. The three topics have 5, 5 and 7 slides, producing **34 rendered slides** across both ratios. Every PNG was inspected after the final rebuild; hashes are in [visual-review.json](skills/ppt-decks/examples/golden/visual-review.json).
+`python .claude/skills/ppt-decks/scripts/build_examples.py --renderer libreoffice`: all six decks report `PASSED` with real LibreOffice rendering. The three topics have 5, 5 and 7 slides, producing **34 rendered slides** across both ratios. Every PNG was inspected after the final rebuild; hashes are in [visual-review.json](.claude/skills/ppt-decks/examples/golden/visual-review.json).
 
 What the rebuilt decks show that the previous ones did not: key figures and lead-in findings on summaries, composed differently in each ratio; a combo of net interest income and NIM; a bridge whose steps are legible, with its starting value disclosed; the peer median drawn in the ranked chart; a stacked funding mix; a signed deposit-growth chart; a definitions table whose content matches its title; total rows; notes placed under their tables; a two-column table beside its takeaway in 16:9.
 
@@ -35,7 +35,7 @@ One cosmetic limit remains and is recorded in the review file: on the funding de
 
 Tracked reports, manifests and `verification.json` now contain only relative paths, and document properties carry no personal name. A search of the golden folder for the local user name returns nothing.
 
-`python skills/ppt-decks/scripts/install_skill.py --check` reports both discovery copies `OK`. `python skills/ppt-decks/scripts/preflight.py` reports no blocking finding on this machine and the renderer plan `libreoffice`.
+`python .claude/skills/ppt-decks/scripts/install_skill.py --check` reports both discovery copies `OK`. `python .claude/skills/ppt-decks/scripts/preflight.py` reports no blocking finding on this machine and the renderer plan `libreoffice`.
 
 ## Still requires the corporate machine
 

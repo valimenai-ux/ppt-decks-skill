@@ -1,0 +1,1117 @@
+{
+  "version": 1,
+  "style": {
+    "status": "PENDING CNB STYLE GUIDE",
+    "approved_by": "",
+    "guide_sha256": "",
+    "unresolved": [
+      "fonts",
+      "palette",
+      "master_layouts",
+      "logo_placement",
+      "footer_placement",
+      "classification",
+      "disclaimer",
+      "chart_styling",
+      "table_styling",
+      "explicit_rules"
+    ],
+    "placeholder_notice": "Every design value below is a generic provisional default, not an asserted CNB standard. Ratio dimensions and finance rules are user requirements. Corporate guide overrides generic defaults; document silent-guide decisions.",
+    "template_env": {
+      "4:3": "CNB_TEMPLATE_4_3",
+      "16:9": "CNB_TEMPLATE_16_9"
+    },
+    "layouts": {
+      "default": "Blank"
+    },
+    "classification": "SYNTHETIC EXAMPLE",
+    "disclaimer": "Synthetic data. Not CNB results.",
+    "logo_placement": null,
+    "inherited_footer": false,
+    "approved_template_sha256": {
+      "4:3": null,
+      "16:9": null
+    },
+    "synthetic_footer": "SYNTHETIC EXAMPLE | Not CNB results",
+    "neutral_templates": {
+      "4:3": "neutral-template-4x3.pptx",
+      "16:9": "neutral-template-16x9.pptx"
+    },
+    "neutral_template_sha256": {
+      "4:3": "1b20715e2ac807fed10d54763fb8547f06ff4f93f570195255b35826b9837580",
+      "16:9": "a773b5198030016911164a8a0bc83ea4a80386345d5e252dfdc21c82b6c3cb89"
+    }
+  },
+  "palette": {
+    "ink": "182C3C",
+    "accent": "146B80",
+    "muted": "526571",
+    "comparison": "8C9FA9",
+    "light": "ECF1F3",
+    "rule": "CBD5DA",
+    "negative": "A65A40",
+    "background": "FFFFFF"
+  },
+  "font": {
+    "family": "Arial",
+    "fallback": "Arial",
+    "min_body": 17,
+    "min_table": 13,
+    "min_chart": 12,
+    "min_note": 10
+  },
+  "spacing": {
+    "grid": 0.05,
+    "text_padding": 0.02,
+    "paragraph_after_pt": 5,
+    "rule_pt": 0.75
+  },
+  "chart": {
+    "line_width_pt": 2.5,
+    "gap_width": 70,
+    "max_categories": 8,
+    "max_series": 3,
+    "legend": "bottom",
+    "zero_baseline_bars": true,
+    "gridlines": false,
+    "labels": true,
+    "max_bar_categories": 12,
+    "max_direct_labels": 8,
+    "marker_size": 7,
+    "gridline_pt": 0.5,
+    "axis_line_pt": 0.75
+  },
+  "table": {
+    "header_fill": "ink",
+    "header_text": "background",
+    "body_fill": "background",
+    "alternate_fill": "light",
+    "row_height": 0.5,
+    "max_rows": 7,
+    "max_columns": 5,
+    "note_gap": 0.3,
+    "compact_max_columns": 2,
+    "total_rule_pt": 1.0
+  },
+  "ratios": {
+    "4:3": {
+      "width": 10,
+      "height": 7.5,
+      "type": {
+        "cover": 34,
+        "title": 27,
+        "body": 18,
+        "takeaway": 19,
+        "table": 14,
+        "chart": 13,
+        "note": 10,
+        "section": 32,
+        "kpi": 30
+      },
+      "slots": {
+        "title": [
+          0.5,
+          0.4,
+          9,
+          1.0
+        ],
+        "subtitle": [
+          0.5,
+          1.45,
+          9,
+          0.4
+        ],
+        "chart": [
+          0.5,
+          2.0,
+          6.05,
+          4.15
+        ],
+        "takeaway": [
+          6.9,
+          2.2,
+          2.6,
+          3.75
+        ],
+        "chart_left": [
+          0.5,
+          2.3,
+          4.3,
+          3.7
+        ],
+        "chart_right": [
+          5.2,
+          2.3,
+          4.3,
+          3.7
+        ],
+        "label_left": [
+          0.5,
+          1.95,
+          4.3,
+          0.3
+        ],
+        "label_right": [
+          5.2,
+          1.95,
+          4.3,
+          0.3
+        ],
+        "table": [
+          0.5,
+          2.0,
+          9,
+          3.5
+        ],
+        "table_note": [
+          0.5,
+          5.75,
+          9,
+          0.65
+        ],
+        "bridge": [
+          0.5,
+          2.0,
+          9,
+          4.1
+        ],
+        "bridge_note": [
+          0.5,
+          6.15,
+          9,
+          0.4
+        ],
+        "peer_chart": [
+          0.5,
+          2.0,
+          5.1,
+          4.2
+        ],
+        "peer_table": [
+          6.05,
+          2.25,
+          3.45,
+          2.75
+        ],
+        "peer_note": [
+          6.05,
+          5.25,
+          3.45,
+          1
+        ],
+        "summary_1": [
+          0.5,
+          2.0,
+          9,
+          1.2
+        ],
+        "summary_2": [
+          0.5,
+          3.45,
+          9,
+          1.2
+        ],
+        "summary_3": [
+          0.5,
+          4.9,
+          9,
+          1.2
+        ],
+        "cover_title": [
+          0.5,
+          2.0,
+          8.4,
+          1.5
+        ],
+        "cover_subtitle": [
+          0.5,
+          4.0,
+          8.4,
+          0.8
+        ],
+        "section_title": [
+          0.5,
+          2.3,
+          8.5,
+          1.3
+        ],
+        "section_subtitle": [
+          0.5,
+          4.0,
+          8.5,
+          0.8
+        ],
+        "source": [
+          0.5,
+          6.65,
+          8.5,
+          0.45
+        ],
+        "footer": [
+          0.5,
+          7.15,
+          8.5,
+          0.25
+        ],
+        "page": [
+          9.1,
+          7.15,
+          0.4,
+          0.25
+        ],
+        "comparison_note": [
+          0.5,
+          6.15,
+          9,
+          0.4
+        ],
+        "kpi_region": [
+          0.5,
+          2.0,
+          9,
+          1.3
+        ],
+        "kpi_summary_1": [
+          0.5,
+          3.6,
+          9,
+          0.8
+        ],
+        "kpi_summary_2": [
+          0.5,
+          4.6,
+          9,
+          0.8
+        ],
+        "kpi_summary_3": [
+          0.5,
+          5.6,
+          9,
+          0.8
+        ]
+      },
+      "layout": {
+        "kpi_orientation": "row",
+        "kpi_gap": 0.3,
+        "kpi_value_height": 0.6,
+        "kpi_label_height": 0.3,
+        "lead_height": 0.4,
+        "rule_gap": 0.1
+      },
+      "layouts": {
+        "title": {
+          "components": [
+            {
+              "op": "text",
+              "slot": "cover_title",
+              "field": "title",
+              "role": "cover"
+            },
+            {
+              "op": "text",
+              "slot": "cover_subtitle",
+              "field": "subtitle",
+              "role": "body"
+            }
+          ],
+          "slot_overrides": {},
+          "limits": {
+            "title": 95,
+            "subtitle": 140,
+            "takeaway": 240,
+            "source_note": 260,
+            "summary_lead": 65,
+            "summary_text": 180,
+            "kpi_label": 38,
+            "kpi_caption": 65,
+            "table_cell": 140
+          }
+        },
+        "section_divider": {
+          "components": [
+            {
+              "op": "text",
+              "slot": "section_title",
+              "field": "title",
+              "role": "section"
+            },
+            {
+              "op": "text",
+              "slot": "section_subtitle",
+              "field": "subtitle",
+              "role": "body"
+            }
+          ],
+          "slot_overrides": {},
+          "limits": {
+            "title": 95,
+            "subtitle": 140,
+            "takeaway": 240,
+            "source_note": 260,
+            "summary_lead": 65,
+            "summary_text": 180,
+            "kpi_label": 38,
+            "kpi_caption": 65,
+            "table_cell": 140
+          }
+        },
+        "exec_summary": {
+          "components": [
+            {
+              "op": "text",
+              "slot": "title",
+              "field": "title",
+              "role": "title"
+            },
+            {
+              "op": "text",
+              "slot": "subtitle",
+              "field": "subtitle",
+              "role": "note"
+            },
+            {
+              "op": "summary"
+            }
+          ],
+          "slot_overrides": {},
+          "limits": {
+            "title": 95,
+            "subtitle": 140,
+            "takeaway": 240,
+            "source_note": 260,
+            "summary_lead": 65,
+            "summary_text": 180,
+            "kpi_label": 38,
+            "kpi_caption": 65,
+            "table_cell": 140
+          }
+        },
+        "single_chart": {
+          "components": [
+            {
+              "op": "text",
+              "slot": "title",
+              "field": "title",
+              "role": "title"
+            },
+            {
+              "op": "text",
+              "slot": "subtitle",
+              "field": "subtitle",
+              "role": "note"
+            },
+            {
+              "op": "chart",
+              "slot": "chart",
+              "field": "chart"
+            },
+            {
+              "op": "text",
+              "slot": "takeaway",
+              "field": "takeaway",
+              "role": "takeaway"
+            }
+          ],
+          "slot_overrides": {},
+          "limits": {
+            "title": 95,
+            "subtitle": 140,
+            "takeaway": 240,
+            "source_note": 260,
+            "summary_lead": 65,
+            "summary_text": 180,
+            "kpi_label": 38,
+            "kpi_caption": 65,
+            "table_cell": 140
+          }
+        },
+        "two_chart": {
+          "components": [
+            {
+              "op": "text",
+              "slot": "title",
+              "field": "title",
+              "role": "title"
+            },
+            {
+              "op": "text",
+              "slot": "subtitle",
+              "field": "subtitle",
+              "role": "note"
+            },
+            {
+              "op": "chart_pair",
+              "field": "charts"
+            },
+            {
+              "op": "text",
+              "slot": "comparison_note",
+              "field": "takeaway",
+              "role": "body"
+            }
+          ],
+          "slot_overrides": {},
+          "limits": {
+            "title": 95,
+            "subtitle": 140,
+            "takeaway": 240,
+            "source_note": 260,
+            "summary_lead": 65,
+            "summary_text": 180,
+            "kpi_label": 38,
+            "kpi_caption": 65,
+            "table_cell": 140
+          }
+        },
+        "table": {
+          "components": [
+            {
+              "op": "text",
+              "slot": "title",
+              "field": "title",
+              "role": "title"
+            },
+            {
+              "op": "text",
+              "slot": "subtitle",
+              "field": "subtitle",
+              "role": "note"
+            },
+            {
+              "op": "table",
+              "slot": "table",
+              "field": "table",
+              "takeaway": "takeaway"
+            }
+          ],
+          "slot_overrides": {},
+          "limits": {
+            "title": 95,
+            "subtitle": 140,
+            "takeaway": 240,
+            "source_note": 260,
+            "summary_lead": 65,
+            "summary_text": 180,
+            "kpi_label": 38,
+            "kpi_caption": 65,
+            "table_cell": 140
+          }
+        },
+        "appendix": {
+          "components": [
+            {
+              "op": "text",
+              "slot": "title",
+              "field": "title",
+              "role": "title"
+            },
+            {
+              "op": "text",
+              "slot": "subtitle",
+              "field": "subtitle",
+              "role": "note"
+            },
+            {
+              "op": "table",
+              "slot": "table",
+              "field": "table",
+              "takeaway": "takeaway"
+            }
+          ],
+          "slot_overrides": {},
+          "limits": {
+            "title": 95,
+            "subtitle": 140,
+            "takeaway": 240,
+            "source_note": 260,
+            "summary_lead": 65,
+            "summary_text": 180,
+            "kpi_label": 38,
+            "kpi_caption": 65,
+            "table_cell": 140
+          }
+        },
+        "peer_comparison": {
+          "components": [
+            {
+              "op": "text",
+              "slot": "title",
+              "field": "title",
+              "role": "title"
+            },
+            {
+              "op": "text",
+              "slot": "subtitle",
+              "field": "subtitle",
+              "role": "note"
+            },
+            {
+              "op": "peer"
+            }
+          ],
+          "slot_overrides": {},
+          "limits": {
+            "title": 95,
+            "subtitle": 140,
+            "takeaway": 240,
+            "source_note": 260,
+            "summary_lead": 65,
+            "summary_text": 180,
+            "kpi_label": 38,
+            "kpi_caption": 65,
+            "table_cell": 140
+          }
+        },
+        "bridge": {
+          "components": [
+            {
+              "op": "text",
+              "slot": "title",
+              "field": "title",
+              "role": "title"
+            },
+            {
+              "op": "text",
+              "slot": "subtitle",
+              "field": "subtitle",
+              "role": "note"
+            },
+            {
+              "op": "bridge"
+            }
+          ],
+          "slot_overrides": {},
+          "limits": {
+            "title": 95,
+            "subtitle": 140,
+            "takeaway": 240,
+            "source_note": 260,
+            "summary_lead": 65,
+            "summary_text": 180,
+            "kpi_label": 38,
+            "kpi_caption": 65,
+            "table_cell": 140
+          }
+        }
+      }
+    },
+    "16:9": {
+      "width": 13.333,
+      "height": 7.5,
+      "type": {
+        "cover": 38,
+        "title": 30,
+        "body": 19,
+        "takeaway": 21,
+        "table": 16,
+        "chart": 14,
+        "note": 10,
+        "section": 36,
+        "kpi": 34
+      },
+      "slots": {
+        "title": [
+          0.6,
+          0.4,
+          12.1,
+          1.0
+        ],
+        "subtitle": [
+          0.6,
+          1.45,
+          12.1,
+          0.4
+        ],
+        "chart": [
+          0.6,
+          2.0,
+          8.0,
+          4.15
+        ],
+        "takeaway": [
+          9.15,
+          2.2,
+          3.55,
+          3.75
+        ],
+        "chart_left": [
+          0.6,
+          2.3,
+          5.7,
+          3.7
+        ],
+        "chart_right": [
+          7.0,
+          2.3,
+          5.7,
+          3.7
+        ],
+        "label_left": [
+          0.6,
+          1.95,
+          5.7,
+          0.3
+        ],
+        "label_right": [
+          7.0,
+          1.95,
+          5.7,
+          0.3
+        ],
+        "table": [
+          0.6,
+          2.0,
+          12.1,
+          3.5
+        ],
+        "table_note": [
+          0.6,
+          5.75,
+          12.1,
+          0.65
+        ],
+        "bridge": [
+          0.6,
+          2.0,
+          12.1,
+          4.1
+        ],
+        "bridge_note": [
+          0.6,
+          6.15,
+          12.1,
+          0.4
+        ],
+        "peer_chart": [
+          0.6,
+          2.0,
+          7.1,
+          4.2
+        ],
+        "peer_table": [
+          8.35,
+          2.25,
+          4.35,
+          2.75
+        ],
+        "peer_note": [
+          8.35,
+          5.25,
+          4.35,
+          1
+        ],
+        "summary_1": [
+          0.6,
+          2.0,
+          9.0,
+          1.2
+        ],
+        "summary_2": [
+          0.6,
+          3.45,
+          9.0,
+          1.2
+        ],
+        "summary_3": [
+          0.6,
+          4.9,
+          9.0,
+          1.2
+        ],
+        "cover_title": [
+          0.6,
+          2.0,
+          10.7,
+          1.5
+        ],
+        "cover_subtitle": [
+          0.6,
+          4.0,
+          10.7,
+          0.8
+        ],
+        "section_title": [
+          0.6,
+          2.3,
+          10.7,
+          1.3
+        ],
+        "section_subtitle": [
+          0.6,
+          4.0,
+          10.7,
+          0.8
+        ],
+        "source": [
+          0.6,
+          6.65,
+          11.5,
+          0.45
+        ],
+        "footer": [
+          0.6,
+          7.15,
+          11.5,
+          0.25
+        ],
+        "page": [
+          12.3,
+          7.15,
+          0.4,
+          0.25
+        ],
+        "comparison_note": [
+          0.6,
+          6.15,
+          12.1,
+          0.4
+        ],
+        "kpi_summary_1": [
+          0.6,
+          2.0,
+          7.6,
+          1.2
+        ],
+        "kpi_summary_2": [
+          0.6,
+          3.45,
+          7.6,
+          1.2
+        ],
+        "kpi_summary_3": [
+          0.6,
+          4.9,
+          7.6,
+          1.2
+        ],
+        "kpi_region": [
+          9.0,
+          2.0,
+          3.7,
+          4.45
+        ],
+        "table_compact": [
+          0.6,
+          2.0,
+          7.6,
+          3.5
+        ],
+        "table_side_note": [
+          8.7,
+          2.0,
+          4.0,
+          3.5
+        ]
+      },
+      "layout": {
+        "kpi_orientation": "column",
+        "kpi_gap": 0.2,
+        "kpi_value_height": 0.65,
+        "kpi_label_height": 0.3,
+        "lead_height": 0.4,
+        "rule_gap": 0.15
+      },
+      "layouts": {
+        "title": {
+          "components": [
+            {
+              "op": "text",
+              "slot": "cover_title",
+              "field": "title",
+              "role": "cover"
+            },
+            {
+              "op": "text",
+              "slot": "cover_subtitle",
+              "field": "subtitle",
+              "role": "body"
+            }
+          ],
+          "slot_overrides": {},
+          "limits": {
+            "title": 95,
+            "subtitle": 140,
+            "takeaway": 240,
+            "source_note": 260,
+            "summary_lead": 65,
+            "summary_text": 180,
+            "kpi_label": 38,
+            "kpi_caption": 65,
+            "table_cell": 140
+          }
+        },
+        "section_divider": {
+          "components": [
+            {
+              "op": "text",
+              "slot": "section_title",
+              "field": "title",
+              "role": "section"
+            },
+            {
+              "op": "text",
+              "slot": "section_subtitle",
+              "field": "subtitle",
+              "role": "body"
+            }
+          ],
+          "slot_overrides": {},
+          "limits": {
+            "title": 95,
+            "subtitle": 140,
+            "takeaway": 240,
+            "source_note": 260,
+            "summary_lead": 65,
+            "summary_text": 180,
+            "kpi_label": 38,
+            "kpi_caption": 65,
+            "table_cell": 140
+          }
+        },
+        "exec_summary": {
+          "components": [
+            {
+              "op": "text",
+              "slot": "title",
+              "field": "title",
+              "role": "title"
+            },
+            {
+              "op": "text",
+              "slot": "subtitle",
+              "field": "subtitle",
+              "role": "note"
+            },
+            {
+              "op": "summary"
+            }
+          ],
+          "slot_overrides": {},
+          "limits": {
+            "title": 95,
+            "subtitle": 140,
+            "takeaway": 240,
+            "source_note": 260,
+            "summary_lead": 65,
+            "summary_text": 180,
+            "kpi_label": 38,
+            "kpi_caption": 65,
+            "table_cell": 140
+          }
+        },
+        "single_chart": {
+          "components": [
+            {
+              "op": "text",
+              "slot": "title",
+              "field": "title",
+              "role": "title"
+            },
+            {
+              "op": "text",
+              "slot": "subtitle",
+              "field": "subtitle",
+              "role": "note"
+            },
+            {
+              "op": "chart",
+              "slot": "chart",
+              "field": "chart"
+            },
+            {
+              "op": "text",
+              "slot": "takeaway",
+              "field": "takeaway",
+              "role": "takeaway"
+            }
+          ],
+          "slot_overrides": {},
+          "limits": {
+            "title": 95,
+            "subtitle": 140,
+            "takeaway": 240,
+            "source_note": 260,
+            "summary_lead": 65,
+            "summary_text": 180,
+            "kpi_label": 38,
+            "kpi_caption": 65,
+            "table_cell": 140
+          }
+        },
+        "two_chart": {
+          "components": [
+            {
+              "op": "text",
+              "slot": "title",
+              "field": "title",
+              "role": "title"
+            },
+            {
+              "op": "text",
+              "slot": "subtitle",
+              "field": "subtitle",
+              "role": "note"
+            },
+            {
+              "op": "chart_pair",
+              "field": "charts"
+            },
+            {
+              "op": "text",
+              "slot": "comparison_note",
+              "field": "takeaway",
+              "role": "body"
+            }
+          ],
+          "slot_overrides": {},
+          "limits": {
+            "title": 95,
+            "subtitle": 140,
+            "takeaway": 240,
+            "source_note": 260,
+            "summary_lead": 65,
+            "summary_text": 180,
+            "kpi_label": 38,
+            "kpi_caption": 65,
+            "table_cell": 140
+          }
+        },
+        "table": {
+          "components": [
+            {
+              "op": "text",
+              "slot": "title",
+              "field": "title",
+              "role": "title"
+            },
+            {
+              "op": "text",
+              "slot": "subtitle",
+              "field": "subtitle",
+              "role": "note"
+            },
+            {
+              "op": "table",
+              "slot": "table",
+              "field": "table",
+              "takeaway": "takeaway"
+            }
+          ],
+          "slot_overrides": {},
+          "limits": {
+            "title": 95,
+            "subtitle": 140,
+            "takeaway": 240,
+            "source_note": 260,
+            "summary_lead": 65,
+            "summary_text": 180,
+            "kpi_label": 38,
+            "kpi_caption": 65,
+            "table_cell": 140
+          }
+        },
+        "appendix": {
+          "components": [
+            {
+              "op": "text",
+              "slot": "title",
+              "field": "title",
+              "role": "title"
+            },
+            {
+              "op": "text",
+              "slot": "subtitle",
+              "field": "subtitle",
+              "role": "note"
+            },
+            {
+              "op": "table",
+              "slot": "table",
+              "field": "table",
+              "takeaway": "takeaway"
+            }
+          ],
+          "slot_overrides": {},
+          "limits": {
+            "title": 95,
+            "subtitle": 140,
+            "takeaway": 240,
+            "source_note": 260,
+            "summary_lead": 65,
+            "summary_text": 180,
+            "kpi_label": 38,
+            "kpi_caption": 65,
+            "table_cell": 140
+          }
+        },
+        "peer_comparison": {
+          "components": [
+            {
+              "op": "text",
+              "slot": "title",
+              "field": "title",
+              "role": "title"
+            },
+            {
+              "op": "text",
+              "slot": "subtitle",
+              "field": "subtitle",
+              "role": "note"
+            },
+            {
+              "op": "peer"
+            }
+          ],
+          "slot_overrides": {},
+          "limits": {
+            "title": 95,
+            "subtitle": 140,
+            "takeaway": 240,
+            "source_note": 260,
+            "summary_lead": 65,
+            "summary_text": 180,
+            "kpi_label": 38,
+            "kpi_caption": 65,
+            "table_cell": 140
+          }
+        },
+        "bridge": {
+          "components": [
+            {
+              "op": "text",
+              "slot": "title",
+              "field": "title",
+              "role": "title"
+            },
+            {
+              "op": "text",
+              "slot": "subtitle",
+              "field": "subtitle",
+              "role": "note"
+            },
+            {
+              "op": "bridge"
+            }
+          ],
+          "slot_overrides": {},
+          "limits": {
+            "title": 95,
+            "subtitle": 140,
+            "takeaway": 240,
+            "source_note": 260,
+            "summary_lead": 65,
+            "summary_text": 180,
+            "kpi_label": 38,
+            "kpi_caption": 65,
+            "table_cell": 140
+          }
+        }
+      }
+    }
+  },
+  "check_rules": {
+    "banned_phrases": [],
+    "max_text_chars": null,
+    "required_footer_words": []
+  }
+}
